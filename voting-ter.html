@@ -679,7 +679,7 @@
                 <span class="hero-badge">🗳️ SISTEM VOTING RESMI • KELAS X, XI &amp; XII</span>
                 <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Angkatan</h2>
                 <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0;">
-                    Terbuka untuk seluruh siswa <strong>Kelas X, XI, dan XII</strong>. Isi <strong>Nama Lengkap, Nomor Absen, dan Kelas</strong> sebelum memilih. <strong>1 perangkat hanya bisa voting 1 kali</strong> — suara dikunci permanen setelah Anda mengirimnya.
+                    Terbuka untuk seluruh siswa <strong>Kelas X, XI, dan XII</strong>. Setiap pilihan yang diklik <strong>langsung tercatat otomatis</strong> tanpa harus menekan kirim. Anda masih bisa mengubah pilihan sebelum menekan <strong>Kunci Pilihan</strong> (histori lama di admin otomatis diganti yang baru), dan <strong>1 perangkat hanya bisa digunakan oleh 1 pemilih</strong>.
                 </p>
             </div>
         </div>
@@ -802,15 +802,15 @@
         </div>
     </main>
 
-    <!-- Sticky Bottom Action Bar (Tinjau & Kirim Suara Permanen) -->
+    <!-- Sticky Bottom Action Bar (Info Live Auto-Record & Kunci Pilihan Opsional) -->
     <div id="stickySubmitBar" class="sticky-submit-bar" style="display: none;">
         <div class="sticky-submit-inner">
             <div style="font-size: 0.8rem; color: #334155;">
-                <strong id="stickyProgressText" style="color: #0284c7;">0 / 16 Kategori</strong> tersimpan sementara •
-                <span style="color: #64748b;">1 perangkat hanya 1 kali voting</span>
+                <strong id="stickyProgressText" style="color: #059669;">0 / 16 Kategori</strong> tercatat otomatis •
+                <span style="color: #64748b;">Masih bisa diubah sebelum dikunci</span>
             </div>
             <button type="button" id="btnStickyOpenSubmit" class="btn-submit-final-bar">
-                <i class="fa-solid fa-lock"></i> Tinjau &amp; Kirim Suara
+                <i class="fa-solid fa-lock"></i> Rekap &amp; Kunci Pilihan
             </button>
         </div>
     </div>
@@ -829,7 +829,7 @@
                 Silakan pilih <strong>Kelas (X, XI, atau XII)</strong>, <strong>Nomor Absen</strong>, dan <strong>Nama Lengkap</strong> Anda.
             </p>
             <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 0.76rem; color: #92400e; line-height: 1.45;">
-                🔒 <strong>1 Perangkat = 1 Kali Voting:</strong> Pastikan Anda memilih identitas diri sendiri dengan benar. Setelah suara dikirim, perangkat ini dikunci permanen.
+                🔒 <strong>1 Perangkat = 1 Pemilih:</strong> Pilihan langsung tercatat otomatis saat diklik (bisa diubah sebelum dikunci). Begitu Anda mulai memilih, perangkat ini otomatis terikat pada identitas Anda.
             </div>
             <div style="margin-bottom: 12px;">
                 <label for="pickerKelas" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">1. Angkatan &amp; Kelas <span style="color:#ef4444;">*</span></label>
@@ -864,10 +864,10 @@
             <div style="padding: 18px 20px; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
                 <div>
                     <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">
-                        📋 Rekap &amp; Kirim Suara Voting Ter-
+                        📋 Rekap Pilihan Voting Ter-
                     </h3>
                     <p style="margin: 3px 0 0; font-size: 0.78rem; color: #64748b;">
-                        Periksa seluruh pilihan Anda sebelum mengirim &amp; mengunci perangkat secara permanen.
+                        Semua pilihan di bawah sudah otomatis tercatat di database. Anda dapat mengubah pilihan sebelum menguncinya secara permanen.
                     </p>
                 </div>
                 <button type="button" id="btnCloseRecap" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
@@ -878,21 +878,21 @@
             </div>
             <div style="padding: 14px 20px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <button type="button" id="btnCloseRecapBottom" class="btn btn-secondary btn-sm" style="border-radius: 10px; font-weight: 700; padding: 9px 16px; cursor: pointer;">
-                    ← Lanjut Memilih
+                    ← Lanjut / Ubah Pilihan
                 </button>
                 <button type="button" id="btnOpenFinalConfirm" class="btn-submit-final-bar" style="padding: 10px 18px; border-radius: 10px;">
-                    🔒 Kirim &amp; Kunci Suara Permanen
+                    🔒 Kunci Pilihan Permanen
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Pengiriman & Penguncian Perangkat Permanen -->
+    <!-- Modal Konfirmasi Penguncian Perangkat Permanen -->
     <div id="modalConfirmFinalSubmit" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 16px;">
         <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 22px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.3);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;">
-                    Konfirmasi Kirim Suara Permanen
+                    Konfirmasi Kunci Pilihan Permanen
                 </h3>
                 <button type="button" id="btnCloseFinalConfirm" style="background: #f1f5f9; border: none; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.25rem; cursor: pointer;">&times;</button>
             </div>
@@ -906,21 +906,21 @@
                     <strong id="confirmSubmitClassAbsen" style="color: #0284c7;">-</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
-                    <span style="color: #64748b;">Kategori Terisi:</span>
+                    <span style="color: #64748b;">Kategori Tercatat:</span>
                     <strong id="confirmSubmitCount" style="color: #059669;">-</strong>
                 </div>
             </div>
             <div id="confirmPartialWarning" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; color: #92400e; margin-bottom: 12px; line-height: 1.45;"></div>
             <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; color: #991b1b; margin-bottom: 16px; line-height: 1.45;">
-                🔒 <strong>Perhatian:</strong> Setelah dikirim, suara Anda tidak dapat diubah lagi dan <strong>perangkat ini akan dikunci permanen</strong> (1 perangkat hanya 1 kali voting).
+                🔒 <strong>Perhatian:</strong> Seluruh pilihan Anda sudah tercatat di database. Jika Anda mengunci sekarang, pilihan <strong>tidak dapat diubah lagi</strong> dan perangkat ini terkunci permanen.
             </div>
             <div id="finalSubmitError" style="display: none; background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; border-radius: 10px; padding: 9px 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px;">
                 <button type="button" id="btnCancelFinalSubmit" class="btn btn-outline" style="flex: 1; padding: 11px 12px; border-radius: 12px; font-weight: 700; cursor: pointer;">
-                    Periksa Ulang
+                    Batal (Masih Bisa Ubah)
                 </button>
                 <button type="button" id="btnExecuteFinalSubmit" class="btn-submit-final-bar" style="flex: 1.5; border-radius: 12px;">
-                    ✓ Ya, Kirim &amp; Kunci
+                    ✓ Ya, Kunci Permanen
                 </button>
             </div>
         </div>
@@ -1226,22 +1226,38 @@
             } catch (_) {}
         }
 
+        function isValidDeviceState(obj) {
+            return Boolean(obj && (obj.locked === true || obj.bound === true));
+        }
+
         function isDeviceLocked() {
             return Boolean(window.deviceLockInfo && window.deviceLockInfo.locked === true);
         }
         window.isDeviceLocked = isDeviceLocked;
 
+        function isDeviceBound() {
+            return Boolean(window.deviceLockInfo && (window.deviceLockInfo.bound === true || window.deviceLockInfo.locked === true));
+        }
+        window.isDeviceBound = isDeviceBound;
+
+        function pickStrongerDeviceState(a, b) {
+            const validA = isValidDeviceState(a) ? a : null;
+            const validB = isValidDeviceState(b) ? b : null;
+            if (!validA) return validB;
+            if (!validB) return validA;
+            if (validA.locked === true && validB.locked !== true) return validA;
+            if (validB.locked === true && validA.locked !== true) return validB;
+            return validA;
+        }
+
         function readSyncDeviceLock() {
             const lsLock = readLocalJson(DEVICE_LOCK_KEY);
-            if (lsLock && lsLock.locked === true) return lsLock;
+            let ckLock = null;
             try {
                 const ckRaw = readCookieValue(COOKIE_LOCK_NAME);
-                if (ckRaw) {
-                    const ckLock = JSON.parse(ckRaw);
-                    if (ckLock && ckLock.locked === true) return ckLock;
-                }
+                if (ckRaw) ckLock = JSON.parse(ckRaw);
             } catch (_) {}
-            return null;
+            return pickStrongerDeviceState(lsLock, ckLock);
         }
 
         function readSyncDeviceId() {
@@ -1261,20 +1277,29 @@
                 writeCookieValue(COOKIE_ID_NAME, deviceId);
                 await writeIdbRecord(DEVICE_ID_KEY, deviceId);
             }
-            if (lockObj && lockObj.locked === true) {
-                window.deviceLockInfo = lockObj;
-                writeLocalJson(DEVICE_LOCK_KEY, lockObj);
+            if (isValidDeviceState(lockObj)) {
+                const normalized = {
+                    ...lockObj,
+                    bound: true,
+                    locked: lockObj.locked === true,
+                    deviceId: lockObj.deviceId || deviceId || ''
+                };
+                window.deviceLockInfo = pickStrongerDeviceState(window.deviceLockInfo, normalized);
+                const toStore = window.deviceLockInfo;
+                writeLocalJson(DEVICE_LOCK_KEY, toStore);
                 writeCookieValue(COOKIE_LOCK_NAME, JSON.stringify({
-                    locked: true,
-                    deviceId: lockObj.deviceId || deviceId || '',
-                    voterKey: lockObj.voterKey || '',
-                    studentName: lockObj.studentName || '',
-                    voterKelas: lockObj.voterKelas || '',
-                    voterAbsen: lockObj.voterAbsen || 0,
-                    lockedAt: lockObj.lockedAt || ''
+                    bound: true,
+                    locked: toStore.locked === true,
+                    deviceId: toStore.deviceId || deviceId || '',
+                    voterKey: toStore.voterKey || '',
+                    studentName: toStore.studentName || '',
+                    voterKelas: toStore.voterKelas || '',
+                    voterAbsen: toStore.voterAbsen || 0,
+                    boundAt: toStore.boundAt || '',
+                    lockedAt: toStore.lockedAt || ''
                 }));
-                await writeIdbRecord(DEVICE_LOCK_KEY, lockObj);
-                await writeCacheLockRecord({ deviceId: lockObj.deviceId || deviceId, lock: lockObj });
+                await writeIdbRecord(DEVICE_LOCK_KEY, toStore);
+                await writeCacheLockRecord({ deviceId: toStore.deviceId || deviceId, lock: toStore });
             } else if (deviceId) {
                 await writeCacheLockRecord({ deviceId, lock: null });
             }
@@ -1290,24 +1315,23 @@
                 readCacheLockRecord()
             ]);
 
-            if (!resolvedLock && idbLock && idbLock.locked === true) resolvedLock = idbLock;
-            if (!resolvedLock && cacheState && cacheState.lock && cacheState.lock.locked === true) {
-                resolvedLock = cacheState.lock;
-            }
+            resolvedLock = pickStrongerDeviceState(resolvedLock, idbLock);
+            resolvedLock = pickStrongerDeviceState(resolvedLock, cacheState && cacheState.lock);
+
             if (!resolvedId && resolvedLock && resolvedLock.deviceId) resolvedId = resolvedLock.deviceId;
             if (!resolvedId && typeof idbId === 'string' && idbId) resolvedId = idbId;
             if (!resolvedId && cacheState && cacheState.deviceId) resolvedId = cacheState.deviceId;
             if (!resolvedId) resolvedId = generateDeviceId();
 
             await persistDeviceStateEverywhere(resolvedId, resolvedLock);
-            return { deviceId: resolvedId, lock: resolvedLock };
+            return { deviceId: resolvedId, lock: window.deviceLockInfo || resolvedLock };
         }
 
         // Synchronous boot checks (runs immediately before rendering stage)
         window.deviceId = readSyncDeviceId();
         window.deviceLockInfo = readSyncDeviceLock();
 
-        if (!isDeviceLocked()) {
+        if (!isDeviceBound()) {
             try {
                 const savedIdentity = localStorage.getItem(IDENTITY_STORAGE_KEY);
                 if (savedIdentity) {
@@ -1322,7 +1346,7 @@
                 }
             } catch (_) {}
 
-            // URL query overrides (?kelas=X-1&absen=5&cat=ter_tech) - ignored once device is locked
+            // URL query overrides (?kelas=X-1&absen=5&cat=ter_tech) - ignored once device is bound/locked
             try {
                 const params = new URLSearchParams(window.location.search);
                 const pKelas = (params.get('kelas') || '').trim().toUpperCase();
@@ -1347,6 +1371,14 @@
                 absen: parseInt(window.deviceLockInfo.voterAbsen, 10) || 0,
                 nama: String(window.deviceLockInfo.studentName || '').trim()
             };
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const pCat = params.get('cat');
+                if (pCat) {
+                    const idx = CATEGORIES.findIndex(c => c.id === pCat);
+                    if (idx >= 0) window.activeCatIndex = idx;
+                }
+            } catch (_) {}
         }
 
         // Load saved votes for resolved initial voter identity (with legacy v3 migration if matching activeStudent)
@@ -1440,22 +1472,43 @@
         }
 
         async function checkCloudLocks({ deviceId, voterKey, uid }) {
-            const [deviceLock, voterLock, existingRecords, uidLock] = await Promise.all([
+            const [deviceRecord, voterRecord, existingRecords, uidRecord] = await Promise.all([
                 deviceId ? cloudGetPath(`voting_ter_device_locks/${deviceId}`).catch(() => null) : Promise.resolve(null),
                 voterKey ? cloudGetPath(`voting_ter_voter_locks/${voterKey}`).catch(() => null) : Promise.resolve(null),
                 voterKey ? cloudGetPath(`voting_ter_records/${voterKey}`).catch(() => null) : Promise.resolve(null),
                 uid ? cloudGetPath(`voting_ter_uid_locks/${uid}`).catch(() => null) : Promise.resolve(null)
             ]);
-            const voterLocked = Boolean(
-                (voterLock && voterLock.locked === true) ||
-                hasExistingCompletedVotesInRecords(existingRecords)
+
+            const deviceLocked = Boolean(deviceRecord && deviceRecord.locked === true);
+            const deviceBound = Boolean(deviceRecord && (deviceRecord.bound === true || deviceRecord.locked === true));
+
+            const voterOwnedByThisDevice = Boolean(
+                deviceId && voterRecord && voterRecord.deviceId && voterRecord.deviceId === deviceId
             );
+            const voterLocked = Boolean(voterRecord && voterRecord.locked === true);
+            const voterBoundOtherDevice = Boolean(
+                (voterRecord && (voterRecord.bound === true || voterRecord.locked === true) && !voterOwnedByThisDevice) ||
+                (hasExistingCompletedVotesInRecords(existingRecords) && !voterOwnedByThisDevice)
+            );
+            const voterBlocked = voterLocked || voterBoundOtherDevice;
+
+            const uidOwnedByThisDevice = Boolean(
+                deviceId && uidRecord && uidRecord.deviceId && uidRecord.deviceId === deviceId
+            );
+            const uidLocked = Boolean(uidRecord && uidRecord.locked === true);
+            const uidBlocked = uidLocked || Boolean(uidRecord && (uidRecord.bound === true || uidRecord.locked === true) && !uidOwnedByThisDevice);
+
             return {
-                deviceLock: deviceLock && deviceLock.locked === true ? deviceLock : null,
+                deviceRecord: deviceBound ? deviceRecord : null,
+                deviceLock: deviceLocked ? deviceRecord : null,
+                deviceBound: deviceBound && !deviceLocked ? deviceRecord : null,
                 voterLocked,
-                voterLock: voterLock || null,
+                voterBlocked,
+                voterLock: voterRecord || null,
                 existingRecords: existingRecords || null,
-                uidLocked: Boolean(uidLock && uidLock.locked === true)
+                uidLocked,
+                uidBlocked,
+                uidRecord: uidRecord || null
             };
         }
 
@@ -1571,21 +1624,39 @@
             if (hasCompleteIdentity()) {
                 if (voterNameText) voterNameText.textContent = `Pemilih: ${window.activeStudent.nama}`;
                 if (voterMetaText) {
-                    const emailPart = window.currentUser && window.currentUser.email ? ` • ${window.currentUser.email}` : ' • Identitas Pemilih Aktif';
+                    const emailPart = window.currentUser && window.currentUser.email
+                        ? ` • ${window.currentUser.email}`
+                        : (isDeviceBound() ? ' • Pilihan tercatat live & terikat di perangkat ini' : ' • Identitas Pemilih Aktif');
                     voterMetaText.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}${emailPart}`;
                 }
-                if (badgeVerified) badgeVerified.style.display = 'inline-block';
-                if (btnPick) btnPick.textContent = 'Ubah Identitas';
+                if (badgeVerified) {
+                    badgeVerified.style.display = 'inline-block';
+                    badgeVerified.textContent = isDeviceBound() ? '🔒 Terikat di Perangkat Ini' : '✓ Identitas Terisi';
+                }
+                if (btnPick) {
+                    if (isDeviceBound()) {
+                        btnPick.style.display = 'none';
+                    } else {
+                        btnPick.style.display = 'inline-flex';
+                        btnPick.textContent = 'Ubah Identitas';
+                    }
+                }
             } else if (window.currentUser) {
                 if (voterNameText) voterNameText.textContent = `Akun Google: ${window.currentUser.displayName || window.currentUser.email}`;
                 if (voterMetaText) voterMetaText.textContent = 'Wajib isi Nama, Nomor Absen, dan Kelas sebelum dapat melakukan voting.';
                 if (badgeVerified) badgeVerified.style.display = 'none';
-                if (btnPick) btnPick.textContent = 'Isi Nama, Absen & Kelas';
+                if (btnPick) {
+                    btnPick.style.display = 'inline-flex';
+                    btnPick.textContent = 'Isi Nama, Absen & Kelas';
+                }
             } else {
                 if (voterNameText) voterNameText.textContent = 'Identitas Pemilih Belum Diisi';
                 if (voterMetaText) voterMetaText.textContent = 'Wajib mengisi Nama, Absen, dan Kelas sebelum melakukan voting.';
                 if (badgeVerified) badgeVerified.style.display = 'none';
-                if (btnPick) btnPick.textContent = 'Isi Nama, Absen & Kelas';
+                if (btnPick) {
+                    btnPick.style.display = 'inline-flex';
+                    btnPick.textContent = 'Isi Nama, Absen & Kelas';
+                }
             }
             updateCounters();
         }
@@ -1915,19 +1986,122 @@
             showNotification('Isi Nama, Nomor Absen, dan Kelas terlebih dahulu sebelum voting.', false);
         }
 
+        window.__slotSyncQueues = {};
+        window.__deviceBindPromise = null;
+
+        function ensureDeviceBoundOnFirstVote() {
+            const voterKey = getVoterKey();
+            if (!voterKey) return Promise.resolve({ deviceId: window.deviceId, voterKey: null });
+
+            if (!isDeviceBound()) {
+                const syncDeviceId = window.deviceId || readSyncDeviceId() || generateDeviceId();
+                window.deviceId = syncDeviceId;
+                const uid = window.currentUser ? (window.currentUser.uid || '') : '';
+                const email = window.currentUser ? (window.currentUser.email || '') : '';
+                const nowIso = new Date().toISOString();
+                const boundObj = {
+                    bound: true,
+                    locked: false,
+                    deviceId: syncDeviceId,
+                    voterKey: voterKey,
+                    voterKelas: window.activeStudent.kelas,
+                    voterAbsen: window.activeStudent.absen,
+                    studentName: window.activeStudent.nama,
+                    uid: uid,
+                    email: email,
+                    fpHash: computeFingerprintHash(),
+                    boundAt: nowIso
+                };
+                // Immediately mark bound synchronously so identity switcher locks instantly
+                window.deviceLockInfo = boundObj;
+                writeLocalJson(DEVICE_LOCK_KEY, boundObj);
+                updateIdentityUI();
+
+                window.__deviceBindPromise = (async () => {
+                    const { deviceId } = await hydrateDeviceState();
+                    const finalBound = { ...boundObj, deviceId };
+                    await persistDeviceStateEverywhere(deviceId, finalBound);
+                    if (!isDeviceLocked()) {
+                        await Promise.all([
+                            cloudSetPath(`voting_ter_device_locks/${deviceId}`, finalBound),
+                            cloudSetPath(`voting_ter_voter_locks/${voterKey}`, finalBound),
+                            uid ? cloudSetPath(`voting_ter_uid_locks/${uid}`, finalBound) : Promise.resolve()
+                        ]);
+                    }
+                    return { deviceId, voterKey };
+                })();
+                return window.__deviceBindPromise;
+            }
+
+            if (window.__deviceBindPromise) {
+                return window.__deviceBindPromise.then(() => ({ deviceId: window.deviceId, voterKey }));
+            }
+            return Promise.resolve({ deviceId: window.deviceId, voterKey });
+        }
+
+        function syncSingleSlotLive(catId, gender, fallbackPayload) {
+            const slotKey = `${catId}__${gender}`;
+            const prevChain = window.__slotSyncQueues[slotKey] || Promise.resolve();
+            const nextChain = prevChain.catch(() => {}).then(async () => {
+                if (isDeviceLocked() || !hasCompleteIdentity()) return;
+                const { deviceId, voterKey } = await ensureDeviceBoundOnFirstVote();
+                if (!voterKey || isDeviceLocked()) return;
+
+                const latestVote = (window.userVotes[catId] && window.userVotes[catId][gender]) || fallbackPayload;
+                if (!latestVote || !latestVote.candidateId) return;
+
+                const record = {
+                    mode: latestVote.mode || 'choice',
+                    decision: latestVote.decision || 'selected',
+                    reason: latestVote.reason || '',
+                    candidateId: latestVote.candidateId,
+                    candidateName: latestVote.candidateName || '',
+                    candidateKelas: latestVote.candidateKelas || '',
+                    candidateAbsen: latestVote.candidateAbsen || 0,
+                    voterKelas: window.activeStudent.kelas,
+                    voterAbsen: window.activeStudent.absen,
+                    studentName: window.activeStudent.nama,
+                    email: window.currentUser ? (window.currentUser.email || '') : '',
+                    uid: window.currentUser ? (window.currentUser.uid || '') : '',
+                    deviceId: deviceId || window.deviceId || '',
+                    timestamp: new Date().toISOString()
+                };
+
+                // Directly overwrites voting_ter_records/{voterKey}/{catId}/{gender} so admin history replaces old choice automatically
+                await cloudSetPath(`voting_ter_records/${voterKey}/${catId}/${gender}`, record);
+            }).catch((err) => {
+                console.warn('Sinkronisasi langsung slot voting gagal:', err);
+                showNotification('Pilihan tersimpan di perangkat, sedang mencoba menyinkronkan ke server...', false);
+            });
+            window.__slotSyncQueues[slotKey] = nextChain;
+            return nextChain;
+        }
+
         function persistVote(catId, gender, votePayload) {
             if (isDeviceLocked()) {
                 applyLockedUI();
-                showNotification('Perangkat ini sudah melakukan voting dan tidak bisa memilih ulang.', false);
-                return;
+                showNotification('Perangkat ini sudah terkunci permanen dan tidak bisa mengubah pilihan lagi.', false);
+                return { changed: false };
             }
+            const prevVote = window.userVotes[catId] && window.userVotes[catId][gender];
+            const isReplacingOld = Boolean(
+                prevVote && prevVote.candidateId && (
+                    prevVote.candidateId !== votePayload.candidateId ||
+                    prevVote.decision !== votePayload.decision ||
+                    prevVote.reason !== votePayload.reason
+                )
+            );
             if (!window.userVotes[catId]) window.userVotes[catId] = {};
             window.userVotes[catId][gender] = votePayload;
             try {
                 const key = getVoterKey();
                 localStorage.setItem(getVoterVotesStorageKey(key), JSON.stringify(window.userVotes));
             } catch (_) {}
+
+            // Immediately bind device (1 device = 1 voter) and sync live to Firebase RTDB
+            syncSingleSlotLive(catId, gender, votePayload);
             renderStage();
+            return { changed: isReplacingOld };
         }
 
         function renderGenderSection(catId, gender, list, gridEl, pillEl, bannerEl, countEl) {
@@ -2029,7 +2203,7 @@
                         <textarea class="single-reject-textarea" placeholder="Tuliskan alasan spesifik mengapa Anda tidak setuju kandidat ini terpilih (minimal 3 kata &amp; 15 karakter)...">${draftVal}</textarea>
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
                             <span class="reject-hint" style="font-size:0.72rem; color:#64748b;">
-                                ${isRejected ? 'Alasan Anda sudah dicatat sementara.' : 'Wajib diisi dengan jelas sebelum disimpan.'}
+                                ${isRejected ? 'Alasan penolakan Anda sudah tercatat otomatis (masih bisa diubah sebelum dikunci).' : 'Wajib diisi dengan jelas sebelum disimpan.'}
                             </span>
                             <button type="button" class="btn-submit-reject-reason" style="padding:8px 16px; border-radius:999px; border:none; background:#dc2626; color:#ffffff; font-weight:800; font-size:0.8rem; cursor:pointer;">
                                 Simpan Penolakan &amp; Alasan
@@ -2048,7 +2222,7 @@
                 btnApprove.addEventListener('click', () => {
                     ensureVoterIdentityBeforeAction(() => {
                         window.rejectDrafts[draftKey] = { open: false, text: '' };
-                        persistVote(catId, gender, {
+                        const res = persistVote(catId, gender, {
                             mode: 'single',
                             decision: 'setuju',
                             reason: '',
@@ -2057,7 +2231,9 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Pilihan Setuju untuk ${cand.name} tersimpan sementara. Jangan lupa Kirim & Kunci Suara setelah selesai!`);
+                        showNotification(res.changed
+                            ? `✓ Pilihan diubah menjadi Setuju untuk ${cand.name} — histori lama di admin otomatis diganti!`
+                            : `✓ Persetujuan Anda untuk ${cand.name} langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2093,7 +2269,7 @@
                     }
                     ensureVoterIdentityBeforeAction(() => {
                         window.rejectDrafts[draftKey] = { open: false, text: check.clean };
-                        persistVote(catId, gender, {
+                        const res = persistVote(catId, gender, {
                             mode: 'single',
                             decision: 'tidak_setuju',
                             reason: check.clean,
@@ -2102,7 +2278,9 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Penolakan beserta alasan untuk ${cand.name} tersimpan sementara. Klik Tinjau & Kirim Suara saat selesai!`);
+                        showNotification(res.changed
+                            ? `✓ Pilihan diubah menjadi Tidak Setuju untuk ${cand.name} — histori lama di admin otomatis diganti!`
+                            : `✓ Penolakan beserta alasan untuk ${cand.name} langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2142,7 +2320,7 @@
 
                 card.addEventListener('click', () => {
                     ensureVoterIdentityBeforeAction(() => {
-                        persistVote(catId, gender, {
+                        const res = persistVote(catId, gender, {
                             mode: 'choice',
                             decision: 'selected',
                             reason: '',
@@ -2151,7 +2329,10 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Pilihan ${cand.name} (${gender === 'cowok' ? 'Putra' : 'Putri'}) disimpan sementara. Klik "Tinjau & Kirim Suara" setelah selesai!`);
+                        const labelPos = gender === 'cowok' ? 'Putra' : 'Putri';
+                        showNotification(res.changed
+                            ? `✓ Pilihan ${labelPos} diganti ke ${cand.name} — histori lama di admin otomatis diganti!`
+                            : `✓ Pilihan ${cand.name} (${labelPos}) langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2188,7 +2369,7 @@
             if (btnPrev) btnPrev.disabled = window.activeCatIndex === 0;
             if (btnNext) {
                 btnNext.textContent = window.activeCatIndex === CATEGORIES.length - 1
-                    ? '📋 Selesai & Kirim Suara →'
+                    ? '📋 Selesai & Lihat Rekap'
                     : 'Kategori Berikutnya →';
             }
 
@@ -2256,19 +2437,19 @@
                 if (stats.filledSlots === 0) {
                     noticeEl.innerHTML = `
                         <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
-                            <strong>Belum ada pilihan suara.</strong> Pilih minimal 1 kandidat di salah satu kategori sebelum mengirim suara.
+                            <strong>Belum ada pilihan suara.</strong> Pilih kandidat di kategori mana saja — setiap klik akan langsung tercatat otomatis.
                         </div>
                     `;
                 } else if (stats.completeCount < stats.activeCategories) {
                     noticeEl.innerHTML = `
-                        <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
-                            <strong>${stats.completeCount} dari ${stats.activeCategories} kategori</strong> sudah terisi lengkap (${stats.filledSlots} pilihan). Disarankan melengkapi semua kategori sebelum mengirim karena setelah dikirim, <strong>perangkat akan dikunci permanen</strong>.
+                        <div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
+                            ✓ <strong>${stats.completeCount} dari ${stats.activeCategories} kategori</strong> sudah tercatat live (${stats.filledSlots} pilihan). Anda masih bisa melengkapi atau mengubah pilihan (pilihan lama di admin otomatis terganti). Tekan <strong>Kunci Pilihan Permanen</strong> bila sudah yakin selesai.
                         </div>
                     `;
                 } else {
                     noticeEl.innerHTML = `
                         <div style="background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
-                            ✓ <strong>Semua ${stats.activeCategories} kategori aktif sudah lengkap!</strong> Klik tombol <strong>Kirim &amp; Kunci Suara Permanen</strong> di bawah untuk menyelesaikan voting.
+                            ✓ <strong>Semua ${stats.activeCategories} kategori aktif sudah tercatat otomatis!</strong> Anda masih bisa mengubah pilihan atau klik <strong>Kunci Pilihan Permanen</strong> untuk mengakhiri sesi voting.
                         </div>
                     `;
                 }
@@ -2471,6 +2652,10 @@
                 applyLockedUI();
                 return;
             }
+            if (isDeviceBound() && hasCompleteIdentity()) {
+                showNotification('Perangkat ini sudah terikat dengan identitas Anda (1 perangkat hanya untuk 1 pemilih).', false);
+                return;
+            }
             populateIdentityPicker();
             showIdentityError('');
             const isMandatory = forceMandatory || !hasCompleteIdentity();
@@ -2493,6 +2678,11 @@
         document.getElementById('btnSaveStudentIdentity')?.addEventListener('click', async () => {
             if (isDeviceLocked()) {
                 applyLockedUI();
+                return;
+            }
+            if (isDeviceBound() && hasCompleteIdentity()) {
+                if (modalIdentity) modalIdentity.style.display = 'none';
+                showNotification('Perangkat ini sudah terikat pada 1 pemilih dan tidak dapat mengganti identitas.', false);
                 return;
             }
             const btnSave = document.getElementById('btnSaveStudentIdentity');
@@ -2533,12 +2723,28 @@
                     showNotification('Perangkat ini sudah pernah melakukan voting dan dikunci permanen.', false);
                     return;
                 }
-                if (cloud.voterLocked) {
-                    showIdentityError(`Siswa ${namaVal} (${cls} • Absen ${abs}) sudah pernah mengirim suara voting sebelumnya. Setiap siswa hanya dapat memilih 1 kali.`);
+                if (cloud.deviceBound && cloud.deviceBound.voterKey && cloud.deviceBound.voterKey !== nextVoterKey) {
+                    await persistDeviceStateEverywhere(deviceId, cloud.deviceBound);
+                    window.activeStudent = {
+                        kelas: String(cloud.deviceBound.voterKelas || '').trim().toUpperCase(),
+                        absen: parseInt(cloud.deviceBound.voterAbsen, 10) || 0,
+                        nama: String(cloud.deviceBound.studentName || '').trim()
+                    };
+                    const boundRec = await cloudGetPath(`voting_ter_records/${cloud.deviceBound.voterKey}`).catch(() => null);
+                    const boundVotes = extractVotesFromCloudRecords(boundRec);
+                    if (Object.keys(boundVotes).length > 0) window.userVotes = boundVotes;
+                    updateIdentityUI();
+                    renderStage();
+                    if (modalIdentity) modalIdentity.style.display = 'none';
+                    showNotification(`Perangkat ini sudah terikat dengan ${window.activeStudent.nama} (${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}). 1 perangkat hanya untuk 1 pemilih.`, false);
                     return;
                 }
-                if (cloud.uidLocked) {
-                    showIdentityError('Akun Google yang sedang masuk sudah pernah digunakan untuk voting sebelumnya.');
+                if (cloud.voterBlocked) {
+                    showIdentityError(`Siswa ${namaVal} (${cls} • Absen ${abs}) sudah pernah/sedang melakukan voting dari perangkat lain. Setiap siswa hanya dapat memilih 1 kali.`);
+                    return;
+                }
+                if (cloud.uidBlocked) {
+                    showIdentityError('Akun Google yang sedang masuk sudah digunakan untuk voting sebelumnya.');
                     return;
                 }
 
@@ -2547,7 +2753,8 @@
                 try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
 
                 if (nextVoterKey !== prevVoterKey) {
-                    window.userVotes = loadLocalVotesForVoter(nextVoterKey);
+                    const cloudVotes = extractVotesFromCloudRecords(cloud.existingRecords);
+                    window.userVotes = Object.keys(cloudVotes).length > 0 ? cloudVotes : loadLocalVotesForVoter(nextVoterKey);
                     window.rejectDrafts = {};
                     renderStage();
                 }
@@ -2644,9 +2851,14 @@
 
             isSubmittingVotes = true;
             btnExecuteFinalSubmit.disabled = true;
-            btnExecuteFinalSubmit.textContent = 'Mengirim & Mengunci...';
+            btnExecuteFinalSubmit.textContent = 'Mengunci Pilihan...';
 
             try {
+                // Flush any in-flight live slot writes before locking
+                try {
+                    await Promise.all(Object.values(window.__slotSyncQueues || {}));
+                } catch (_) {}
+
                 const { deviceId } = await hydrateDeviceState();
                 const voterKey = getVoterKey();
                 const uid = window.currentUser ? (window.currentUser.uid || '') : '';
@@ -2658,15 +2870,15 @@
                 if (cloud.deviceLock) {
                     await persistDeviceStateEverywhere(deviceId, cloud.deviceLock);
                     applyLockedUI(cloud.deviceLock);
-                    showNotification('Perangkat ini sudah melakukan voting dan dikunci permanen.', false);
+                    showNotification('Perangkat ini sudah terkunci permanen.', false);
                     return;
                 }
-                if (cloud.voterLocked) {
-                    showErr(`Identitas ${window.activeStudent.nama} (${window.activeStudent.kelas} Absen ${window.activeStudent.absen}) sudah pernah mengirim suara voting sebelumnya.`);
+                if (cloud.voterBlocked) {
+                    showErr(`Identitas ${window.activeStudent.nama} (${window.activeStudent.kelas} Absen ${window.activeStudent.absen}) sudah digunakan di perangkat lain atau telah dikunci.`);
                     return;
                 }
-                if (cloud.uidLocked) {
-                    showErr('Akun Google yang Anda gunakan sudah pernah mengirim suara voting sebelumnya.');
+                if (cloud.uidBlocked) {
+                    showErr('Akun Google yang Anda gunakan sudah terkunci atau dipakai di perangkat lain.');
                     return;
                 }
 
@@ -2713,6 +2925,7 @@
                 }
 
                 const lockObj = {
+                    bound: true,
                     locked: true,
                     deviceId: deviceId,
                     voterKey: voterKey,
@@ -2723,10 +2936,11 @@
                     email: email,
                     fpHash: fpHash,
                     slotCount: validSlotCount,
+                    boundAt: (window.deviceLockInfo && window.deviceLockInfo.boundAt) || nowIso,
                     lockedAt: nowIso
                 };
 
-                // 3. Persist ballot + device lock + voter lock (+ uid lock if signed in)
+                // 3. Persist final synced ballot + device lock + voter lock (+ uid lock if signed in)
                 await cloudSetPath(`voting_ter_records/${voterKey}`, recordsPayload);
                 await Promise.all([
                     cloudSetPath(`voting_ter_voter_locks/${voterKey}`, lockObj),
@@ -2737,26 +2951,37 @@
                 // 4. Persist lock across all browser stores & switch to locked UI
                 await persistDeviceStateEverywhere(deviceId, lockObj);
                 applyLockedUI(lockObj);
-                showNotification('🎉 Suara voting Anda resmi terkirim dan perangkat dikunci permanen!');
+                showNotification('🎉 Pilihan voting Anda telah dikunci permanen!');
             } catch (err) {
-                console.error('Gagal mengirim suara final:', err);
-                showErr('Gagal mengirim suara ke server. Periksa koneksi internet Anda lalu coba lagi: ' + (err.message || err));
+                console.error('Gagal mengunci suara final:', err);
+                showErr('Gagal mengunci suara di server. Periksa koneksi internet Anda lalu coba lagi: ' + (err.message || err));
             } finally {
                 isSubmittingVotes = false;
                 if (btnExecuteFinalSubmit) {
                     btnExecuteFinalSubmit.disabled = false;
-                    btnExecuteFinalSubmit.textContent = '✓ Ya, Kirim & Kunci';
+                    btnExecuteFinalSubmit.textContent = '✓ Ya, Kunci Permanen';
                 }
             }
         });
 
-        // Cross-tab lock synchronization
+        // Cross-tab lock/binding synchronization
         window.addEventListener('storage', (e) => {
             if (e.key === DEVICE_LOCK_KEY && e.newValue) {
                 try {
-                    const lockObj = JSON.parse(e.newValue);
-                    if (lockObj && lockObj.locked === true) {
-                        applyLockedUI(lockObj);
+                    const stateObj = JSON.parse(e.newValue);
+                    if (stateObj && stateObj.locked === true) {
+                        applyLockedUI(stateObj);
+                    } else if (stateObj && stateObj.bound === true) {
+                        window.deviceLockInfo = pickStrongerDeviceState(window.deviceLockInfo, stateObj);
+                        if (stateObj.voterKelas && stateObj.voterAbsen && stateObj.studentName) {
+                            window.activeStudent = {
+                                kelas: String(stateObj.voterKelas).trim().toUpperCase(),
+                                absen: parseInt(stateObj.voterAbsen, 10) || 0,
+                                nama: String(stateObj.studentName).trim()
+                            };
+                        }
+                        if (modalIdentity) modalIdentity.style.display = 'none';
+                        updateIdentityUI();
                     }
                 } catch (_) {}
             }
@@ -2790,12 +3015,20 @@
             if (e.target.id === 'modalRecap') e.target.style.display = 'none';
         });
 
-        // Async Multi-Layer Lock Guard on Startup
+        // Async Multi-Layer Lock & Device-Binding Guard on Startup
         (async function initDeviceLockGuard() {
             try {
                 const state = await hydrateDeviceState();
                 if (state.lock && state.lock.locked === true) {
                     applyLockedUI(state.lock);
+                } else if (state.lock && state.lock.bound === true && state.lock.voterKelas && state.lock.voterAbsen && state.lock.studentName) {
+                    window.activeStudent = {
+                        kelas: String(state.lock.voterKelas).trim().toUpperCase(),
+                        absen: parseInt(state.lock.voterAbsen, 10) || 0,
+                        nama: String(state.lock.studentName).trim()
+                    };
+                    if (modalIdentity) modalIdentity.style.display = 'none';
+                    updateIdentityUI();
                 }
 
                 const currentVk = hasCompleteIdentity() ? getVoterKey() : '';
@@ -2829,7 +3062,30 @@
                     return;
                 }
 
-                if (!isDeviceLocked() && currentVk && cloud.voterLocked) {
+                // If device is bound in cloud (started voting on this device, not locked yet), restore its bound voter & live votes
+                if (cloud.deviceBound && cloud.deviceBound.voterKey) {
+                    await persistDeviceStateEverywhere(state.deviceId, cloud.deviceBound);
+                    window.activeStudent = {
+                        kelas: String(cloud.deviceBound.voterKelas || '').trim().toUpperCase(),
+                        absen: parseInt(cloud.deviceBound.voterAbsen, 10) || 0,
+                        nama: String(cloud.deviceBound.studentName || '').trim()
+                    };
+                    try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
+                    let recordsObj = cloud.deviceBound.voterKey === currentVk
+                        ? cloud.existingRecords
+                        : await cloudGetPath(`voting_ter_records/${cloud.deviceBound.voterKey}`).catch(() => null);
+                    const cloudVotes = extractVotesFromCloudRecords(recordsObj);
+                    if (Object.keys(cloudVotes).length > 0) {
+                        window.userVotes = cloudVotes;
+                        try { localStorage.setItem(getVoterVotesStorageKey(cloud.deviceBound.voterKey), JSON.stringify(window.userVotes)); } catch (_) {}
+                    }
+                    if (modalIdentity) modalIdentity.style.display = 'none';
+                    updateIdentityUI();
+                    renderStage();
+                    return;
+                }
+
+                if (!isDeviceLocked() && currentVk && cloud.voterBlocked) {
                     const oldName = window.activeStudent.nama;
                     const oldKelas = window.activeStudent.kelas;
                     const oldAbsen = window.activeStudent.absen;
@@ -2839,7 +3095,17 @@
                     updateIdentityUI();
                     renderStage();
                     openIdentityPickerModal(true);
-                    showIdentityError(`Identitas ${oldName} (${oldKelas} • Absen ${oldAbsen}) sudah pernah mengirim suara voting sebelumnya. Silakan pilih identitas Anda sendiri.`);
+                    showIdentityError(`Identitas ${oldName} (${oldKelas} • Absen ${oldAbsen}) sudah pernah/sedang melakukan voting dari perangkat lain. Silakan pilih identitas Anda sendiri.`);
+                    return;
+                }
+
+                if (!isDeviceLocked() && currentVk && cloud.existingRecords) {
+                    const cloudVotes = extractVotesFromCloudRecords(cloud.existingRecords);
+                    if (Object.keys(cloudVotes).length > 0) {
+                        window.userVotes = cloudVotes;
+                        try { localStorage.setItem(getVoterVotesStorageKey(currentVk), JSON.stringify(window.userVotes)); } catch (_) {}
+                        renderStage();
+                    }
                 }
             } catch (err) {
                 console.warn('Device lock guard check warning:', err);
@@ -2928,7 +3194,7 @@
                         }
                     } catch (_) {}
 
-                    if (!hasCompleteIdentity() && db) {
+                    if (!hasCompleteIdentity() && !isDeviceBound() && db) {
                         try {
                             const snap = await get(ref(db, `user_to_student/${user.uid}`));
                             if (snap.exists()) {
@@ -2950,7 +3216,14 @@
                                         applyLockedUI(cloud.deviceLock);
                                         return;
                                     }
-                                    if (!cloud.voterLocked && !cloud.uidLocked) {
+                                    if (cloud.deviceBound && cloud.deviceBound.voterKey) {
+                                        await persistDeviceStateEverywhere(window.deviceId, cloud.deviceBound);
+                                        window.activeStudent = {
+                                            kelas: String(cloud.deviceBound.voterKelas || '').trim().toUpperCase(),
+                                            absen: parseInt(cloud.deviceBound.voterAbsen, 10) || 0,
+                                            nama: String(cloud.deviceBound.studentName || '').trim()
+                                        };
+                                    } else if (!cloud.voterBlocked && !cloud.uidBlocked) {
                                         window.activeStudent = boundStudent;
                                         localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
                                         window.userVotes = loadLocalVotesForVoter(boundKey);
