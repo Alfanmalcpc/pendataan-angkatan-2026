@@ -411,9 +411,12 @@
                     <p>SMAN 1 SUMBERREJO • BUKU TAHUNAN</p>
                 </div>
             </a>
-            <div class="nav-links">
+            <div class="nav-links" style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <a href="index.html" class="nav-btn" style="text-decoration: none;">
                     <i class="fa-solid fa-house"></i> Beranda
+                </a>
+                <a href="voting-ter.html" class="nav-btn" style="text-decoration: none; background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); font-weight: 700;">
+                    <i class="fa-solid fa-check-to-slot"></i> Halaman Voting
                 </a>
             </div>
         </div>
@@ -782,7 +785,8 @@
             }
 
             selectAbsen.disabled = false;
-            const studentsInClass = (window.STUDENTS_DATA && window.STUDENTS_DATA[selectedClass]) || [];
+            const roster = window.studentRoster || window.STUDENTS_DATA || {};
+            const studentsInClass = roster[selectedClass] || [];
 
             for (let i = 1; i <= 36; i++) {
                 const opt = document.createElement('option');
@@ -798,13 +802,31 @@
             const absenVal = parseInt(selectAbsen.value, 10);
             if (!selectedClass || isNaN(absenVal)) return;
 
-            const studentsInClass = (window.STUDENTS_DATA && window.STUDENTS_DATA[selectedClass]) || [];
+            const roster = window.studentRoster || window.STUDENTS_DATA || {};
+            const studentsInClass = roster[selectedClass] || [];
             const student = studentsInClass.find(s => s.absen === absenVal);
             if (student) {
                 inputNama.value = student.nama || '';
-                if (student.gender) selectGender.value = student.gender;
+                const jkVal = student.jk || student.gender;
+                if (jkVal) selectGender.value = jkVal;
             }
         });
+
+        // Pre-fill category / gender if opened from voting-ter.html empty slot
+        (function applyQueryPrefill() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qCat = params.get('cat');
+                const qGender = params.get('gender');
+                if (qCat) {
+                    const foundCat = KARAKTER_DATA.find(c => c.id === qCat);
+                    if (foundCat) selectCategory(foundCat);
+                }
+                if (qGender === 'L' || qGender === 'P') {
+                    selectGender.value = qGender;
+                }
+            } catch (_) {}
+        })();
 
         // Photo Upload & 3:4 Aspect Ratio Auto-Crop
         const fileFoto = document.getElementById('fileFoto');
@@ -949,7 +971,7 @@
 
                 if (!res.ok) throw new Error("Gagal mengirim data: " + res.statusText);
 
-                alert("Pendaftaran nominasi karakter berhasil dikirim! Data kamu sudah berhasil tersimpan.");
+                alert("Pendaftaran nominasi karakter berhasil dikirim! Data kandidat langsung masuk ke halaman voting.");
                 
                 // Tetap di halaman ini & reset form dengan aman
                 formKandidat.reset();
@@ -958,7 +980,7 @@
 
                 inputCategoryId.value = '';
                 inputCategoryTitle.value = '';
-                selectorDisplay.innerHTML = '<span>Pilih kategori nominasi karakter...</span>';
+                selectorDisplay.innerHTML = '<i class="fa-solid fa-list-check" style="color: #39b7bb;"></i><span style="color: #64748b;">-- Klik untuk Memilih Karakter Nominasi --</span>';
                 activeCategoryBox.style.display = 'none';
                 categoryDropdownPanel.classList.remove('open');
                 renderCategoryOptions();

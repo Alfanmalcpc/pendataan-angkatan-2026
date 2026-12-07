@@ -6,101 +6,114 @@
     <title>Voting Ter- Angkatan - NEVASTRA 2026</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* Specific Styles for Voting Ter- matching style.css */
+        :root {
+            --bg-void: #07090e;
+            --surface-card: rgba(15, 23, 42, 0.78);
+            --surface-inner: rgba(30, 41, 59, 0.68);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --theme-accent: #38bdf8;
+            --theme-border: rgba(56, 189, 248, 0.35);
+            --theme-glow: rgba(56, 189, 248, 0.25);
+        }
+
         body {
-            background-color: #f8fafc;
-            color: var(--text, #334155);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-void) !important;
+            color: var(--text-primary) !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        #themeAnimCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.75;
+        }
+
+        .app-navbar {
+            position: relative;
+            z-index: 10;
+            background: rgba(7, 9, 14, 0.86) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+        }
+
+        .brand-text h1 { color: #ffffff !important; }
+        .brand-text p { color: #94a3b8 !important; }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
         }
 
         .main-wrapper-voting {
-            max-width: 860px;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 20px 16px 80px;
+            padding: 20px 16px 88px;
             width: 100%;
             box-sizing: border-box;
-        }
-
-        /* Category Horizontal Scroll Tab Bar */
-        .cat-tabs-container {
             position: relative;
-            margin-bottom: 20px;
+            z-index: 1;
         }
 
-        .cat-tabs-scroll {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 4px 2px 12px;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
+        .hero-banner {
+            background: rgba(15, 23, 42, 0.65) !important;
+            border: 1px solid var(--theme-border) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 18px;
+            padding: 22px 20px;
         }
 
-        .cat-tabs-scroll::-webkit-scrollbar {
-            height: 4px;
+        .hero-banner::after {
+            content: attr(data-anim-icon);
+            position: absolute;
+            right: 16px;
+            bottom: -14px;
+            font-size: 5rem;
+            opacity: 0.14;
+            pointer-events: none;
+            transform: rotate(-10deg);
         }
 
-        .cat-tabs-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+        .hero-title { color: #ffffff !important; }
+        .hero-subtitle { color: #94a3b8 !important; }
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: var(--theme-accent) !important;
+            border: 1px solid var(--theme-border) !important;
         }
 
-        .cat-tab-btn {
-            padding: 8px 14px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            border-radius: 999px;
-            background: #ffffff;
-            color: var(--text-muted, #64748b);
-            border: 1.5px solid var(--border, #e2e8f0);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-
-        .cat-tab-btn:hover {
-            border-color: var(--primary, #4361ee);
-            color: var(--primary, #4361ee);
-            background: #f1f5f9;
-        }
-
-        .cat-tab-btn.active {
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-        }
-
-        .cat-tab-btn .badge-voted {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-            display: inline-block;
-        }
-
-        /* Identity Bar */
         .voter-identity-bar {
-            background: #ffffff;
-            border: 1.5px solid var(--border, #e2e8f0);
-            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.68) !important;
+            border: 1px solid var(--theme-border) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 18px;
             padding: 14px 18px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
         .voter-identity-left {
@@ -113,147 +126,210 @@
             width: 42px;
             height: 42px;
             border-radius: 12px;
-            background: #eef2ff;
-            color: #4361ee;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--theme-accent);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
             flex-shrink: 0;
-            border: 1px solid #c7d2fe;
         }
 
-        .voter-name {
-            font-weight: 800;
-            font-size: 0.96rem;
-            color: #0f172a;
-            line-height: 1.3;
+        .voter-name { font-weight: 800; font-size: 0.96rem; color: #ffffff; line-height: 1.3; }
+        .voter-meta { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+
+        .cat-tabs-container { margin-bottom: 18px; }
+        .cat-tabs-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 2px 10px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
 
-        .voter-meta {
-            font-size: 0.78rem;
-            color: #64748b;
-            margin-top: 2px;
+        .cat-tab-btn {
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.7);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
         }
 
-        /* Category Card (Wireframe matching sketch) */
+        .cat-tab-btn:hover {
+            background: rgba(30, 41, 59, 0.85);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .cat-tab-btn.active {
+            background: linear-gradient(135deg, var(--theme-accent), rgba(255, 255, 255, 0.16));
+            color: #ffffff;
+            border-color: var(--theme-accent);
+            box-shadow: 0 4px 16px var(--theme-glow);
+        }
+
+        .cat-tab-count {
+            font-size: 0.68rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+        }
+
+        .badge-voted {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+        }
+
         .category-stage-card {
-            background: var(--stage-bg, rgba(255, 255, 255, 0.88));
-            border: 2px solid var(--theme-border, #e2e8f0);
+            background: var(--surface-card);
+            border: 1.5px solid var(--theme-border);
             border-radius: 24px;
-            padding: 26px 22px;
-            margin-bottom: 24px;
-            box-shadow: 0 16px 40px var(--theme-glow, rgba(0,0,0,0.06));
+            padding: 24px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--theme-glow);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s ease;
         }
+
+        @keyframes themePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.006); }
+            100% { transform: scale(1); }
+        }
+        .category-stage-card.anim-enter { animation: themePulse 0.4s ease-out; }
 
         .category-header-wrap {
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             padding-bottom: 16px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .cat-pill-number {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #f1f5f9;
-            color: #475569;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--theme-accent);
             font-size: 0.74rem;
             font-weight: 800;
             padding: 4px 14px;
             border-radius: 999px;
             margin-bottom: 10px;
             letter-spacing: 0.8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--theme-border);
         }
 
-        .cat-title {
-            font-size: 1.45rem;
+        .cat-title { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 8px; }
+        .cat-desc { font-size: 0.88rem; color: #94a3b8; line-height: 1.5; max-width: 600px; margin: 0 auto; }
+
+        .gender-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1.5px dashed rgba(148, 163, 184, 0.25);
+        }
+
+        .gender-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .gender-title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
             font-weight: 800;
-            color: #0f172a;
-            margin: 0 0 8px;
-            letter-spacing: -0.3px;
+            padding: 6px 14px;
+            border-radius: 999px;
         }
 
-        .cat-desc {
-            font-size: 0.88rem;
-            color: #64748b;
-            line-height: 1.5;
-            max-width: 580px;
-            margin: 0 auto;
+        .gender-badge-cowok {
+            background: rgba(59, 130, 246, 0.14);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.35);
         }
 
-        /* 2x2 Grid of Candidate Profiles (Wireframe matching sketch) */
+        .gender-badge-cewek {
+            background: rgba(244, 63, 94, 0.14);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+
+        .gender-status-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+        .status-waiting { background: rgba(255, 255, 255, 0.06); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .status-voted { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.38); }
+        .status-rejected { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.42); }
+        .status-single-alert { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
         .candidate-grid-2x2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
         }
 
+        .candidate-grid-single {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
         .cand-card {
-            background: var(--card-inner-bg, rgba(255, 255, 255, 0.78));
-            border: 1.5px solid var(--theme-border, #e2e8f0);
+            background: var(--surface-inner);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
-            padding: 16px 12px;
+            padding: 16px 14px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s ease;
             position: relative;
-            cursor: pointer;
             box-sizing: border-box;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
         }
 
-        .cand-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--theme-accent, #3b82f6);
-            box-shadow: 0 10px 25px var(--theme-glow, rgba(59, 130, 246, 0.2));
-        }
-
-        .cand-card:hover {
-            border-color: #3b82f6;
-            box-shadow: 0 6px 18px rgba(59, 130, 246, 0.12);
+        .cand-card.clickable-card { cursor: pointer; }
+        .cand-card.clickable-card:hover {
+            border-color: var(--theme-accent);
+            box-shadow: 0 8px 24px var(--theme-glow);
             transform: translateY(-2px);
-        }
-
-        .cand-card.is-selected {
-            border-color: #10b981;
-            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);
         }
 
         .cand-avatar-wrap {
             width: 100%;
-            max-width: 120px;
-            aspect-ratio: 1 / 1;
+            max-width: 132px;
+            aspect-ratio: 3 / 4;
             border-radius: 12px;
-            background: #f1f5f9;
-            border: 2px solid #e2e8f0;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
             overflow: hidden;
             margin: 0 auto 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .cand-card:hover .cand-avatar-wrap {
-            transform: scale(1.04);
-        }
-
-        .cand-card.is-selected .cand-avatar-wrap {
-            border-color: #10b981;
         }
 
         .cand-avatar-img {
@@ -264,40 +340,51 @@
         }
 
         .cand-name {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             font-weight: 800;
-            color: #0f172a;
+            color: #ffffff;
             margin: 0 0 4px;
             line-height: 1.3;
             word-break: break-word;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
         }
 
-        .cand-tagline {
-            font-size: 0.74rem;
-            color: #64748b;
+        .cand-class-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .cand-reason-box {
+            width: 100%;
+            font-size: 0.77rem;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 10px;
             margin-bottom: 12px;
-            font-weight: 500;
-            line-height: 1.35;
-            min-height: 32px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            line-height: 1.45;
+            text-align: left;
+            box-sizing: border-box;
+            max-height: 92px;
+            overflow-y: auto;
+            word-break: break-word;
         }
 
         .cand-btn-vote {
             width: 100%;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 700;
-            border: 1.5px solid #cbd5e1;
-            background: #f8fafc;
-            color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
             cursor: pointer;
             transition: all 0.2s ease;
             display: inline-flex;
@@ -306,19 +393,132 @@
             gap: 6px;
         }
 
-        .cand-card:hover .cand-btn-vote {
-            background: #e2e8f0;
-            border-color: #94a3b8;
+        .cand-card.is-selected-cowok {
+            border-color: #3b82f6 !important;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.25) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+            box-shadow: 0 0 24px rgba(59, 130, 246, 0.3) !important;
+        }
+        .cand-card.is-selected-cowok .cand-btn-vote { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+        .cand-card.is-selected-cewek {
+            border-color: #ec4899 !important;
+            background: linear-gradient(180deg, rgba(236, 72, 153, 0.24) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+            box-shadow: 0 0 24px rgba(236, 72, 153, 0.3) !important;
+        }
+        .cand-card.is-selected-cewek .cand-btn-vote { background: #db2777; border-color: #ec4899; color: #fff; }
+
+        .cand-card.is-approved-single {
+            border-color: #10b981 !important;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.25) !important;
         }
 
-        .cand-card.is-selected .cand-btn-vote {
+        .cand-card.is-rejected-single {
+            border-color: #ef4444 !important;
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
+            box-shadow: 0 0 24px rgba(239, 68, 68, 0.22) !important;
+        }
+
+        /* Single Candidate Notice & Decision Panel */
+        .single-candidate-banner {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            color: #fde68a;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .single-decision-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-single-approve {
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid rgba(16, 185, 129, 0.55);
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+            transition: all 0.2s ease;
+        }
+        .btn-single-approve:hover, .btn-single-approve.active {
             background: #059669;
+            border-color: #10b981;
             color: #ffffff;
-            border-color: #059669;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
         }
 
-        /* Step Navigation Bar */
+        .btn-single-reject {
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid rgba(239, 68, 68, 0.55);
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            transition: all 0.2s ease;
+        }
+        .btn-single-reject:hover, .btn-single-reject.active {
+            background: #dc2626;
+            border-color: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+        }
+
+        .single-reject-form {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1.5px solid rgba(239, 68, 68, 0.45);
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .single-reject-textarea {
+            width: 100%;
+            min-height: 78px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(7, 9, 14, 0.85);
+            color: #f8fafc;
+            font-size: 0.84rem;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .single-reject-textarea:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+        }
+
+        .empty-gender-box {
+            padding: 20px 16px;
+            border-radius: 16px;
+            border: 1.5px dashed rgba(148, 163, 184, 0.3);
+            background: rgba(15, 23, 42, 0.45);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.84rem;
+        }
+
         .step-nav-bar {
             display: flex;
             align-items: center;
@@ -334,478 +534,41 @@
             font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
-            border: 1.5px solid #e2e8f0;
-            background: #ffffff;
-            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
-
         .btn-nav-step:hover:not(:disabled) {
-            border-color: #3b82f6;
-            color: #2563eb;
-            background: #eff6ff;
+            border-color: var(--theme-accent);
+            color: var(--theme-accent);
         }
-
-        .btn-nav-step:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
+        .btn-nav-step:disabled { opacity: 0.4; cursor: not-allowed; }
         .btn-nav-step.btn-next {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
         }
 
-        .btn-nav-step.btn-next:hover:not(:disabled) {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
-            color: #ffffff;
+        @media (max-width: 560px) {
+            .main-wrapper-voting { padding: 14px 12px 72px; }
+            .category-stage-card { padding: 18px 12px; border-radius: 18px; }
+            .cat-title { font-size: 1.22rem; }
+            .candidate-grid-2x2 { gap: 10px; }
+            .cand-card { padding: 12px 10px; }
+            .cand-avatar-wrap { max-width: 98px; }
+            .single-decision-row { grid-template-columns: 1fr; }
+            .step-nav-bar { flex-direction: column; gap: 8px; }
+            .step-nav-bar > * { width: 100%; justify-content: center; box-sizing: border-box; }
         }
-
-        /* Responsive Breakpoints for Mobile */
-        @media (max-width: 520px) {
-            .main-wrapper-voting {
-                padding: 14px 12px 60px;
-            }
-
-            .category-stage-card {
-                padding: 18px 12px;
-                border-radius: 16px;
-            }
-
-            .cat-title {
-                font-size: 1.22rem;
-            }
-
-            .cat-desc {
-                font-size: 0.8rem;
-            }
-
-            .candidate-grid-2x2 {
-                gap: 8px;
-            }
-
-            .cand-card {
-                padding: 12px 8px;
-                border-radius: 12px;
-            }
-
-            .cand-avatar-wrap {
-                width: 100%;
-                max-width: 90px;
-                aspect-ratio: 1 / 1;
-                border-radius: 10px;
-                margin-bottom: 8px;
-            }
-
-            .cand-name {
-                font-size: 0.84rem;
-            }
-
-            .cand-tagline {
-                font-size: 0.7rem;
-                min-height: 28px;
-                margin-bottom: 8px;
-            }
-
-            .cand-btn-vote {
-                padding: 7px 6px;
-                font-size: 0.78rem;
-            }
-
-            .step-nav-bar {
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .step-nav-bar > * {
-                width: 100%;
-                justify-content: center;
-                box-sizing: border-box;
-            }
-
-            .voter-identity-bar {
-                padding: 12px 14px;
-            }
-        }
-
-        /* Dynamic Theme System & Gender Sub-Sections */
-        .category-stage-card {
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .gender-section {
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1.5px dashed rgba(226, 232, 240, 0.8);
-        }
-
-        .gender-section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .gender-title-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            padding: 6px 14px;
-            border-radius: 999px;
-            letter-spacing: 0.02em;
-        }
-
-        .gender-badge-cowok {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1.5px solid #bfdbfe;
-        }
-
-        .gender-badge-cewek {
-            background: #fdf2f8;
-            color: #db2777;
-            border: 1.5px solid #fbcfe8;
-        }
-
-        .gender-status-pill {
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .status-voted {
-            background: #ecfdf5;
-            color: #065f46;
-        }
-
-        .status-waiting {
-            background: #f1f5f9;
-            color: #64748b;
-        }
-
-        .cand-card.is-selected-cowok {
-            border-color: #2563eb !important;
-            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18) !important;
-        }
-
-        .cand-card.is-selected-cowok .cand-btn-vote {
-            background: #2563eb !important;
-            color: #ffffff !important;
-            border-color: #2563eb !important;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
-        }
-
-        .cand-card.is-selected-cewek {
-            border-color: #db2777 !important;
-            background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%) !important;
-            box-shadow: 0 6px 20px rgba(219, 39, 119, 0.18) !important;
-        }
-
-        .cand-card.is-selected-cewek .cand-btn-vote {
-            background: #db2777 !important;
-            color: #ffffff !important;
-            border-color: #db2777 !important;
-            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25) !important;
-        }
-
-
-        /* Full Page Dynamic Theming & Ambient Animation */
-        body {
-            transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease;
-            position: relative;
-            min-height: 100vh;
-        }
-
-        #themeAnimCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.85;
-            transition: opacity 0.5s ease;
-        }
-
-        .main-wrapper-voting {
-            position: relative;
-            z-index: 1;
-        }
-
-        .app-navbar {
-            position: relative;
-            z-index: 10;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: background 0.5s ease, border-color 0.5s ease;
-        }
-
-        .hero-banner {
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-banner::after {
-            content: attr(data-anim-icon);
-            position: absolute;
-            right: 15px;
-            bottom: -15px;
-            font-size: 5.5rem;
-            opacity: 0.16;
-            pointer-events: none;
-            transition: all 0.5s ease;
-            transform: rotate(-10deg);
-        }
-
-        .cat-tab-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .category-stage-card {
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Pulse aura on active category card */
-        @keyframes themePulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.008); }
-            100% { transform: scale(1); }
-        }
-
-        .category-stage-card.anim-enter {
-            animation: themePulse 0.45s ease-out;
-        }
-
-
-        /* Ultra-Clean Cinematic Dark Unified System */
-        :root {
-            --bg-void: #07090e;
-            --surface-card: rgba(15, 23, 42, 0.75);
-            --surface-inner: rgba(30, 41, 59, 0.65);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --theme-accent: #38bdf8;
-            --theme-border: rgba(56, 189, 248, 0.35);
-            --theme-glow: rgba(56, 189, 248, 0.25);
-        }
-
-        body {
-            background-color: var(--bg-void) !important;
-            color: var(--text-primary) !important;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background 0.6s ease;
-        }
-
-        .app-navbar {
-            background: rgba(7, 9, 14, 0.85) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-        }
-
-        .brand-text h1 {
-            color: #ffffff !important;
-        }
-        .brand-text p {
-            color: #94a3b8 !important;
-        }
-
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.06) !important;
-            color: #f1f5f9 !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        }
-
-        .hero-banner {
-            background: rgba(15, 23, 42, 0.6) !important;
-            border: 1px solid var(--theme-border) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
-            backdrop-filter: blur(12px) !important;
-            border-radius: 20px;
-        }
-
-        .hero-title {
-            color: #ffffff !important;
-        }
-        .hero-subtitle {
-            color: #94a3b8 !important;
-        }
-        .hero-badge {
-            background: rgba(255, 255, 255, 0.08) !important;
-            color: var(--theme-accent) !important;
-            border: 1px solid var(--theme-border) !important;
-        }
-
-        .voter-identity-bar {
-            background: rgba(15, 23, 42, 0.6) !important;
-            border: 1px solid var(--theme-border) !important;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
-            backdrop-filter: blur(12px) !important;
-            border-radius: 18px;
-        }
-        .voter-name {
-            color: #ffffff !important;
-        }
-        .voter-meta {
-            color: #94a3b8 !important;
-        }
-        .voter-icon-wrap {
-            background: rgba(255, 255, 255, 0.06) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            color: var(--theme-accent) !important;
-        }
-
-        .cat-tabs-scroll {
-            scrollbar-width: none;
-        }
-        .cat-tab-btn {
-            background: rgba(15, 23, 42, 0.65) !important;
-            color: #94a3b8 !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            backdrop-filter: blur(8px) !important;
-        }
-        .cat-tab-btn:hover {
-            background: rgba(30, 41, 59, 0.8) !important;
-            color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.2) !important;
-        }
-        .cat-tab-btn.active {
-            background: linear-gradient(135deg, var(--theme-accent), rgba(255, 255, 255, 0.1)) !important;
-            color: #ffffff !important;
-            border-color: var(--theme-accent) !important;
-            box-shadow: 0 4px 16px var(--theme-glow) !important;
-        }
-
-        .category-stage-card {
-            background: var(--surface-card) !important;
-            border: 1.5px solid var(--theme-border) !important;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--theme-glow) !important;
-            backdrop-filter: blur(20px) !important;
-            -webkit-backdrop-filter: blur(20px) !important;
-            border-radius: 24px;
-        }
-
-        .cat-title {
-            color: #ffffff !important;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-        .cat-desc {
-            color: #94a3b8 !important;
-        }
-        .cat-pill-number {
-            background: rgba(255, 255, 255, 0.06) !important;
-            color: var(--theme-accent) !important;
-            border: 1px solid var(--theme-border) !important;
-        }
-
-        .gender-badge-cowok {
-            background: rgba(59, 130, 246, 0.12) !important;
-            color: #60a5fa !important;
-            border: 1px solid rgba(59, 130, 246, 0.3) !important;
-        }
-        .gender-badge-cewek {
-            background: rgba(244, 63, 94, 0.12) !important;
-            color: #fb7185 !important;
-            border: 1px solid rgba(244, 63, 94, 0.3) !important;
-        }
-        .gender-status-pill.status-waiting {
-            background: rgba(255, 255, 255, 0.05) !important;
-            color: #94a3b8 !important;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .gender-status-pill.status-voted {
-            background: rgba(16, 185, 129, 0.15) !important;
-            color: #34d399 !important;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-
-        .cand-card {
-            background: var(--surface-inner) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            border-radius: 18px;
-            backdrop-filter: blur(10px) !important;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.2) !important;
-        }
-        .cand-card:hover {
-            border-color: var(--theme-accent) !important;
-            box-shadow: 0 8px 24px var(--theme-glow) !important;
-            transform: translateY(-3px) !important;
-        }
-        .cand-name {
-            color: #ffffff !important;
-        }
-        .cand-tagline {
-            color: #94a3b8 !important;
-        }
-        .cand-avatar-wrap {
-            background: rgba(15, 23, 42, 0.8) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        }
-        .cand-btn-vote {
-            background: rgba(255, 255, 255, 0.06) !important;
-            color: #f1f5f9 !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        }
-        .cand-card:hover .cand-btn-vote {
-            background: rgba(255, 255, 255, 0.12) !important;
-            color: #ffffff !important;
-        }
-        .cand-card.is-selected-cowok {
-            border-color: #3b82f6 !important;
-            background: linear-gradient(180deg, rgba(37, 99, 235, 0.22) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
-            box-shadow: 0 0 25px rgba(59, 130, 246, 0.3) !important;
-        }
-        .cand-card.is-selected-cowok .cand-btn-vote {
-            background: #2563eb !important;
-            border-color: #3b82f6 !important;
-            color: #ffffff !important;
-        }
-        .cand-card.is-selected-cewek {
-            border-color: #ec4899 !important;
-            background: linear-gradient(180deg, rgba(236, 72, 153, 0.22) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
-            box-shadow: 0 0 25px rgba(236, 72, 153, 0.3) !important;
-        }
-        .cand-card.is-selected-cewek .cand-btn-vote {
-            background: #db2777 !important;
-            border-color: #ec4899 !important;
-            color: #ffffff !important;
-        }
-
-        .btn-nav-step {
-            background: rgba(15, 23, 42, 0.7) !important;
-            color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        }
-        .btn-nav-step:hover:not(:disabled) {
-            border-color: var(--theme-accent) !important;
-            color: var(--theme-accent) !important;
-        }
-
     </style>
 </head>
 <body>
-    <!-- Dynamic Theme Canvas for Ambient Animations -->
     <canvas id="themeAnimCanvas"></canvas>
 
-    <!-- Top App Navigation Matching style.css -->
     <nav class="app-navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-brand">
@@ -815,133 +578,147 @@
                     <p>SMAN 1 SUMBERREJO • BUKU TAHUNAN</p>
                 </div>
             </a>
-            <div class="nav-links">
+            <div class="nav-links" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <a href="index.html" class="nav-btn" style="text-decoration: none;">
                     <i class="fa-solid fa-house"></i> Beranda
                 </a>
-                <a href="daftar-kandidat.html" class="nav-btn" style="text-decoration: none; background: rgba(57, 183, 187, 0.15); border: 1px solid rgba(57, 183, 187, 0.4); color: #39b7bb; font-weight: 700; border-radius: 999px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="daftar-kandidat.html" class="nav-btn" style="text-decoration: none; background: rgba(57, 183, 187, 0.15) !important; border: 1px solid rgba(57, 183, 187, 0.45) !important; color: #5eead4 !important; font-weight: 700; border-radius: 999px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-user-plus"></i> Daftar Kandidat
                 </a>
                 <button type="button" id="btnOpenRecap" class="btn btn-primary btn-sm" style="border-radius: 999px; padding: 6px 14px; font-weight: 700; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-                    <i class="fa-solid fa-list-check"></i> Rekap (<span id="recapBadgeCount">0</span>/16)
+                    <i class="fa-solid fa-list-check"></i> Rekap (<span id="recapBadgeCount">0</span>/<span id="recapTotalCount">16</span>)
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Main Wrapper -->
     <main class="main-wrapper-voting">
-
-        <!-- Hero Banner Matching index.html style -->
-        <div class="hero-banner" style="margin-bottom: 20px; padding: 24px 20px;">
+        <div class="hero-banner" id="heroBanner" data-anim-icon="🗳️">
             <div class="hero-content">
                 <span class="hero-badge">🗳️ SISTEM VOTING RESMI ANGKATAN 2026</span>
                 <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Buku Tahunan</h2>
                 <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0;">
-                    Pilih teman terbaikmu untuk setiap kategori Ter- angkatan. Tata letak 2×2 profil card terstandarisasi, responsif di semua perangkat ponsel dan laptop.
+                    Semua pendaftar dari halaman Daftar Kandidat tampil langsung secara real-time. Pilih <strong>1 pasangan Putra &amp; Putri</strong> di tiap nominasi. Jika hanya ada <strong>1 kandidat</strong> pada suatu posisi, berikan keputusan <strong>Setuju / Tidak Setuju</strong> beserta alasan jelas bila menolak.
                 </p>
             </div>
         </div>
 
-        <!-- Floating Alert / Toast -->
-        <div id="toastAlert" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06);"></div>
+        <div id="toastAlert" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"></div>
 
-        <!-- Voter Identity Card (Kunci Akses Profil Siswa) -->
         <div class="voter-identity-bar" id="voterIdentityBar">
             <div class="voter-identity-left">
                 <div class="voter-icon-wrap" id="voterIconBox">🎓</div>
                 <div>
-                    <div class="voter-name" id="voterNameText">Mode Pemilih Angkatan 2026</div>
-                    <div class="voter-meta" id="voterMetaText">Masuk dengan Akun Google untuk sinkronisasi resmi data buku tahunan.</div>
+                    <div class="voter-name" id="voterNameText">Identitas Pemilih Belum Dipilih</div>
+                    <div class="voter-meta" id="voterMetaText">Masuk Akun Google atau pilih Kelas &amp; Absen agar suaramu sah tercatat.</div>
                 </div>
             </div>
-            <div style="display: flex; gap: 8px; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <button type="button" id="btnPickStudentIdentity" class="btn btn-sm btn-outline" style="border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);">
+                    Pilih Kelas &amp; Absen
+                </button>
                 <button type="button" id="btnSignInGoogle" class="btn btn-sm btn-primary" style="border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #4361ee, #3a0ca3);">
                     Masuk Akun Google →
                 </button>
-                <span id="badgeVerified" style="display: none; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+                <span id="badgeVerified" style="display: none; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
                     ✓ Terverifikasi
                 </span>
             </div>
         </div>
 
-        <!-- 16 Categories Horizontal Scroll Tabs -->
         <div class="cat-tabs-container">
-            <div class="cat-tabs-scroll" id="catTabsScroll">
-                <!-- Dynamically populated 16 categories -->
-            </div>
+            <div class="cat-tabs-scroll" id="catTabsScroll"></div>
         </div>
 
-        <!-- Stage Card for Active Category (Wireframe matching sketch) -->
-        <div class="category-stage-card">
-            <!-- Header (ter- & keterangan ter) -->
+        <div class="category-stage-card" id="stageCard">
             <div class="category-header-wrap">
                 <div class="cat-pill-number" id="catPillNumber">KATEGORI 01 / 16</div>
-                <h2 class="cat-title" id="catTitle">TER-KOCAK 🎭</h2>
-                <p class="cat-desc" id="catDesc">
-                    Paling lucu, humoris, dan selalu jadi pencair suasana serta moodbooster di kelas maupun angkatan.
-                </p>
+                <h2 class="cat-title" id="catTitle">TER-KOCAK</h2>
+                <p class="cat-desc" id="catDesc">Memuat deskripsi nominasi...</p>
+                <div id="nomineeLoadingBanner" style="margin-top: 10px; font-size: 0.78rem; color: #38bdf8; font-weight: 700;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan data kandidat terdaftar dari database...
+                </div>
             </div>
 
-            <!-- Section 1: Nominasi Cowok -->
-            <div class="gender-section" style="margin-top: 14px; border-top: none;">
+            <!-- Section 1: Nominasi Laki-laki (Putra) -->
+            <div class="gender-section" style="margin-top: 10px; border-top: none; padding-top: 4px;">
                 <div class="gender-section-header">
                     <span class="gender-title-badge gender-badge-cowok">
-                        👦 PILIH KANDIDAT COWOK (PUTRA)
+                        👦 KANDIDAT LAKI-LAKI (PUTRA) <span id="countCowokBadge" style="opacity:0.85;">(0)</span>
                     </span>
-                    <span id="statusCowokPill" class="gender-status-pill status-waiting">Belum Memilih</span>
+                    <span id="statusCowokPill" class="gender-status-pill status-waiting">Memuat...</span>
                 </div>
-                <div class="candidate-grid-2x2" id="candidateGridCowok">
-                    <!-- Cards Cowok -->
-                </div>
+                <div id="cowokSingleBannerWrap"></div>
+                <div class="candidate-grid-2x2" id="candidateGridCowok"></div>
             </div>
 
-            <!-- Section 2: Nominasi Cewek -->
+            <!-- Section 2: Nominasi Perempuan (Putri) -->
             <div class="gender-section">
                 <div class="gender-section-header">
                     <span class="gender-title-badge gender-badge-cewek">
-                        👧 PILIH KANDIDAT CEWEK (PUTRI)
+                        👧 KANDIDAT PEREMPUAN (PUTRI) <span id="countCewekBadge" style="opacity:0.85;">(0)</span>
                     </span>
-                    <span id="statusCewekPill" class="gender-status-pill status-waiting">Belum Memilih</span>
+                    <span id="statusCewekPill" class="gender-status-pill status-waiting">Memuat...</span>
                 </div>
-                <div class="candidate-grid-2x2" id="candidateGridCewek">
-                    <!-- Cards Cewek -->
-                </div>
+                <div id="cewekSingleBannerWrap"></div>
+                <div class="candidate-grid-2x2" id="candidateGridCewek"></div>
             </div>
         </div>
 
-        <!-- Step Navigation Controls -->
         <div class="step-nav-bar">
             <button type="button" id="btnPrev" class="btn-nav-step" disabled>
                 ← Kategori Sebelumnya
             </button>
-            <div style="font-size: 0.82rem; font-weight: 700; color: #64748b; text-align: center;">
-                Tersimpan: <strong id="progressCount" style="color: #2563eb;">0</strong> dari 16 Kategori
+            <div style="font-size: 0.82rem; font-weight: 700; color: #94a3b8; text-align: center;">
+                Selesai: <strong id="progressCount" style="color: #38bdf8;">0</strong> dari <span id="progressTotal">16</span> Kategori Aktif
             </div>
             <button type="button" id="btnNext" class="btn-nav-step btn-next">
                 Kategori Berikutnya →
             </button>
         </div>
-
     </main>
 
+    <!-- Modal Pilih Identitas Siswa (Fallback / Tanpa Popup Google) -->
+    <div id="modalIdentityPicker" style="display: none; position: fixed; inset: 0; background: rgba(7, 9, 14, 0.78); backdrop-filter: blur(8px); z-index: 9998; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 20px; max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #ffffff;">Pilih Identitas Pemilih</h3>
+                <button type="button" id="btnCloseIdentityModal" style="background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer;">&times;</button>
+            </div>
+            <p style="margin: 0 0 14px; font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">
+                Pilih kelas dan nomor absen Anda (atau masuk dengan Akun Google) agar pilihan suara tercatat atas nama Anda.
+            </p>
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px;">Kelas</label>
+                <select id="pickerKelas" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: #1e293b; color: #f8fafc; font-size: 0.88rem;"></select>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px;">Absen &amp; Nama Siswa</label>
+                <select id="pickerAbsen" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: #1e293b; color: #f8fafc; font-size: 0.88rem;"></select>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="btnSaveStudentIdentity" style="flex: 1; padding: 11px 16px; border-radius: 10px; border: none; background: #2563eb; color: #ffffff; font-weight: 800; font-size: 0.86rem; cursor: pointer;">
+                    Simpan Identitas
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Recap Suara Siswa -->
-    <div id="modalRecap" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #ffffff; border-radius: 20px; max-width: 540px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);">
+    <div id="modalRecap" style="display: none; position: fixed; inset: 0; background: rgba(7, 9, 14, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #ffffff; border-radius: 20px; max-width: 580px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);">
             <div style="padding: 18px 20px; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
                 <div>
-                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;">
+                    <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">
                         📋 Rekap Pilihan Voting Ter-
                     </h3>
                     <p style="margin: 3px 0 0; font-size: 0.78rem; color: #64748b;">
-                        Daftar kandidat yang telah Anda pilih di 16 kategori.
+                        Ringkasan pasangan Putra &amp; Putri serta persetujuan calon tunggal beserta alasannya.
                     </p>
                 </div>
                 <button type="button" id="btnCloseRecap" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
             </div>
-            <div style="padding: 16px 20px; overflow-y: auto; flex: 1;" id="recapList">
-                <!-- Dynamically populated recap list -->
-            </div>
+            <div style="padding: 16px 20px; overflow-y: auto; flex: 1;" id="recapList"></div>
             <div style="padding: 14px 20px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; text-align: right;">
                 <button type="button" id="btnCloseRecapBottom" class="btn btn-secondary btn-sm" style="border-radius: 10px; font-weight: 700; padding: 8px 18px; cursor: pointer;">
                     Tutup Rekap
@@ -950,273 +727,164 @@
         </div>
     </div>
 
-    <!-- Student master data -->
     <script src="students-data.js"></script>
 
-    <!-- UI Logic Script (Direct execution, zero delay) -->
     <script>
-        // 16 Kategori dengan Skema Warna Harmonis & Spotlight Dinamis
+        const DB_BASE_URL = "https://nevastra-default-rtdb.asia-southeast1.firebasedatabase.app";
+        window.DB_BASE_URL = DB_BASE_URL;
+        const VOTES_STORAGE_KEY = "nevastra_ter_votes_v3";
+        const IDENTITY_STORAGE_KEY = "nevastra_voter_identity_v1";
+
         const CATEGORIES = [
-            { 
-                id: "ter_kocak", 
-                num: "01", 
-                title: "TER-KOCAK", 
-                desc: "Paling lucu, humoris, pencair suasana & moodbooster sejati di kelas maupun angkatan.",
-                icon: "🎭",
-                animType: "confetti_fireworks",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(245, 158, 11, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#f59e0b",
-                border: "rgba(245, 158, 11, 0.4)",
-                glow: "rgba(245, 158, 11, 0.25)",
-                colors: ["#fbbf24", "#f59e0b", "#d97706", "#fef08a", "#ffffff"]
-            },
-            { 
-                id: "ter_ambis", 
-                num: "02", 
-                title: "SI AMBIS", 
-                desc: "Paling rajin belajar, catatan teratur super rapi, dan langganan ranking juara kelas.",
-                icon: "📚",
-                animType: "geometry_sparks",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(59, 130, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#3b82f6",
-                border: "rgba(59, 130, 246, 0.4)",
-                glow: "rgba(59, 130, 246, 0.25)",
-                colors: ["#60a5fa", "#3b82f6", "#93c5fd", "#2563eb", "#ffffff"]
-            },
-            { 
-                id: "ter_ramah", 
-                num: "03", 
-                title: "SI HUMBLE", 
-                desc: "Super friendly, murah senyum, tutur kata lembut, dan akrab ke semua orang dari kelas 1 sampai 9.",
-                icon: "😊",
-                animType: "nature_ripples",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(16, 185, 129, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#10b981",
-                border: "rgba(16, 185, 129, 0.4)",
-                glow: "rgba(16, 185, 129, 0.25)",
-                colors: ["#34d399", "#10b981", "#6ee7b7", "#059669", "#ffffff"]
-            },
-            { 
-                id: "ter_imut", 
-                num: "04", 
-                title: "TER-IMUT", 
-                desc: "Memiliki pesona baby face, ekspresi gemas, dan tingkah laku yang paling menggemaskan.",
-                icon: "✨",
-                animType: "stardust_bubbles",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#f43f5e",
-                border: "rgba(244, 63, 94, 0.4)",
-                glow: "rgba(244, 63, 94, 0.25)",
-                colors: ["#fb7185", "#f43f5e", "#fda4af", "#e11d48", "#ffffff"]
-            },
-            { 
-                id: "ter_alim", 
-                num: "05", 
-                title: "TER-ALIM", 
-                desc: "Tutur kata sopan santun, pembawaan teduh menenangkan, dan selalu jadi pengingat ibadah.",
-                icon: "🤲",
-                animType: "sacred_halos",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(34, 197, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#22c55e",
-                border: "rgba(34, 197, 94, 0.4)",
-                glow: "rgba(34, 197, 94, 0.25)",
-                colors: ["#4ade80", "#22c55e", "#86efac", "#16a34a", "#ffffff"]
-            },
-            { 
-                id: "ter_calm", 
-                num: "06", 
-                title: "PALING SANTUY", 
-                desc: "Paling santai, cool, kepala dingin, dan tenang tak tergoyahkan menghadapi ujian & deadline.",
-                icon: "🧘",
-                animType: "fluid_waves",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(20, 184, 166, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#14b8a6",
-                border: "rgba(20, 184, 166, 0.4)",
-                glow: "rgba(20, 184, 166, 0.25)",
-                colors: ["#2dd4bf", "#14b8a6", "#5eead4", "#0d9488", "#ffffff"]
-            },
-            { 
-                id: "ter_organisasi", 
-                num: "07", 
-                title: "TER-ORGANISASI", 
-                desc: "Paling aktif OSIS, Pramuka, panitia event sekolah, berjiwa pemimpin dan sibuk rapat tiap hari.",
-                icon: "👔",
-                animType: "constellation_nodes",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(148, 163, 184, 0.22) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#94a3b8",
-                border: "rgba(148, 163, 184, 0.4)",
-                glow: "rgba(148, 163, 184, 0.22)",
-                colors: ["#cbd5e1", "#94a3b8", "#64748b", "#475569", "#ffffff"]
-            },
-            { 
-                id: "ter_royal", 
-                num: "08", 
-                title: "TER-ROYAL", 
-                desc: "Paling dermawan, berjiwa sultan, loyal tanpa pamrih, dan hobi mentraktir teman sekelas jajan.",
-                icon: "👑",
-                animType: "gold_gems",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(234, 179, 8, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#eab308",
-                border: "rgba(234, 179, 8, 0.4)",
-                glow: "rgba(234, 179, 8, 0.25)",
-                colors: ["#facc15", "#eab308", "#ca8a04", "#fef08a", "#ffffff"]
-            },
-            { 
-                id: "ter_gaming", 
-                num: "09", 
-                title: "TER-GAMING", 
-                desc: "Jago push rank, update info turnamen dan game, refleks tangan lincah, dan selalu siap mabar kapan saja.",
-                icon: "🎮",
-                animType: "pixel_glitch",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(139, 92, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#8b5cf6",
-                border: "rgba(139, 92, 246, 0.4)",
-                glow: "rgba(139, 92, 246, 0.25)",
-                colors: ["#a78bfa", "#8b5cf6", "#7c3aed", "#c4b5fd", "#ffffff"]
-            },
-            { 
-                id: "ter_lambat", 
-                num: "10", 
-                title: "PALING LAMBAT", 
-                desc: "Spesialis masuk gerbang sekolah detik-detik terakhir pas pintu pagar mau dikunci satpam.",
-                icon: "⏰",
-                animType: "clock_lasers",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(239, 68, 68, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#ef4444",
-                border: "rgba(239, 68, 68, 0.4)",
-                glow: "rgba(239, 68, 68, 0.25)",
-                colors: ["#f87171", "#ef4444", "#dc2626", "#fca5a5", "#ffffff"]
-            },
-            { 
-                id: "ter_atlit", 
-                num: "11", 
-                title: "TER-ATLIT", 
-                desc: "Jagoan tangguh di lapangan olahraga, berstamina baja, dan langganan menyumbang piala kejuaraan.",
-                icon: "⚽",
-                animType: "energy_lightning",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(6, 182, 212, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#06b6d4",
-                border: "rgba(6, 182, 212, 0.4)",
-                glow: "rgba(6, 182, 212, 0.25)",
-                colors: ["#22d3ee", "#06b6d4", "#0891b2", "#a5f3fc", "#ffffff"]
-            },
-            { 
-                id: "ter_kreatif", 
-                num: "12", 
-                title: "TER-KREATIF", 
-                desc: "Paling berseni, jago visual, ilustrasi, estetik, dan otaknya selalu melahirkan ide-ide unik out of the box.",
-                icon: "🎨",
-                animType: "chromatic_splashes",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(168, 85, 247, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#a855f7",
-                border: "rgba(168, 85, 247, 0.4)",
-                glow: "rgba(168, 85, 247, 0.25)",
-                colors: ["#c084fc", "#a855f7", "#9333ea", "#e9d5ff", "#ffffff"]
-            },
-            { 
-                id: "ter_tech", 
-                num: "13", 
-                title: "SI ANAK IT", 
-                desc: "Paling melek teknologi, jago komputer & software, dan jadi tempat konsultasi IT sekelas.",
-                icon: "💻",
-                animType: "cyber_matrix",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(14, 165, 233, 0.28) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#38bdf8",
-                border: "rgba(56, 189, 248, 0.4)",
-                glow: "rgba(56, 189, 248, 0.3)",
-                colors: ["#38bdf8", "#0ea5e9", "#0284c7", "#7dd3fc", "#ffffff"]
-            },
-            { 
-                id: "ter_tidur", 
-                num: "14", 
-                title: "TER-TIDUR", 
-                desc: "Paling sakti tidur di mana saja dan posisi apa saja begitu jam kosong atau waktu istirahat tiba.",
-                icon: "😴",
-                animType: "twilight_nebula",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(99, 102, 241, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#6366f1",
-                border: "rgba(99, 102, 241, 0.4)",
-                glow: "rgba(99, 102, 241, 0.25)",
-                colors: ["#818cf8", "#6366f1", "#4f46e5", "#c7d2fe", "#ffffff"]
-            },
-            { 
-                id: "ter_heboh", 
-                num: "15", 
-                title: "TER-HEBOH", 
-                desc: "Paling ekspresif, suara melengking penuh semangat, dan paling sukses bikin suasana kelas jadi hidup.",
-                icon: "📢",
-                animType: "sonic_shockwaves",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(217, 70, 239, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#d946ef",
-                border: "rgba(217, 70, 239, 0.4)",
-                glow: "rgba(217, 70, 239, 0.25)",
-                colors: ["#e879f9", "#d946ef", "#c026d3", "#f5d0fe", "#ffffff"]
-            },
-            { 
-                id: "ter_couple", 
-                num: "16", 
-                title: "PASANGAN FAVORIT", 
-                desc: "Dua sejoli atau duet sahabat paling kompak, serasi, dan ikonik yang tak terpisahkan sepanjang masa SMA.",
-                icon: "👥",
-                animType: "orbital_rings",
-                spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)",
-                accent: "#f43f5e",
-                border: "rgba(244, 63, 94, 0.4)",
-                glow: "rgba(244, 63, 94, 0.25)",
-                colors: ["#fb7185", "#f43f5e", "#fda4af", "#e11d48", "#ffffff"]
-            }
+            { id: "ter_kocak", num: "01", title: "TER-KOCAK", desc: "Paling lucu, humoris, pencair suasana & moodbooster sejati di kelas maupun angkatan.", icon: "🎭", animKey: "kocak", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(245, 158, 11, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f59e0b", border: "rgba(245, 158, 11, 0.4)", glow: "rgba(245, 158, 11, 0.25)" },
+            { id: "ter_ambis", num: "02", title: "SI AMBIS", desc: "Paling rajin belajar, catatan teratur super rapi, dan langganan ranking juara kelas.", icon: "📚", animKey: "ambis", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(59, 130, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#3b82f6", border: "rgba(59, 130, 246, 0.4)", glow: "rgba(59, 130, 246, 0.25)" },
+            { id: "ter_ramah", num: "03", title: "SI HUMBLE", desc: "Super friendly, murah senyum, tutur kata lembut, dan akrab ke semua orang dari kelas 1 sampai 9.", icon: "😊", animKey: "ramah", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(16, 185, 129, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#10b981", border: "rgba(16, 185, 129, 0.4)", glow: "rgba(16, 185, 129, 0.25)" },
+            { id: "ter_imut", num: "04", title: "TER-IMUT", desc: "Memiliki pesona baby face, ekspresi gemas, dan tingkah laku yang paling menggemaskan.", icon: "✨", animKey: "imut", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f43f5e", border: "rgba(244, 63, 94, 0.4)", glow: "rgba(244, 63, 94, 0.25)" },
+            { id: "ter_alim", num: "05", title: "TER-ALIM", desc: "Tutur kata sopan santun, pembawaan teduh menenangkan, dan selalu jadi pengingat ibadah.", icon: "🤲", animKey: "alim", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(34, 197, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#22c55e", border: "rgba(34, 197, 94, 0.4)", glow: "rgba(34, 197, 94, 0.25)" },
+            { id: "ter_calm", num: "06", title: "PALING SANTUY", desc: "Paling santai, cool, kepala dingin, dan tenang tak tergoyahkan menghadapi ujian & deadline.", icon: "🧘", animKey: "calm", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(20, 184, 166, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#14b8a6", border: "rgba(20, 184, 166, 0.4)", glow: "rgba(20, 184, 166, 0.25)" },
+            { id: "ter_organisasi", num: "07", title: "TER-ORGANISASI", desc: "Paling aktif OSIS, Pramuka, panitia event sekolah, berjiwa pemimpin dan sibuk rapat tiap hari.", icon: "👔", animKey: "organisasi", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(148, 163, 184, 0.22) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#94a3b8", border: "rgba(148, 163, 184, 0.4)", glow: "rgba(148, 163, 184, 0.22)" },
+            { id: "ter_royal", num: "08", title: "TER-ROYAL", desc: "Paling dermawan, berjiwa sultan, loyal tanpa pamrih, dan hobi mentraktir teman sekelas jajan.", icon: "👑", animKey: "royal", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(234, 179, 8, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#eab308", border: "rgba(234, 179, 8, 0.4)", glow: "rgba(234, 179, 8, 0.25)" },
+            { id: "ter_gaming", num: "09", title: "TER-GAMING", desc: "Jago push rank, update info turnamen dan game, refleks tangan lincah, dan selalu siap mabar kapan saja.", icon: "🎮", animKey: "gaming", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(139, 92, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#8b5cf6", border: "rgba(139, 92, 246, 0.4)", glow: "rgba(139, 92, 246, 0.25)" },
+            { id: "ter_lambat", num: "10", title: "PALING LAMBAT", desc: "Spesialis masuk gerbang sekolah detik-detik terakhir pas pintu pagar mau dikunci satpam.", icon: "⏰", animKey: "lambat", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(239, 68, 68, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#ef4444", border: "rgba(239, 68, 68, 0.4)", glow: "rgba(239, 68, 68, 0.25)" },
+            { id: "ter_atlit", num: "11", title: "TER-ATLIT", desc: "Jagoan tangguh di lapangan olahraga, berstamina baja, dan langganan menyumbang piala kejuaraan.", icon: "⚽", animKey: "atlit", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(6, 182, 212, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#06b6d4", border: "rgba(6, 182, 212, 0.4)", glow: "rgba(6, 182, 212, 0.25)" },
+            { id: "ter_kreatif", num: "12", title: "TER-KREATIF", desc: "Paling berseni, jago visual, ilustrasi, estetik, dan otaknya selalu melahirkan ide-ide unik out of the box.", icon: "🎨", animKey: "kreatif", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(168, 85, 247, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#a855f7", border: "rgba(168, 85, 247, 0.4)", glow: "rgba(168, 85, 247, 0.25)" },
+            { id: "ter_tech", num: "13", title: "SI ANAK IT", desc: "Paling melek teknologi, jago komputer & software, dan jadi tempat konsultasi IT sekelas.", icon: "💻", animKey: "tech", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(14, 165, 233, 0.28) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#38bdf8", border: "rgba(56, 189, 248, 0.4)", glow: "rgba(56, 189, 248, 0.3)" },
+            { id: "ter_tidur", num: "14", title: "TER-TIDUR", desc: "Paling sakti tidur di mana saja dan posisi apa saja begitu jam kosong atau waktu istirahat tiba.", icon: "😴", animKey: "tidur", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(99, 102, 241, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#6366f1", border: "rgba(99, 102, 241, 0.4)", glow: "rgba(99, 102, 241, 0.25)" },
+            { id: "ter_heboh", num: "15", title: "TER-HEBOH", desc: "Paling ekspresif, suara melengking penuh semangat, dan paling sukses bikin suasana kelas jadi hidup.", icon: "📢", animKey: "heboh", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(217, 70, 239, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#d946ef", border: "rgba(217, 70, 239, 0.4)", glow: "rgba(217, 70, 239, 0.25)" },
+            { id: "ter_couple", num: "16", title: "PASANGAN FAVORIT", desc: "Dua sejoli atau duet sahabat paling kompak, serasi, dan ikonik yang tak terpisahkan sepanjang masa SMA.", icon: "👥", animKey: "couple", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f43f5e", border: "rgba(244, 63, 94, 0.4)", glow: "rgba(244, 63, 94, 0.25)" }
         ];
 
-        // 4 Kandidat Cowok dan 4 Kandidat Cewek per Kategori
         const NOMINEE_DATA = {};
-        CATEGORIES.forEach(cat => {
-            NOMINEE_DATA[cat.id] = {
-                cowok: [
-                    { id: `${cat.id}_cowok_1`, name: "Kandidat Cowok 1", info: "Nominasi Putra Pilihan 1", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cowok_2`, name: "Kandidat Cowok 2", info: "Nominasi Putra Pilihan 2", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cowok_3`, name: "Kandidat Cowok 3", info: "Nominasi Putra Pilihan 3", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cowok_4`, name: "Kandidat Cowok 4", info: "Nominasi Putra Pilihan 4", photo: "assets/avatar_placeholder.png" }
-                ],
-                cewek: [
-                    { id: `${cat.id}_cewek_1`, name: "Kandidat Cewek 1", info: "Nominasi Putri Pilihan 1", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cewek_2`, name: "Kandidat Cewek 2", info: "Nominasi Putri Pilihan 2", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cewek_3`, name: "Kandidat Cewek 3", info: "Nominasi Putri Pilihan 3", photo: "assets/avatar_placeholder.png" },
-                    { id: `${cat.id}_cewek_4`, name: "Kandidat Cewek 4", info: "Nominasi Putri Pilihan 4", photo: "assets/avatar_placeholder.png" }
-                ]
-            };
-        });
+        CATEGORIES.forEach(cat => { NOMINEE_DATA[cat.id] = { cowok: [], cewek: [] }; });
 
-        // State
         window.activeCatIndex = 0;
-        window.userVotes = {}; // Key: catId -> { cowok: candId, cowokName: '', cewek: candId, cewekName: '' }
+        window.userVotes = {};
         window.activeStudent = null;
+        window.nomineesLoaded = false;
+        window.pendingVoteAction = null;
+        window.rejectDrafts = {}; // Key: `${catId}_${gender}` -> { open: bool, text: string }
 
-        // Load cached votes from localStorage
-        try {
-            const saved = localStorage.getItem('nevastra_ter_votes_v2');
-            if (saved) {
-                window.userVotes = JSON.parse(saved);
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function validateClearReason(rawText) {
+            const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+            if (clean.length < 15) {
+                return { ok: false, message: 'Alasan penolakan terlalu singkat. Jelaskan minimal 15 karakter dengan kalimat yang jelas.' };
             }
-        } catch (e) {}
+            const words = clean.match(/[A-Za-zÀ-ÿ0-9]{2,}/g) || [];
+            if (words.length < 3) {
+                return { ok: false, message: 'Harap tuliskan alasan yang jelas (minimal 3 kata yang bermakna).' };
+            }
+            const uniqueChars = new Set(clean.toLowerCase().replace(/\s+/g, '')).size;
+            if (uniqueChars < 6) {
+                return { ok: false, message: 'Alasan tidak boleh berupa karakter berulang. Tuliskan alasan penolakan yang jelas.' };
+            }
+            if (/^(?:saya|aku|kami)?\s*(?:tidak|tak|gak|ga|nggak|ndak|kurang|bukan)\s+(?:setuju|cocok|layak|sesuai|pantas)(?:\s+(?:banget|sekali|dipilih|terpilih))*[.!?\s]*$/i.test(clean)) {
+                return { ok: false, message: 'Jangan hanya menulis tidak setuju/kurang cocok. Jelaskan alasan spesifiknya.' };
+            }
+            return { ok: true, clean };
+        }
 
-        // Parse URL params for student lock
+        function getRoster() {
+            return window.studentRoster || window.STUDENTS_DATA || {};
+        }
+
+        function getVoterVotesStorageKey(voterKey) {
+            return voterKey ? `${VOTES_STORAGE_KEY}__${voterKey}` : VOTES_STORAGE_KEY;
+        }
+
+        function loadLocalVotesForVoter(voterKey) {
+            try {
+                if (voterKey) {
+                    const specific = localStorage.getItem(getVoterVotesStorageKey(voterKey));
+                    if (specific) return JSON.parse(specific) || {};
+                }
+                const savedV3 = localStorage.getItem(VOTES_STORAGE_KEY);
+                if (savedV3 && !voterKey) {
+                    return JSON.parse(savedV3) || {};
+                }
+            } catch (_) {}
+            return {};
+        }
+
+        // Load saved student identity first so votes stay isolated per voterKey
         try {
-            const params = new URLSearchParams(window.location.search);
-            const pKelas = params.get('kelas');
-            const pAbsen = parseInt(params.get('absen'), 10);
-            if (pKelas && pAbsen && window.studentRoster && window.studentRoster[pKelas]) {
-                const s = window.studentRoster[pKelas].find(item => item.absen === pAbsen);
-                if (s) {
-                    window.activeStudent = { kelas: pKelas, absen: pAbsen, nama: s.nama };
-                    const voterNameText = document.getElementById('voterNameText');
-                    const voterMetaText = document.getElementById('voterMetaText');
-                    if (voterNameText) voterNameText.textContent = `Pemilih: ${s.nama}`;
-                    if (voterMetaText) voterMetaText.textContent = `${pKelas} • Absen ${pAbsen} (Terkunci Sesuai Akun)`;
+            const savedIdentity = localStorage.getItem(IDENTITY_STORAGE_KEY);
+            if (savedIdentity) {
+                const parsedId = JSON.parse(savedIdentity);
+                if (parsedId && parsedId.kelas && parsedId.absen) {
+                    window.activeStudent = parsedId;
                 }
             }
-        } catch (e) {}
+        } catch (_) {}
 
-        // Toast Helper
+        // URL query overrides (?kelas=XII-2&absen=19&cat=ter_tech)
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const pKelas = (params.get('kelas') || '').trim().toUpperCase();
+            const pAbsen = parseInt(params.get('absen'), 10);
+            const pCat = params.get('cat');
+            if (pKelas && pAbsen) {
+                const roster = getRoster();
+                const found = roster[pKelas] && roster[pKelas].find(item => item.absen === pAbsen);
+                if (found) {
+                    window.activeStudent = { kelas: pKelas, absen: pAbsen, nama: found.nama };
+                    localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
+                }
+            }
+            if (pCat) {
+                const idx = CATEGORIES.findIndex(c => c.id === pCat);
+                if (idx >= 0) window.activeCatIndex = idx;
+            }
+        } catch (_) {}
+
+        // Load saved votes for resolved initial voter identity (with legacy v3 migration if matching activeStudent)
+        (function initLocalVotes() {
+            const initialKey = window.activeStudent ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : null;
+            let loaded = loadLocalVotesForVoter(initialKey);
+            if (initialKey && Object.keys(loaded).length === 0) {
+                try {
+                    const legacy = localStorage.getItem(VOTES_STORAGE_KEY);
+                    if (legacy) loaded = JSON.parse(legacy) || {};
+                } catch (_) {}
+            }
+            window.userVotes = loaded;
+        })();
+
+        function updateIdentityUI() {
+            const voterNameText = document.getElementById('voterNameText');
+            const voterMetaText = document.getElementById('voterMetaText');
+            const badgeVerified = document.getElementById('badgeVerified');
+            const btnPick = document.getElementById('btnPickStudentIdentity');
+
+            if (window.activeStudent) {
+                if (voterNameText) voterNameText.textContent = `Pemilih: ${window.activeStudent.nama}`;
+                if (voterMetaText) {
+                    const emailPart = window.currentUser && window.currentUser.email ? ` • ${window.currentUser.email}` : ' • Identitas Siswa Aktif';
+                    voterMetaText.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}${emailPart}`;
+                }
+                if (badgeVerified) badgeVerified.style.display = 'inline-block';
+                if (btnPick) btnPick.textContent = 'Ganti Siswa';
+            } else if (window.currentUser) {
+                if (voterNameText) voterNameText.textContent = `Pemilih: ${window.currentUser.displayName || 'Siswa Angkatan 2026'}`;
+                if (voterMetaText) voterMetaText.textContent = `${window.currentUser.email} (Akun Google Terverifikasi)`;
+                if (badgeVerified) badgeVerified.style.display = 'inline-block';
+                if (btnPick) btnPick.textContent = 'Tautkan Kelas & Absen';
+            } else {
+                if (voterNameText) voterNameText.textContent = 'Identitas Pemilih Belum Dipilih';
+                if (voterMetaText) voterMetaText.textContent = 'Masuk Akun Google atau pilih Kelas & Absen agar suaramu sah tercatat.';
+                if (badgeVerified) badgeVerified.style.display = 'none';
+                if (btnPick) btnPick.textContent = 'Pilih Kelas & Absen';
+            }
+        }
+
         function showNotification(msg, isSuccess = true) {
             const toast = document.getElementById('toastAlert');
             if (!toast) return;
@@ -1231,12 +899,118 @@
                 toast.style.color = '#991b1b';
                 toast.style.border = '1.5px solid #ef4444';
             }
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3000);
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
         }
 
-        // Render Category Tabs with Badges
+        // Parse & ingest kandidat_ter_registrations snapshot into NOMINEE_DATA
+        window.ingestNomineesSnapshot = function(rawObj) {
+            CATEGORIES.forEach(cat => { NOMINEE_DATA[cat.id] = { cowok: [], cewek: [] }; });
+
+            if (rawObj && typeof rawObj === 'object') {
+                // Deduplicate same student in same category keeping latest registration
+                const dedupedByStudent = new Map();
+                Object.keys(rawObj).forEach(firebaseKey => {
+                    const row = rawObj[firebaseKey];
+                    if (!row || !row.categoryId || !NOMINEE_DATA[row.categoryId]) return;
+                    const nama = String(row.nama || '').trim();
+                    if (!nama) return;
+                    const kelas = String(row.kelas || '').trim().toUpperCase();
+                    const absen = parseInt(row.absen, 10) || 0;
+                    const genderKey = row.gender === 'P' ? 'cewek' : 'cowok';
+                    const dedupKey = kelas && absen
+                        ? `${row.categoryId}__${kelas}__${absen}`
+                        : `${row.categoryId}__${genderKey}__${nama.toLowerCase()}`;
+
+                    const item = {
+                        id: firebaseKey,
+                        categoryId: row.categoryId,
+                        name: nama,
+                        kelas: kelas || '-',
+                        absen: absen,
+                        genderKey: genderKey,
+                        rawGender: row.gender === 'P' ? 'P' : 'L',
+                        info: String(row.keterangan || '').trim() || 'Terdaftar sebagai nominasi angkatan.',
+                        photo: row.photo || 'assets/avatar_placeholder.png',
+                        registeredAt: Number(row.registeredAt || 0)
+                    };
+
+                    const existing = dedupedByStudent.get(dedupKey);
+                    if (!existing || item.registeredAt >= existing.registeredAt) {
+                        dedupedByStudent.set(dedupKey, item);
+                    }
+                });
+
+                dedupedByStudent.forEach(item => {
+                    if (NOMINEE_DATA[item.categoryId]) {
+                        NOMINEE_DATA[item.categoryId][item.genderKey].push(item);
+                    }
+                });
+
+                CATEGORIES.forEach(cat => {
+                    NOMINEE_DATA[cat.id].cowok.sort((a, b) => a.registeredAt - b.registeredAt);
+                    NOMINEE_DATA[cat.id].cewek.sort((a, b) => a.registeredAt - b.registeredAt);
+                });
+            }
+
+            window.nomineesLoaded = true;
+            const banner = document.getElementById('nomineeLoadingBanner');
+            if (banner) {
+                const totalAll = CATEGORIES.reduce((acc, c) => acc + NOMINEE_DATA[c.id].cowok.length + NOMINEE_DATA[c.id].cewek.length, 0);
+                banner.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#34d399;"></i> Tersinkron live: <strong>${totalAll}</strong> kandidat terdaftar masuk langsung ke halaman voting.`;
+                banner.style.color = '#94a3b8';
+            }
+            renderStage();
+        };
+
+        // Initial REST load so candidates appear immediately even before ES module auth settles
+        (async function loadInitialNominees() {
+            try {
+                const res = await fetch(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                window.ingestNomineesSnapshot(data || {});
+            } catch (err) {
+                console.warn('REST initial load nominees failed:', err);
+                const banner = document.getElementById('nomineeLoadingBanner');
+                if (banner) {
+                    banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:#f87171;"></i> Gagal memuat daftar kandidat. Periksa koneksi internet Anda.`;
+                }
+            }
+        })();
+
+        function isSlotVoteValid(vote, list) {
+            if (!list || list.length === 0) return true;
+            if (!vote) return false;
+            if (list.length === 1) {
+                const only = list[0];
+                if (vote.candidateId !== only.id) return false;
+                if (vote.decision === 'setuju') return true;
+                if (vote.decision === 'tidak_setuju') {
+                    return validateClearReason(vote.reason).ok;
+                }
+                return false;
+            }
+            // Multi-candidate mode (>= 2): must match one of the listed candidates
+            return list.some(c => c.id === vote.candidateId);
+        }
+
+        function getCategoryCompletionState(catId) {
+            const cands = NOMINEE_DATA[catId] || { cowok: [], cewek: [] };
+            const hasAny = cands.cowok.length > 0 || cands.cewek.length > 0;
+            if (!hasAny) return { active: false, complete: false, partial: false };
+
+            const v = window.userVotes[catId] || {};
+            const cowokActive = cands.cowok.length > 0;
+            const cewekActive = cands.cewek.length > 0;
+            const cowokDone = !cowokActive || isSlotVoteValid(v.cowok, cands.cowok);
+            const cewekDone = !cewekActive || isSlotVoteValid(v.cewek, cands.cewek);
+
+            const complete = cowokDone && cewekDone;
+            const partial = !complete && ((cowokActive && isSlotVoteValid(v.cowok, cands.cowok)) || (cewekActive && isSlotVoteValid(v.cewek, cands.cewek)));
+            return { active: true, complete, partial };
+        }
+
         function renderCategoryTabs() {
             const container = document.getElementById('catTabsScroll');
             if (!container) return;
@@ -1246,20 +1020,21 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `cat-tab-btn ${idx === window.activeCatIndex ? 'active' : ''}`;
-                
-                const catVote = window.userVotes[cat.id] || {};
-                const isComplete = catVote.cowok && catVote.cewek;
-                const isHalf = (catVote.cowok || catVote.cewek) && !isComplete;
+
+                const cands = NOMINEE_DATA[cat.id] || { cowok: [], cewek: [] };
+                const totalCatCands = cands.cowok.length + cands.cewek.length;
+                const st = getCategoryCompletionState(cat.id);
 
                 let badgeHtml = '';
-                if (isComplete) {
-                    badgeHtml = '<span class="badge-voted" title="Lengkap (Cowok & Cewek)" style="background: #10b981;"></span>';
-                } else if (isHalf) {
-                    badgeHtml = '<span class="badge-voted" title="Baru memilih satu" style="background: #f59e0b;"></span>';
+                if (st.complete) {
+                    badgeHtml = '<span class="badge-voted" title="Kategori Selesai" style="background: #10b981;"></span>';
+                } else if (st.partial) {
+                    badgeHtml = '<span class="badge-voted" title="Sebagian Terisi" style="background: #f59e0b;"></span>';
                 }
 
                 btn.innerHTML = `
-                    <span>${cat.num}. ${cat.title.split(' ')[0]}</span>
+                    <span>${cat.num}. ${escapeHtml(cat.title)}</span>
+                    <span class="cat-tab-count">${totalCatCands}</span>
                     ${badgeHtml}
                 `;
                 btn.addEventListener('click', () => {
@@ -1275,16 +1050,12 @@
             }
         }
 
-
-        // ==========================================
-        // AMBIENT THEMATIC ANIMATION ENGINE (CANVAS)
-        // ==========================================
+        // Ambient Canvas Animation Engine
         const themeCanvas = document.getElementById('themeAnimCanvas');
         const tCtx = themeCanvas ? themeCanvas.getContext('2d') : null;
         let animParticles = [];
         let curAnimType = "kocak";
-        let curAnimColor = "#d97706";
-        let animationFrameId = null;
+        let curAnimColor = "#f59e0b";
 
         function resizeThemeCanvas() {
             if (!themeCanvas) return;
@@ -1294,50 +1065,49 @@
         }
         window.addEventListener('resize', resizeThemeCanvas);
 
+        function getCharForType(type) {
+            const map = {
+                kocak: ["😂", "🎭", "✨", "🎉"],
+                ambis: ["📚", "✍️", "A+", "💯"],
+                ramah: ["😊", "👋", "✨", "💚"],
+                imut: ["✨", "🎀", "💖", "⭐"],
+                alim: ["🤲", "🕊️", "✨", "🌙"],
+                calm: ["🧘", "🍃", "☁️", "🌊"],
+                organisasi: ["👔", "📋", "🏛️", "💼"],
+                royal: ["👑", "💎", "✨", "🪙"],
+                gaming: ["🎮", "🕹️", "👾", "⚡"],
+                lambat: ["⏰", "⏳", "💨", "🛑"],
+                atlit: ["⚽", "🏆", "🥇", "⚡"],
+                kreatif: ["🎨", "🖌️", "💡", "🌈"],
+                tech: ["01", "</>", "{ }", "💻"],
+                tidur: ["💤", "😴", "☁️", "🌙"],
+                heboh: ["📢", "💥", "🔥", "⚡"],
+                couple: ["❤️", "👥", "💫", "✨"]
+            };
+            const list = map[type] || ["✨", "🌟"];
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
         function initAnimParticles(type, color) {
             curAnimType = type;
             curAnimColor = color;
             animParticles = [];
             const W = window.innerWidth;
             const H = window.innerHeight;
-            const count = Math.min(26, Math.floor(W / 45));
-
+            const count = Math.min(24, Math.floor(W / 48));
             for (let i = 0; i < count; i++) {
                 animParticles.push({
                     x: Math.random() * W,
                     y: Math.random() * H,
-                    vx: (Math.random() - 0.5) * 1.2,
-                    vy: (Math.random() - 0.5) * 1.2 - 0.5,
-                    size: Math.random() * 18 + 10,
-                    alpha: Math.random() * 0.45 + 0.2,
+                    vx: (Math.random() - 0.5) * 1.1,
+                    vy: (Math.random() - 0.5) * 1.1 - 0.4,
+                    size: Math.random() * 16 + 10,
+                    alpha: Math.random() * 0.4 + 0.15,
                     rot: Math.random() * Math.PI * 2,
-                    vRot: (Math.random() - 0.5) * 0.04,
+                    vRot: (Math.random() - 0.5) * 0.03,
                     char: getCharForType(type)
                 });
             }
-        }
-
-        function getCharForType(type) {
-            const map = {
-                kocak: ["😂", "🤣", "✨", "🎭", "🎉"],
-                ambis: ["📚", "✍️", "📖", "A+", "💯", "✏️"],
-                ramah: ["😊", "👋", "🌸", "✨", "💚"],
-                imut: ["✨", "🎀", "💖", "🌸", "⭐"],
-                alim: ["🤲", "🕊️", "✨", "🌙", "🌿"],
-                calm: ["🧘", "🍃", "☁️", "🌊", "🫧"],
-                organisasi: ["👔", "📋", "📌", "🏛️", "💼"],
-                royal: ["👑", "💎", "💰", "✨", "🪙"],
-                gaming: ["🎮", "🕹️", "👾", "🎯", "⚡"],
-                lambat: ["⏰", "⏳", "🏃‍♂️", "💨", "🛑"],
-                atlit: ["⚽", "🏀", "🏆", "🥇", "⚡"],
-                kreatif: ["🎨", "🖌️", "✨", "💡", "🌈"],
-                tech: ["01", "10", "</>", "{ }", "💻", "⚡"],
-                tidur: ["💤", "😴", "☁️", "🌙", "🧸"],
-                heboh: ["📢", "📣", "💥", "🔥", "⚡"],
-                couple: ["❤️", "👥", "💫", "✨", "💍"]
-            };
-            const list = map[type] || ["✨", "🌟"];
-            return list[Math.floor(Math.random() * list.length)];
         }
 
         function runThemeAnimation() {
@@ -1345,72 +1115,319 @@
             const W = themeCanvas.width;
             const H = themeCanvas.height;
             tCtx.clearRect(0, 0, W, H);
-
             animParticles.forEach(p => {
                 p.x += p.vx;
                 p.y += p.vy;
                 p.rot += p.vRot;
-
                 if (p.x < -40) p.x = W + 40;
                 if (p.x > W + 40) p.x = -40;
                 if (p.y < -40) p.y = H + 40;
                 if (p.y > H + 40) p.y = -40;
-
                 tCtx.save();
                 tCtx.translate(p.x, p.y);
                 tCtx.rotate(p.rot);
                 tCtx.globalAlpha = p.alpha;
-
                 if (curAnimType === "tech") {
                     tCtx.font = `bold ${p.size}px monospace`;
                     tCtx.fillStyle = curAnimColor;
                     tCtx.shadowColor = curAnimColor;
                     tCtx.shadowBlur = 8;
-                    tCtx.fillText(p.char, 0, 0);
                 } else {
                     tCtx.font = `${p.size}px sans-serif`;
-                    tCtx.fillText(p.char, 0, 0);
                 }
-
+                tCtx.fillText(p.char, 0, 0);
                 tCtx.restore();
             });
-
-            animationFrameId = requestAnimationFrame(runThemeAnimation);
+            requestAnimationFrame(runThemeAnimation);
         }
 
-        // Apply Full-Page Dark Cinematic Dynamic Theme & Trigger VFX
         function applyDynamicTheme(cat) {
-            const body = document.body;
-            const hero = document.querySelector('.hero-banner');
-            const stageCard = document.querySelector('.category-stage-card');
-            const pill = document.getElementById('catPillNumber');
+            const stageCard = document.getElementById('stageCard');
+            const hero = document.getElementById('heroBanner');
             const root = document.documentElement;
-
             if (!stageCard) return;
 
-            // 1. Inject Theme Variables to Root for Instant Unified Accents
             root.style.setProperty('--theme-accent', cat.accent);
             root.style.setProperty('--theme-border', cat.border);
             root.style.setProperty('--theme-glow', cat.glow);
+            document.body.style.background = cat.spotlight;
+            if (hero) hero.setAttribute('data-anim-icon', cat.icon || '🗳️');
 
-            // 2. Set Cinematic Dynamic Radial Spotlight on Background
-            body.style.background = cat.spotlight;
-
-            // 3. Adapt Hero Banner
-            if (hero) {
-                hero.setAttribute('data-anim-icon', cat.icon || '🗳️');
-            }
-
-            // 4. Stage Card Trigger Reflow
             stageCard.classList.remove('anim-enter');
             void stageCard.offsetWidth;
             stageCard.classList.add('anim-enter');
 
-            // 5. Fire Procedural Canvas Visual Effects
-            initVfx(cat.animType, cat.colors, cat.accent);
+            initAnimParticles(cat.animKey || 'kocak', cat.accent);
         }
 
-        // Render Active Category Stage
+        function getVoterKey() {
+            if (window.activeStudent && window.activeStudent.kelas && window.activeStudent.absen) {
+                return `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
+            }
+            if (window.currentUser && window.currentUser.uid) {
+                return window.currentUser.uid;
+            }
+            return null;
+        }
+
+        function ensureVoterIdentityBeforeAction(callback) {
+            if (getVoterKey()) {
+                callback();
+                return;
+            }
+            window.pendingVoteAction = callback;
+            openIdentityPickerModal();
+            showNotification('Pilih Kelas & Absen (atau login Google) terlebih dahulu agar suaramu tercatat sah.', false);
+        }
+
+        function persistVote(catId, gender, votePayload) {
+            if (!window.userVotes[catId]) window.userVotes[catId] = {};
+            window.userVotes[catId][gender] = votePayload;
+            try {
+                const key = getVoterKey();
+                localStorage.setItem(getVoterVotesStorageKey(key), JSON.stringify(window.userVotes));
+            } catch (_) {}
+
+            if (window.syncToCloud) {
+                window.syncToCloud(catId, gender, votePayload);
+            }
+            renderStage();
+        }
+
+        function renderGenderSection(catId, gender, list, gridEl, pillEl, bannerEl, countEl) {
+            if (countEl) countEl.textContent = `(${list.length})`;
+            if (!gridEl) return;
+
+            const currentVote = (window.userVotes[catId] && window.userVotes[catId][gender]) || null;
+            const rawGenderCode = gender === 'cowok' ? 'L' : 'P';
+            const genderLabel = gender === 'cowok' ? 'Laki-laki (Putra)' : 'Perempuan (Putri)';
+
+            if (bannerEl) bannerEl.innerHTML = '';
+            gridEl.innerHTML = '';
+
+            // CASE 1: 0 Candidates
+            if (list.length === 0) {
+                gridEl.className = 'candidate-grid-single';
+                if (pillEl) {
+                    pillEl.className = 'gender-status-pill status-waiting';
+                    pillEl.textContent = 'Belum Ada Pendaftar';
+                }
+                gridEl.innerHTML = `
+                    <div class="empty-gender-box">
+                        <div style="margin-bottom: 10px;">
+                            ${window.nomineesLoaded
+                                ? `Belum ada kandidat <strong>${genderLabel}</strong> yang mendaftar di nominasi ini.`
+                                : 'Memuat data kandidat...'}
+                        </div>
+                        <a href="daftar-kandidat.html?cat=${encodeURIComponent(catId)}&gender=${rawGenderCode}"
+                           style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: rgba(57, 183, 187, 0.16); border: 1px solid rgba(57, 183, 187, 0.45); color: #5eead4; font-weight: 700; font-size: 0.8rem; text-decoration: none;">
+                            <i class="fa-solid fa-user-plus"></i> Daftarkan Kandidat ${gender === 'cowok' ? 'Putra' : 'Putri'} →
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            // CASE 2: SINGLE CANDIDATE (Exactly 1 registered -> Setuju / Tidak Setuju + mandatory clear reason)
+            if (list.length === 1) {
+                const cand = list[0];
+                const isThisCandVoted = currentVote && currentVote.candidateId === cand.id;
+                const isApproved = isThisCandVoted && currentVote.decision === 'setuju';
+                const isRejected = isThisCandVoted && currentVote.decision === 'tidak_setuju' && validateClearReason(currentVote.reason).ok;
+                const draftKey = `${catId}_${gender}`;
+                const draft = window.rejectDrafts[draftKey] || {
+                    open: false,
+                    text: isRejected ? currentVote.reason : ''
+                };
+                const showReasonBox = draft.open || isRejected;
+
+                if (pillEl) {
+                    if (isApproved) {
+                        pillEl.className = 'gender-status-pill status-voted';
+                        pillEl.textContent = '✓ Setuju Terpilih';
+                    } else if (isRejected) {
+                        pillEl.className = 'gender-status-pill status-rejected';
+                        pillEl.textContent = '✕ Tidak Setuju (Alasan Tercatat)';
+                    } else {
+                        pillEl.className = 'gender-status-pill status-single-alert';
+                        pillEl.textContent = 'Calon Tunggal • Butuh Persetujuan';
+                    }
+                }
+
+                if (bannerEl) {
+                    bannerEl.innerHTML = `
+                        <div class="single-candidate-banner">
+                            <i class="fa-solid fa-circle-info" style="font-size: 1.1rem; flex-shrink: 0;"></i>
+                            <div>
+                                <strong>Calon Tunggal (${escapeHtml(genderLabel)}):</strong> Hanya 1 kandidat mendaftar pada nominasi ini. Pilih <strong>Setuju</strong> jika kandidat layak terpilih, atau <strong>Tidak Setuju</strong> dengan menyebutkan alasan yang jelas.
+                            </div>
+                        </div>
+                    `;
+                }
+
+                gridEl.className = 'candidate-grid-single';
+                const card = document.createElement('div');
+                card.className = `cand-card ${isApproved ? 'is-approved-single' : (isRejected ? 'is-rejected-single' : '')}`;
+
+                const draftVal = escapeHtml(draft.text || '');
+                card.innerHTML = `
+                    <div class="cand-avatar-wrap" style="max-width: 150px;">
+                        <img src="${escapeHtml(cand.photo)}" alt="${escapeHtml(cand.name)}" class="cand-avatar-img" referrerpolicy="no-referrer" onerror="this.src='logo.svg'">
+                    </div>
+                    <div class="cand-name" style="font-size: 1.08rem;">${escapeHtml(cand.name)}</div>
+                    <div class="cand-class-pill">${escapeHtml(cand.kelas)}${cand.absen ? ` • Absen ${cand.absen}` : ''}</div>
+                    <div class="cand-reason-box">
+                        <strong style="color:#94a3b8;font-size:0.7rem;display:block;margin-bottom:2px;">ALASAN / KETERANGAN PENDAFTAR:</strong>
+                        ${escapeHtml(cand.info)}
+                    </div>
+                    <div style="font-size: 0.82rem; font-weight: 700; color: #e2e8f0; margin-bottom: 10px;">
+                        Apakah Anda setuju jika kandidat ini terpilih?
+                    </div>
+                    <div class="single-decision-row">
+                        <button type="button" class="btn-single-approve ${isApproved ? 'active' : ''}">
+                            <i class="fa-solid fa-circle-check"></i> ${isApproved ? 'Setuju Terpilih ✓' : 'Setuju Terpilih'}
+                        </button>
+                        <button type="button" class="btn-single-reject ${isRejected || draft.open ? 'active' : ''}">
+                            <i class="fa-solid fa-circle-xmark"></i> ${isRejected ? 'Tidak Setuju (Ubah Alasan)' : 'Tidak Setuju'}
+                        </button>
+                    </div>
+                    <div class="single-reject-form" style="display: ${showReasonBox ? 'block' : 'none'};">
+                        <label style="display:block; font-size:0.78rem; font-weight:800; color:#fca5a5; margin-bottom:6px;">
+                            Alasan Tidak Setuju (Wajib Jelas) *
+                        </label>
+                        <textarea class="single-reject-textarea" placeholder="Tuliskan alasan spesifik mengapa Anda tidak setuju kandidat ini terpilih (minimal 3 kata &amp; 15 karakter)...">${draftVal}</textarea>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                            <span class="reject-hint" style="font-size:0.72rem; color:#94a3b8;">
+                                ${isRejected ? 'Alasan Anda sudah tersimpan.' : 'Wajib diisi dengan jelas sebelum disimpan.'}
+                            </span>
+                            <button type="button" class="btn-submit-reject-reason" style="padding:8px 16px; border-radius:999px; border:none; background:#dc2626; color:#ffffff; font-weight:800; font-size:0.8rem; cursor:pointer;">
+                                Simpan Penolakan &amp; Alasan
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const btnApprove = card.querySelector('.btn-single-approve');
+                const btnReject = card.querySelector('.btn-single-reject');
+                const rejectForm = card.querySelector('.single-reject-form');
+                const textarea = card.querySelector('.single-reject-textarea');
+                const btnSaveReason = card.querySelector('.btn-submit-reject-reason');
+                const hintEl = card.querySelector('.reject-hint');
+
+                btnApprove.addEventListener('click', () => {
+                    ensureVoterIdentityBeforeAction(() => {
+                        window.rejectDrafts[draftKey] = { open: false, text: '' };
+                        persistVote(catId, gender, {
+                            mode: 'single',
+                            decision: 'setuju',
+                            reason: '',
+                            candidateId: cand.id,
+                            candidateName: cand.name,
+                            candidateKelas: cand.kelas,
+                            candidateAbsen: cand.absen
+                        });
+                        showNotification(`Persetujuan Anda untuk ${cand.name} tersimpan!`);
+                    });
+                });
+
+                btnReject.addEventListener('click', () => {
+                    window.rejectDrafts[draftKey] = {
+                        open: true,
+                        text: textarea.value || (isRejected ? currentVote.reason : '')
+                    };
+                    rejectForm.style.display = 'block';
+                    btnReject.classList.add('active');
+                    textarea.focus();
+                });
+
+                textarea.addEventListener('input', () => {
+                    window.rejectDrafts[draftKey] = { open: true, text: textarea.value };
+                    const v = validateClearReason(textarea.value);
+                    if (hintEl) {
+                        hintEl.textContent = v.ok ? 'Alasan sudah jelas — klik Simpan.' : v.message;
+                        hintEl.style.color = v.ok ? '#34d399' : '#fca5a5';
+                    }
+                });
+
+                btnSaveReason.addEventListener('click', () => {
+                    const check = validateClearReason(textarea.value);
+                    if (!check.ok) {
+                        if (hintEl) {
+                            hintEl.textContent = check.message;
+                            hintEl.style.color = '#f87171';
+                        }
+                        showNotification(check.message, false);
+                        textarea.focus();
+                        return;
+                    }
+                    ensureVoterIdentityBeforeAction(() => {
+                        window.rejectDrafts[draftKey] = { open: false, text: check.clean };
+                        persistVote(catId, gender, {
+                            mode: 'single',
+                            decision: 'tidak_setuju',
+                            reason: check.clean,
+                            candidateId: cand.id,
+                            candidateName: cand.name,
+                            candidateKelas: cand.kelas,
+                            candidateAbsen: cand.absen
+                        });
+                        showNotification(`Keputusan Tidak Setuju beserta alasan untuk ${cand.name} tersimpan!`);
+                    });
+                });
+
+                gridEl.appendChild(card);
+                return;
+            }
+
+            // CASE 3: >= 2 CANDIDATES (Choose 1 candidate for this gender)
+            gridEl.className = 'candidate-grid-2x2';
+            const selectedValid = isSlotVoteValid(currentVote, list);
+
+            if (pillEl) {
+                if (selectedValid) {
+                    pillEl.className = 'gender-status-pill status-voted';
+                    pillEl.textContent = `✓ ${gender === 'cowok' ? 'Putra' : 'Putri'} Terpilih`;
+                } else {
+                    pillEl.className = 'gender-status-pill status-waiting';
+                    pillEl.textContent = `Pilih 1 dari ${list.length} Kandidat`;
+                }
+            }
+
+            list.forEach(cand => {
+                const isSelected = selectedValid && currentVote && currentVote.candidateId === cand.id;
+                const card = document.createElement('div');
+                card.className = `cand-card clickable-card ${isSelected ? (gender === 'cowok' ? 'is-selected-cowok' : 'is-selected-cewek') : ''}`;
+                card.innerHTML = `
+                    <div class="cand-avatar-wrap">
+                        <img src="${escapeHtml(cand.photo)}" alt="${escapeHtml(cand.name)}" class="cand-avatar-img" referrerpolicy="no-referrer" onerror="this.src='logo.svg'">
+                    </div>
+                    <div class="cand-name">${escapeHtml(cand.name)}</div>
+                    <div class="cand-class-pill">${escapeHtml(cand.kelas)}${cand.absen ? ` • Absen ${cand.absen}` : ''}</div>
+                    <div class="cand-reason-box">${escapeHtml(cand.info)}</div>
+                    <button type="button" class="cand-btn-vote">
+                        ${isSelected ? '✓ Terpilih' : `Vote ${gender === 'cowok' ? 'Putra' : 'Putri'}`}
+                    </button>
+                `;
+
+                card.addEventListener('click', () => {
+                    ensureVoterIdentityBeforeAction(() => {
+                        persistVote(catId, gender, {
+                            mode: 'choice',
+                            decision: 'selected',
+                            reason: '',
+                            candidateId: cand.id,
+                            candidateName: cand.name,
+                            candidateKelas: cand.kelas,
+                            candidateAbsen: cand.absen
+                        });
+                        showNotification(`Pilihan Anda untuk ${cand.name} (${gender === 'cowok' ? 'Putra' : 'Putri'}) tersimpan!`);
+                    });
+                });
+
+                gridEl.appendChild(card);
+            });
+        }
+
         function renderStage() {
             const cat = CATEGORIES[window.activeCatIndex];
             const pill = document.getElementById('catPillNumber');
@@ -1420,139 +1437,90 @@
             const gridCewek = document.getElementById('candidateGridCewek');
             const statusCowokPill = document.getElementById('statusCowokPill');
             const statusCewekPill = document.getElementById('statusCewekPill');
+            const bannerCowok = document.getElementById('cowokSingleBannerWrap');
+            const bannerCewek = document.getElementById('cewekSingleBannerWrap');
+            const countCowokBadge = document.getElementById('countCowokBadge');
+            const countCewekBadge = document.getElementById('countCewekBadge');
             const btnPrev = document.getElementById('btnPrev');
             const btnNext = document.getElementById('btnNext');
 
             if (pill) pill.textContent = `KATEGORI ${cat.num} / 16`;
-            if (title) title.textContent = cat.title;
+            if (title) title.textContent = `${cat.title} ${cat.icon}`;
             if (desc) desc.textContent = cat.desc;
 
-            // Apply Dynamic Category Aesthetic Theme
             applyDynamicTheme(cat);
 
             if (btnPrev) btnPrev.disabled = window.activeCatIndex === 0;
             if (btnNext) {
-                if (window.activeCatIndex === CATEGORIES.length - 1) {
-                    btnNext.textContent = '📋 Selesai & Buka Rekap';
-                } else {
-                    btnNext.textContent = 'Kategori Berikutnya →';
-                }
+                btnNext.textContent = window.activeCatIndex === CATEGORIES.length - 1
+                    ? '📋 Selesai & Buka Rekap'
+                    : 'Kategori Berikutnya →';
             }
-
-            const currentCatVote = window.userVotes[cat.id] || {};
-
-            // Render Status Pills
-            if (statusCowokPill) {
-                if (currentCatVote.cowok) {
-                    statusCowokPill.className = 'gender-status-pill status-voted';
-                    statusCowokPill.textContent = '✓ Cowok Terpilih';
-                } else {
-                    statusCowokPill.className = 'gender-status-pill status-waiting';
-                    statusCowokPill.textContent = 'Pilih 1 Kandidat Cowok';
-                }
-            }
-            if (statusCewekPill) {
-                if (currentCatVote.cewek) {
-                    statusCewekPill.className = 'gender-status-pill status-voted';
-                    statusCewekPill.textContent = '✓ Cewek Terpilih';
-                } else {
-                    statusCewekPill.className = 'gender-status-pill status-waiting';
-                    statusCewekPill.textContent = 'Pilih 1 Kandidat Cewek';
-                }
-            }
-
-            // Render Cards Helper
-            const renderCardList = (container, list, gender) => {
-                if (!container) return;
-                container.innerHTML = '';
-                const selectedCandId = gender === 'cowok' ? currentCatVote.cowok : currentCatVote.cewek;
-
-                list.forEach(cand => {
-                    const isSelected = selectedCandId === cand.id;
-                    const card = document.createElement('div');
-                    card.className = `cand-card ${isSelected ? (gender === 'cowok' ? 'is-selected-cowok' : 'is-selected-cewek') : ''}`;
-                    card.innerHTML = `
-                        <div class="cand-avatar-wrap">
-                            <img src="${cand.photo}" alt="${cand.name}" class="cand-avatar-img" onerror="this.src='logo.svg'">
-                        </div>
-                        <div class="cand-name">${cand.name}</div>
-                        <div class="cand-tagline">${cand.info}</div>
-                        <button type="button" class="cand-btn-vote">
-                            ${isSelected ? '✓ Terpilih' : `Vote ${gender === 'cowok' ? 'Putra' : 'Putri'}`}
-                        </button>
-                    `;
-
-                    card.addEventListener('click', () => {
-                        castVoteGender(cat.id, gender, cand.id, cand.name);
-                    });
-
-                    container.appendChild(card);
-                });
-            };
 
             const candidates = NOMINEE_DATA[cat.id] || { cowok: [], cewek: [] };
-            renderCardList(gridCowok, candidates.cowok, 'cowok');
-            renderCardList(gridCewek, candidates.cewek, 'cewek');
+            renderGenderSection(cat.id, 'cowok', candidates.cowok, gridCowok, statusCowokPill, bannerCowok, countCowokBadge);
+            renderGenderSection(cat.id, 'cewek', candidates.cewek, gridCewek, statusCewekPill, bannerCewek, countCewekBadge);
 
             updateCounters();
             renderCategoryTabs();
         }
+        window.renderStage = renderStage;
 
-        // Vote Action for Specific Gender
-        function castVoteGender(catId, gender, candId, candName) {
-            if (!window.userVotes[catId]) {
-                window.userVotes[catId] = {};
-            }
-            window.userVotes[catId][gender] = candId;
-            window.userVotes[catId][gender + 'Name'] = candName;
-
-            try {
-                localStorage.setItem('nevastra_ter_votes_v2', JSON.stringify(window.userVotes));
-            } catch (e) {}
-
-            renderStage();
-            showNotification(`Suara Anda untuk ${candName} (${gender === 'cowok' ? 'Cowok' : 'Cewek'}) berhasil disimpan!`);
-
-            if (window.syncToCloud) {
-                window.syncToCloud(catId, gender, candId, candName);
-            }
-        }
-
-        // Counter Progress
         function updateCounters() {
+            let activeCategories = 0;
             let completeCount = 0;
             CATEGORIES.forEach(c => {
-                const v = window.userVotes[c.id];
-                if (v && v.cowok && v.cewek) {
-                    completeCount++;
+                const st = getCategoryCompletionState(c.id);
+                if (st.active) {
+                    activeCategories++;
+                    if (st.complete) completeCount++;
                 }
             });
 
+            const totalDisp = activeCategories > 0 ? activeCategories : 16;
             const progress = document.getElementById('progressCount');
+            const progressTotal = document.getElementById('progressTotal');
             const badge = document.getElementById('recapBadgeCount');
+            const badgeTotal = document.getElementById('recapTotalCount');
             if (progress) progress.textContent = completeCount;
+            if (progressTotal) progressTotal.textContent = totalDisp;
             if (badge) badge.textContent = completeCount;
+            if (badgeTotal) badgeTotal.textContent = totalDisp;
         }
 
-        // Modal Recap
-        function openRecap() {
-            const list = document.getElementById('recapList');
-            const modal = document.getElementById('modalRecap');
-            if (!list || !modal) return;
-            list.innerHTML = '';
+        function formatRecapSlot(label, icon, vote, list) {
+            if (!list || list.length === 0) {
+                return `${icon} ${label}: <span style="color:#64748b;">Belum ada kandidat mendaftar</span>`;
+            }
+            if (!isSlotVoteValid(vote, list)) {
+                return `${icon} ${label}: <strong style="color:#ef4444;">Belum Memilih</strong>`;
+            }
+            if (list.length === 1) {
+                if (vote.decision === 'setuju') {
+                    return `${icon} ${label} (Calon Tunggal): <strong style="color:#059669;">✓ Setuju — ${escapeHtml(vote.candidateName)}</strong>`;
+                }
+                return `${icon} ${label} (Calon Tunggal): <strong style="color:#dc2626;">✕ Tidak Setuju — ${escapeHtml(vote.candidateName)}</strong><br><span style="font-size:0.74rem;color:#475569;margin-left:18px;">Alasan: "${escapeHtml(vote.reason)}"</span>`;
+            }
+            return `${icon} ${label}: <strong style="color:#0f172a;">✓ ${escapeHtml(vote.candidateName)}</strong> <span style="color:#64748b;">(${escapeHtml(vote.candidateKelas || '')})</span>`;
+        }
 
-            CATEGORIES.forEach((cat) => {
+        function openRecap() {
+            const listEl = document.getElementById('recapList');
+            const modal = document.getElementById('modalRecap');
+            if (!listEl || !modal) return;
+            listEl.innerHTML = '';
+
+            CATEGORIES.forEach((cat, idx) => {
+                const cands = NOMINEE_DATA[cat.id] || { cowok: [], cewek: [] };
                 const v = window.userVotes[cat.id] || {};
-                const cowokName = v.cowokName || null;
-                const cewekName = v.cewekName || null;
-                const isComplete = cowokName && cewekName;
+                const st = getCategoryCompletionState(cat.id);
 
                 const item = document.createElement('div');
                 item.style.padding = '12px 14px';
                 item.style.marginBottom = '10px';
                 item.style.borderRadius = '14px';
-                item.style.border = isComplete ? '1.5px solid #a7f3d0' : '1.5px solid #e2e8f0';
-                item.style.background = isComplete ? '#f0fdf4' : '#f8fafc';
+                item.style.border = st.complete ? '1.5px solid #a7f3d0' : '1.5px solid #e2e8f0';
+                item.style.background = st.complete ? '#f0fdf4' : '#f8fafc';
                 item.style.display = 'flex';
                 item.style.alignItems = 'center';
                 item.style.justifyContent = 'space-between';
@@ -1561,74 +1529,258 @@
                 item.innerHTML = `
                     <div style="flex: 1;">
                         <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a; margin-bottom: 4px;">
-                            ${cat.num}. ${cat.title}
+                            ${cat.num}. ${escapeHtml(cat.title)} ${cat.icon}
                         </div>
-                        <div style="font-size: 0.76rem; color: #334155; line-height: 1.4;">
-                            👦 Cowok: <strong>${cowokName || '<span style="color:#ef4444;">Belum Memilih</span>'}</strong><br>
-                            👧 Cewek: <strong>${cewekName || '<span style="color:#ef4444;">Belum Memilih</span>'}</strong>
+                        <div style="font-size: 0.77rem; color: #334155; line-height: 1.5;">
+                            ${formatRecapSlot('Putra', '👦', v.cowok, cands.cowok)}<br>
+                            ${formatRecapSlot('Putri', '👧', v.cewek, cands.cewek)}
                         </div>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline" style="border-radius: 8px; font-size: 0.74rem; padding: 5px 12px; cursor: pointer; white-space: nowrap;">
-                        Ubah
+                        Buka
                     </button>
                 `;
 
                 item.querySelector('button').addEventListener('click', () => {
-                    const idx = CATEGORIES.findIndex(c => c.id === cat.id);
-                    if (idx !== -1) {
-                        window.activeCatIndex = idx;
-                        renderStage();
-                        modal.style.display = 'none';
-                    }
+                    window.activeCatIndex = idx;
+                    renderStage();
+                    modal.style.display = 'none';
                 });
 
-                list.appendChild(item);
+                listEl.appendChild(item);
             });
 
             modal.style.display = 'flex';
         }
 
-                // Initial Render
+        // Identity Picker Modal setup
+        const modalIdentity = document.getElementById('modalIdentityPicker');
+        const pickerKelas = document.getElementById('pickerKelas');
+        const pickerAbsen = document.getElementById('pickerAbsen');
+
+        function populateIdentityPicker() {
+            if (!pickerKelas || !pickerAbsen) return;
+            const roster = getRoster();
+            const classes = ["XII-1","XII-2","XII-3","XII-4","XII-5","XII-6","XII-7","XII-8","XII-9"];
+            pickerKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+            classes.forEach(k => {
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.textContent = k;
+                pickerKelas.appendChild(opt);
+            });
+
+            const fillAbsen = (cls) => {
+                pickerAbsen.innerHTML = '<option value="">-- Pilih Nomor Absen & Nama --</option>';
+                const list = roster[cls] || [];
+                list.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.absen;
+                    opt.textContent = `Absen ${s.absen} - ${s.nama}`;
+                    pickerAbsen.appendChild(opt);
+                });
+            };
+
+            pickerKelas.onchange = () => fillAbsen(pickerKelas.value);
+            if (window.activeStudent && window.activeStudent.kelas) {
+                pickerKelas.value = window.activeStudent.kelas;
+                fillAbsen(window.activeStudent.kelas);
+                pickerAbsen.value = String(window.activeStudent.absen || '');
+            } else {
+                fillAbsen('');
+            }
+        }
+
+        function openIdentityPickerModal() {
+            populateIdentityPicker();
+            if (modalIdentity) modalIdentity.style.display = 'flex';
+        }
+
+        document.getElementById('btnPickStudentIdentity')?.addEventListener('click', openIdentityPickerModal);
+        document.getElementById('btnCloseIdentityModal')?.addEventListener('click', () => {
+            if (modalIdentity) modalIdentity.style.display = 'none';
+            window.pendingVoteAction = null;
+        });
+        document.getElementById('btnSaveStudentIdentity')?.addEventListener('click', () => {
+            const cls = pickerKelas?.value;
+            const abs = parseInt(pickerAbsen?.value, 10);
+            if (!cls || isNaN(abs)) {
+                showNotification('Pilih kelas dan nomor absen siswa terlebih dahulu.', false);
+                return;
+            }
+            const prevVoterKey = getVoterKey();
+            const roster = getRoster();
+            const found = (roster[cls] || []).find(s => s.absen === abs);
+            window.activeStudent = { kelas: cls, absen: abs, nama: found ? found.nama : `Siswa ${cls} #${abs}` };
+            try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
+            const nextVoterKey = getVoterKey();
+            if (nextVoterKey !== prevVoterKey) {
+                window.userVotes = loadLocalVotesForVoter(nextVoterKey);
+                window.rejectDrafts = {};
+                renderStage();
+            }
+            updateIdentityUI();
+            if (modalIdentity) modalIdentity.style.display = 'none';
+            if (window.loadCloudVotesForCurrentVoter) {
+                window.loadCloudVotesForCurrentVoter();
+            }
+            showNotification(`Identitas aktif: ${window.activeStudent.nama} (${cls})`);
+            if (typeof window.pendingVoteAction === 'function') {
+                const fn = window.pendingVoteAction;
+                window.pendingVoteAction = null;
+                fn();
+            }
+        });
+
+        // Navigation & Modal Listeners
+        document.getElementById('btnPrev')?.addEventListener('click', () => {
+            if (window.activeCatIndex > 0) {
+                window.activeCatIndex--;
+                renderStage();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        document.getElementById('btnNext')?.addEventListener('click', () => {
+            if (window.activeCatIndex < CATEGORIES.length - 1) {
+                window.activeCatIndex++;
+                renderStage();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                openRecap();
+            }
+        });
+        document.getElementById('btnOpenRecap')?.addEventListener('click', openRecap);
+        document.getElementById('btnCloseRecap')?.addEventListener('click', () => {
+            document.getElementById('modalRecap').style.display = 'none';
+        });
+        document.getElementById('btnCloseRecapBottom')?.addEventListener('click', () => {
+            document.getElementById('modalRecap').style.display = 'none';
+        });
+        document.getElementById('modalRecap')?.addEventListener('click', (e) => {
+            if (e.target.id === 'modalRecap') e.target.style.display = 'none';
+        });
+
+        // Initial Render
+        updateIdentityUI();
         resizeThemeCanvas();
         runThemeAnimation();
         renderCategoryTabs();
         renderStage();
     </script>
 
-    <!-- Firebase Auth & Cloud Sync Module -->
+    <!-- Firebase Realtime Nominees & Cloud Vote Sync -->
     <script type="module">
-        import { 
-            auth, 
-            db, 
-            googleProvider, 
-            signInWithPopup, 
+        import {
+            auth,
+            db,
+            googleProvider,
+            signInWithPopup,
             onAuthStateChanged,
-            ref, 
-            set, 
-            get 
+            ref,
+            set,
+            get,
+            onValue
         } from './firebase-config.js';
 
         const btnSignInGoogle = document.getElementById('btnSignInGoogle');
-        const badgeVerified = document.getElementById('badgeVerified');
-        const voterNameText = document.getElementById('voterNameText');
-        const voterMetaText = document.getElementById('voterMetaText');
 
-        // Cloud sync function (Dual Cowok & Cewek Support)
-        window.syncToCloud = async function(catId, gender, candId, candName) {
-            if (window.currentUser && db) {
-                try {
-                    const voterKey = window.activeStudent ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : window.currentUser.uid;
-                    const voteRef = ref(db, `voting_ter_records/${voterKey}/${catId}/${gender}`);
-                    await set(voteRef, {
-                        candidateId: candId,
-                        candidateName: candName,
-                        timestamp: new Date().toISOString(),
-                        email: window.currentUser.email || '',
-                        studentName: window.activeStudent ? window.activeStudent.nama : ''
+        if (db) {
+            onValue(ref(db, 'kandidat_ter_registrations'), (snapshot) => {
+                window.ingestNomineesSnapshot(snapshot.exists() ? snapshot.val() : {});
+            }, (err) => {
+                console.warn('Realtime onValue nominees error:', err);
+            });
+        }
+
+        window.syncToCloud = async function(catId, gender, votePayload) {
+            const voterKey = window.activeStudent
+                ? `${window.activeStudent.kelas}_${window.activeStudent.absen}`
+                : (window.currentUser ? window.currentUser.uid : null);
+            if (!voterKey) return;
+
+            const record = {
+                mode: votePayload.mode || 'choice',
+                decision: votePayload.decision || 'selected',
+                reason: votePayload.reason || '',
+                candidateId: votePayload.candidateId,
+                candidateName: votePayload.candidateName,
+                candidateKelas: votePayload.candidateKelas || '',
+                candidateAbsen: votePayload.candidateAbsen || 0,
+                voterKelas: window.activeStudent ? window.activeStudent.kelas : '',
+                voterAbsen: window.activeStudent ? window.activeStudent.absen : 0,
+                studentName: window.activeStudent ? window.activeStudent.nama : (window.currentUser?.displayName || ''),
+                email: window.currentUser ? (window.currentUser.email || '') : '',
+                uid: window.currentUser ? (window.currentUser.uid || '') : '',
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                if (db) {
+                    await set(ref(db, `voting_ter_records/${voterKey}/${catId}/${gender}`), record);
+                } else {
+                    await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}/${encodeURIComponent(catId)}/${gender}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(record)
                     });
-                } catch (e) {
-                    console.warn("Sinkronisasi cloud tertunda:", e);
                 }
+            } catch (e) {
+                console.warn('Sinkronisasi cloud gagal, mencoba REST fallback:', e);
+                try {
+                    await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}/${encodeURIComponent(catId)}/${gender}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(record)
+                    });
+                } catch (_) {}
+            }
+        };
+
+        window.loadCloudVotesForCurrentVoter = async function() {
+            const voterKey = window.activeStudent
+                ? `${window.activeStudent.kelas}_${window.activeStudent.absen}`
+                : (window.currentUser ? window.currentUser.uid : null);
+            if (!voterKey) return;
+
+            try {
+                let cloudVotes = null;
+                if (db) {
+                    try {
+                        const snapVotes = await get(ref(db, `voting_ter_records/${voterKey}`));
+                        if (snapVotes.exists()) cloudVotes = snapVotes.val();
+                    } catch (_) {}
+                }
+                if (!cloudVotes) {
+                    const res = await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}.json?t=${Date.now()}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && typeof data === 'object') cloudVotes = data;
+                    }
+                }
+                if (cloudVotes && typeof cloudVotes === 'object') {
+                    Object.keys(cloudVotes).forEach(catId => {
+                        const entry = cloudVotes[catId];
+                        if (!entry || (!entry.cowok && !entry.cewek)) return;
+                        if (!window.userVotes[catId]) window.userVotes[catId] = {};
+                        ['cowok', 'cewek'].forEach(g => {
+                            if (entry[g] && entry[g].candidateId) {
+                                window.userVotes[catId][g] = {
+                                    mode: entry[g].mode || 'choice',
+                                    decision: entry[g].decision || 'selected',
+                                    reason: entry[g].reason || '',
+                                    candidateId: entry[g].candidateId,
+                                    candidateName: entry[g].candidateName || '',
+                                    candidateKelas: entry[g].candidateKelas || '',
+                                    candidateAbsen: entry[g].candidateAbsen || 0
+                                };
+                            }
+                        });
+                    });
+                    localStorage.setItem(`${VOTES_STORAGE_KEY}__${voterKey}`, JSON.stringify(window.userVotes));
+                    if (window.renderStage) window.renderStage();
+                }
+            } catch (e) {
+                console.warn('Gagal fetch cloud votes:', e);
             }
         };
 
@@ -1651,61 +1803,35 @@
                 if (user) {
                     window.currentUser = user;
                     if (btnSignInGoogle) btnSignInGoogle.style.display = 'none';
-                    if (badgeVerified) badgeVerified.style.display = 'inline-block';
 
-                    // Cek jika ada binding user_to_student
                     if (!window.activeStudent && db) {
                         try {
                             const snap = await get(ref(db, `user_to_student/${user.uid}`));
                             if (snap.exists()) {
                                 const val = snap.val();
                                 window.activeStudent = { kelas: val.kelas, absen: val.absen, nama: val.nama };
+                                localStorage.setItem('nevastra_voter_identity_v1', JSON.stringify(window.activeStudent));
+                                window.userVotes = loadLocalVotesForVoter(getVoterKey());
                             }
                         } catch (e) {
-                            console.warn("Gagal load student binding:", e);
+                            console.warn('Gagal load student binding:', e);
                         }
                     }
-
-                    if (window.activeStudent) {
-                        if (voterNameText) voterNameText.textContent = `Pemilih: ${window.activeStudent.nama}`;
-                        if (voterMetaText) voterMetaText.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen} • ${user.email}`;
-                    } else {
-                        if (voterNameText) voterNameText.textContent = `Pemilih: ${user.displayName || 'Siswa Angkatan 2026'}`;
-                        if (voterMetaText) voterMetaText.textContent = `${user.email} (Akun Google Terverifikasi)`;
-                    }
-
-                    // Ambil rekam suara tersimpan di cloud
-                    if (db) {
-                        try {
-                            const voterKey = window.activeStudent ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : user.uid;
-                            const snapVotes = await get(ref(db, `voting_ter_records/${voterKey}`));
-                            if (snapVotes.exists()) {
-                                const cloudVotes = snapVotes.val();
-                                Object.keys(cloudVotes).forEach(catId => {
-                                    const entry = cloudVotes[catId];
-                                    if (entry && (entry.cowok || entry.cewek)) {
-                                        if (!window.userVotes[catId]) window.userVotes[catId] = {};
-                                        if (entry.cowok) {
-                                            window.userVotes[catId].cowok = entry.cowok.candidateId;
-                                            window.userVotes[catId].cowokName = entry.cowok.candidateName;
-                                        }
-                                        if (entry.cewek) {
-                                            window.userVotes[catId].cewek = entry.cewek.candidateId;
-                                            window.userVotes[catId].cewekName = entry.cewek.candidateName;
-                                        }
-                                    }
-                                });
-                                localStorage.setItem('nevastra_ter_votes_v2', JSON.stringify(window.userVotes));
-                                if (window.renderStage) window.renderStage();
-                            }
-                        } catch (e) {
-                            console.warn("Gagal fetch cloud votes:", e);
-                        }
+                    updateIdentityUI();
+                    await window.loadCloudVotesForCurrentVoter();
+                    if (typeof window.pendingVoteAction === 'function' && getVoterKey()) {
+                        if (modalIdentity) modalIdentity.style.display = 'none';
+                        const fn = window.pendingVoteAction;
+                        window.pendingVoteAction = null;
+                        fn();
                     }
                 } else {
                     window.currentUser = null;
                     if (btnSignInGoogle) btnSignInGoogle.style.display = 'inline-flex';
-                    if (badgeVerified) badgeVerified.style.display = 'none';
+                    updateIdentityUI();
+                    if (window.activeStudent) {
+                        await window.loadCloudVotesForCurrentVoter();
+                    }
                 }
             });
         }
