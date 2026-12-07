@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Voting Ter- Angkatan - NEVASTRA 2026</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -2205,7 +2208,11 @@
             }).finally(() => {
                 window.__pendingSyncCount = Math.max(0, window.__pendingSyncCount - 1);
                 if (window.__pendingSyncCount === 0 && !window.__lastSyncError) {
-                    setLiveSyncBadge('saved', '✓ Tercatat live di Admin');
+                    const st = getVoteStats();
+                    const lbl = st.filledSlots > 0
+                        ? `✓ ${st.filledSlots} pilihan tercatat live di Admin`
+                        : '✓ Tercatat live di Admin';
+                    setLiveSyncBadge('saved', lbl);
                 }
             });
             window.__slotSyncQueues[slotKey] = nextChain;
@@ -3393,10 +3400,20 @@
                                             absen: parseInt(cloud.deviceBound.voterAbsen, 10) || 0,
                                             nama: String(cloud.deviceBound.studentName || '').trim()
                                         };
+                                        const recObj = cloud.deviceBound.voterKey === boundKey
+                                            ? cloud.existingRecords
+                                            : await cloudGetPath(`voting_ter_records/${cloud.deviceBound.voterKey}`).catch(() => null);
+                                        const cVotes = extractVotesFromCloudRecords(recObj);
+                                        const lVotes = loadLocalVotesForVoter(cloud.deviceBound.voterKey);
+                                        window.userVotes = Object.keys(cVotes).length > 0 ? { ...lVotes, ...cVotes } : lVotes;
+                                        syncUnsyncedLocalVotes(lVotes, cVotes);
                                     } else if (!cloud.voterBlocked && !cloud.uidBlocked) {
                                         window.activeStudent = boundStudent;
                                         localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
-                                        window.userVotes = loadLocalVotesForVoter(boundKey);
+                                        const cVotes = extractVotesFromCloudRecords(cloud.existingRecords);
+                                        const lVotes = loadLocalVotesForVoter(boundKey);
+                                        window.userVotes = Object.keys(cVotes).length > 0 ? { ...lVotes, ...cVotes } : lVotes;
+                                        syncUnsyncedLocalVotes(lVotes, cVotes);
                                     }
                                 }
                             }
