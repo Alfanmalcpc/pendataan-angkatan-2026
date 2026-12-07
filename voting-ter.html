@@ -559,7 +559,7 @@
         }
 
         @media (max-width: 560px) {
-            .main-wrapper-voting { padding: 14px 12px 72px; }
+            .main-wrapper-voting { padding: 14px 12px 110px; }
             .category-stage-card { padding: 18px 12px; border-radius: 18px; }
             .cat-title { font-size: 1.22rem; }
             .candidate-grid-2x2 { gap: 10px; }
@@ -568,6 +568,85 @@
             .single-decision-row { grid-template-columns: 1fr; }
             .step-nav-bar { flex-direction: column; gap: 8px; }
             .step-nav-bar > * { width: 100%; justify-content: center; box-sizing: border-box; }
+            .sticky-submit-inner { flex-direction: column; align-items: stretch; text-align: center; gap: 8px; }
+        }
+
+        .grade-filter-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .grade-filter-btn {
+            padding: 7px 6px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .grade-filter-btn:hover {
+            border-color: #0284c7;
+            color: #0284c7;
+        }
+        .grade-filter-btn.active {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        .sticky-submit-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 45;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1.5px solid #cbd5e1;
+            box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
+            padding: 10px 16px;
+        }
+        .sticky-submit-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .btn-submit-final-bar {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+            transition: all 0.2s ease;
+        }
+        .btn-submit-final-bar:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+        }
+
+        .device-locked-card {
+            background: #ffffff;
+            border: 2px solid #a7f3d0;
+            border-radius: 22px;
+            padding: 28px 22px;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.07);
         }
     </style>
 </head>
@@ -597,16 +676,58 @@
     <main class="main-wrapper-voting">
         <div class="hero-banner" id="heroBanner" data-anim-icon="🗳️">
             <div class="hero-content">
-                <span class="hero-badge">🗳️ SISTEM VOTING RESMI ANGKATAN 2026</span>
-                <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Buku Tahunan</h2>
+                <span class="hero-badge">🗳️ SISTEM VOTING RESMI • KELAS X, XI &amp; XII</span>
+                <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Angkatan</h2>
                 <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0;">
-                    Isi <strong>Nama Lengkap, Nomor Absen, dan Kelas</strong> sebelum memilih. Pilih <strong>1 pasangan Putra &amp; Putri</strong> di tiap nominasi. Jika hanya ada <strong>1 kandidat</strong> pada suatu posisi, berikan keputusan <strong>Setuju / Tidak Setuju</strong> beserta alasan jelas bila menolak.
+                    Terbuka untuk seluruh siswa <strong>Kelas X, XI, dan XII</strong>. Isi <strong>Nama Lengkap, Nomor Absen, dan Kelas</strong> sebelum memilih. <strong>1 perangkat hanya bisa voting 1 kali</strong> — suara dikunci permanen setelah Anda mengirimnya.
                 </p>
             </div>
         </div>
 
         <div id="toastAlert" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.08);"></div>
 
+        <!-- VIEW KHUSUS SAAT PERANGKAT SUDAH PERNAH VOTING (1 PERANGKAT = 1 KALI VOTING) -->
+        <div id="deviceLockedView" class="device-locked-card" style="display: none; margin-bottom: 20px;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%; background: #ecfdf5; border: 2px solid #6ee7b7; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.9rem;">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <span style="display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; font-size: 0.72rem; font-weight: 800; padding: 4px 14px; border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 8px;">
+                    1 Perangkat • 1 Kali Voting (Terkunci)
+                </span>
+                <h3 style="margin: 0 0 6px; font-size: 1.32rem; font-weight: 800; color: #0f172a;">
+                    Perangkat Ini Sudah Melakukan Voting
+                </h3>
+                <p style="margin: 0 auto; max-width: 540px; font-size: 0.85rem; color: #475569; line-height: 1.55;">
+                    Untuk mencegah manipulasi dan duplikasi suara, setiap perangkat hanya diizinkan melakukan voting <strong>1 kali</strong>. Pilihan dari perangkat ini telah terkunci permanen di database panitia.
+                </p>
+            </div>
+
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+                <div>
+                    <div style="font-size: 0.7rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Pemilih Tercatat</div>
+                    <div id="lockedVoterName" style="font-size: 0.94rem; font-weight: 800; color: #0f172a; margin-top: 2px;">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Kelas &amp; Absen</div>
+                    <div id="lockedVoterMeta" style="font-size: 0.9rem; font-weight: 700; color: #0284c7; margin-top: 2px;">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Waktu Dikunci</div>
+                    <div id="lockedTimestamp" style="font-size: 0.84rem; font-weight: 700; color: #334155; margin-top: 2px;">-</div>
+                </div>
+            </div>
+
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                    <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a;">📋 Bukti Ringkasan Suara Anda</h4>
+                    <span id="lockedTotalCats" style="font-size: 0.75rem; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px;">-</span>
+                </div>
+                <div id="lockedVotesSummary" style="max-height: 420px; overflow-y: auto;"></div>
+            </div>
+        </div>
+
+        <div id="votingStageContent">
         <div class="voter-identity-bar" id="voterIdentityBar">
             <div class="voter-identity-left">
                 <div class="voter-icon-wrap" id="voterIconBox">🎓</div>
@@ -678,23 +799,46 @@
                 Kategori Berikutnya →
             </button>
         </div>
+        </div>
     </main>
+
+    <!-- Sticky Bottom Action Bar (Tinjau & Kirim Suara Permanen) -->
+    <div id="stickySubmitBar" class="sticky-submit-bar" style="display: none;">
+        <div class="sticky-submit-inner">
+            <div style="font-size: 0.8rem; color: #334155;">
+                <strong id="stickyProgressText" style="color: #0284c7;">0 / 16 Kategori</strong> tersimpan sementara •
+                <span style="color: #64748b;">1 perangkat hanya 1 kali voting</span>
+            </div>
+            <button type="button" id="btnStickyOpenSubmit" class="btn-submit-final-bar">
+                <i class="fa-solid fa-lock"></i> Tinjau &amp; Kirim Suara
+            </button>
+        </div>
+    </div>
 
     <!-- Modal Wajib Isi Nama, Absen, dan Kelas Sebelum Voting -->
     <div id="modalIdentityPicker" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9998; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 22px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 22px; max-width: 450px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <div>
                     <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">Wajib Sebelum Voting</span>
-                    <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">Isi Identitas Pemilih</h3>
+                    <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">Isi Identitas Pemilih (X, XI, XII)</h3>
                 </div>
                 <button type="button" id="btnCloseIdentityModal" style="display: none; background: #f1f5f9; border: none; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.25rem; cursor: pointer;">&times;</button>
             </div>
-            <p style="margin: 0 0 16px; font-size: 0.82rem; color: #475569; line-height: 1.5;">
-                Silakan isi <strong>Kelas</strong>, <strong>Nomor Absen</strong>, dan <strong>Nama Lengkap</strong> Anda terlebih dahulu sebelum melakukan voting.
+            <p style="margin: 0 0 12px; font-size: 0.82rem; color: #475569; line-height: 1.5;">
+                Silakan pilih <strong>Kelas (X, XI, atau XII)</strong>, <strong>Nomor Absen</strong>, dan <strong>Nama Lengkap</strong> Anda.
             </p>
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 0.76rem; color: #92400e; line-height: 1.45;">
+                🔒 <strong>1 Perangkat = 1 Kali Voting:</strong> Pastikan Anda memilih identitas diri sendiri dengan benar. Setelah suara dikirim, perangkat ini dikunci permanen.
+            </div>
             <div style="margin-bottom: 12px;">
-                <label for="pickerKelas" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">1. Kelas <span style="color:#ef4444;">*</span></label>
+                <label for="pickerKelas" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">1. Angkatan &amp; Kelas <span style="color:#ef4444;">*</span></label>
+                <div class="grade-filter-row" id="gradeFilterRow">
+                    <button type="button" class="grade-filter-btn active" data-grade="ALL">Semua</button>
+                    <button type="button" class="grade-filter-btn" data-grade="X">Kelas X</button>
+                    <button type="button" class="grade-filter-btn" data-grade="XI">Kelas XI</button>
+                    <button type="button" class="grade-filter-btn" data-grade="XII">Kelas XII</button>
+                </div>
                 <select id="pickerKelas" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.88rem; outline: none;"></select>
             </div>
             <div style="margin-bottom: 12px;">
@@ -714,36 +858,90 @@
         </div>
     </div>
 
-    <!-- Modal Recap Suara Siswa -->
+    <!-- Modal Recap & Kirim Suara Siswa -->
     <div id="modalRecap" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #ffffff; border-radius: 20px; max-width: 580px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);">
+        <div style="background: #ffffff; border-radius: 20px; max-width: 600px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);">
             <div style="padding: 18px 20px; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
                 <div>
                     <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">
-                        📋 Rekap Pilihan Voting Ter-
+                        📋 Rekap &amp; Kirim Suara Voting Ter-
                     </h3>
                     <p style="margin: 3px 0 0; font-size: 0.78rem; color: #64748b;">
-                        Ringkasan pasangan Putra &amp; Putri serta persetujuan calon tunggal beserta alasannya.
+                        Periksa seluruh pilihan Anda sebelum mengirim &amp; mengunci perangkat secara permanen.
                     </p>
                 </div>
                 <button type="button" id="btnCloseRecap" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; line-height: 1;">&times;</button>
             </div>
-            <div style="padding: 16px 20px; overflow-y: auto; flex: 1;" id="recapList"></div>
-            <div style="padding: 14px 20px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; text-align: right;">
-                <button type="button" id="btnCloseRecapBottom" class="btn btn-secondary btn-sm" style="border-radius: 10px; font-weight: 700; padding: 8px 18px; cursor: pointer;">
-                    Tutup Rekap
+            <div style="padding: 16px 20px; overflow-y: auto; flex: 1;">
+                <div id="recapCompletionNotice" style="margin-bottom: 12px;"></div>
+                <div id="recapList"></div>
+            </div>
+            <div style="padding: 14px 20px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <button type="button" id="btnCloseRecapBottom" class="btn btn-secondary btn-sm" style="border-radius: 10px; font-weight: 700; padding: 9px 16px; cursor: pointer;">
+                    ← Lanjut Memilih
+                </button>
+                <button type="button" id="btnOpenFinalConfirm" class="btn-submit-final-bar" style="padding: 10px 18px; border-radius: 10px;">
+                    🔒 Kirim &amp; Kunci Suara Permanen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Pengiriman & Penguncian Perangkat Permanen -->
+    <div id="modalConfirmFinalSubmit" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 22px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.3);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;">
+                    Konfirmasi Kirim Suara Permanen
+                </h3>
+                <button type="button" id="btnCloseFinalConfirm" style="background: #f1f5f9; border: none; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.25rem; cursor: pointer;">&times;</button>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: #64748b;">Nama Pemilih:</span>
+                    <strong id="confirmSubmitName" style="color: #0f172a;">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: #64748b;">Kelas &amp; Absen:</span>
+                    <strong id="confirmSubmitClassAbsen" style="color: #0284c7;">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: #64748b;">Kategori Terisi:</span>
+                    <strong id="confirmSubmitCount" style="color: #059669;">-</strong>
+                </div>
+            </div>
+            <div id="confirmPartialWarning" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; color: #92400e; margin-bottom: 12px; line-height: 1.45;"></div>
+            <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; color: #991b1b; margin-bottom: 16px; line-height: 1.45;">
+                🔒 <strong>Perhatian:</strong> Setelah dikirim, suara Anda tidak dapat diubah lagi dan <strong>perangkat ini akan dikunci permanen</strong> (1 perangkat hanya 1 kali voting).
+            </div>
+            <div id="finalSubmitError" style="display: none; background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; border-radius: 10px; padding: 9px 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btnCancelFinalSubmit" class="btn btn-outline" style="flex: 1; padding: 11px 12px; border-radius: 12px; font-weight: 700; cursor: pointer;">
+                    Periksa Ulang
+                </button>
+                <button type="button" id="btnExecuteFinalSubmit" class="btn-submit-final-bar" style="flex: 1.5; border-radius: 12px;">
+                    ✓ Ya, Kirim &amp; Kunci
                 </button>
             </div>
         </div>
     </div>
 
     <script src="students-data.js"></script>
+    <script src="voting-students-data.js"></script>
 
     <script>
         const DB_BASE_URL = "https://nevastra-default-rtdb.asia-southeast1.firebasedatabase.app";
         window.DB_BASE_URL = DB_BASE_URL;
         const VOTES_STORAGE_KEY = "nevastra_ter_votes_v3";
         const IDENTITY_STORAGE_KEY = "nevastra_voter_identity_v1";
+        const DEVICE_ID_KEY = "nevastra_ter_device_id_v1";
+        const DEVICE_LOCK_KEY = "nevastra_ter_device_lock_v1";
+        const COOKIE_ID_NAME = "nevastra_ter_did";
+        const COOKIE_LOCK_NAME = "nevastra_ter_lock";
+        const IDB_NAME = "nevastra_ter_lock_db";
+        const IDB_STORE = "state";
+        const CACHE_LOCK_NAME = "nevastra-device-lock-v1";
+        const CACHE_LOCK_PATH = "/__nevastra_device_lock_v1__";
 
         const CATEGORIES = [
             { id: "ter_kocak", num: "01", title: "TER-KOCAK", desc: "Paling lucu, humoris, pencair suasana & moodbooster sejati di kelas maupun angkatan.", icon: "🎭", animKey: "kocak", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(245, 158, 11, 0.14) 0%, #f8fafc 75%)", accent: "#d97706", border: "rgba(245, 158, 11, 0.38)", glow: "rgba(245, 158, 11, 0.14)" },
@@ -773,6 +971,9 @@
         window.nomineesLoaded = false;
         window.pendingVoteAction = null;
         window.rejectDrafts = {}; // Key: `${catId}_${gender}` -> { open: bool, text: string }
+        window.deviceId = null;
+        window.deviceLockInfo = null;
+        window.selectedGradeFilter = 'ALL';
 
         function escapeHtml(str) {
             return String(str == null ? '' : str)
@@ -803,7 +1004,21 @@
         }
 
         function getRoster() {
-            return window.studentRoster || window.STUDENTS_DATA || {};
+            return window.votingStudentRoster || window.studentRoster || window.STUDENTS_DATA || {};
+        }
+
+        function getAllClassOrder() {
+            if (Array.isArray(window.votingClassOrder) && window.votingClassOrder.length > 0) {
+                return window.votingClassOrder;
+            }
+            const roster = getRoster();
+            const keys = Object.keys(roster);
+            if (keys.length > 0) return keys;
+            return [
+                "X-1","X-2","X-3","X-4","X-5","X-6","X-7","X-8","X-9",
+                "XI-1","XI-2","XI-3","XI-4","XI-5","XI-6","XI-7","XI-8","XI-9",
+                "XII-1","XII-2","XII-3","XII-4","XII-5","XII-6","XII-7","XII-8","XII-9"
+            ];
         }
 
         function getVoterVotesStorageKey(voterKey) {
@@ -834,43 +1049,309 @@
             );
         }
 
-        try {
-            const savedIdentity = localStorage.getItem(IDENTITY_STORAGE_KEY);
-            if (savedIdentity) {
-                const parsedId = JSON.parse(savedIdentity);
-                if (hasCompleteIdentity(parsedId)) {
-                    window.activeStudent = {
-                        kelas: String(parsedId.kelas).trim().toUpperCase(),
-                        absen: parseInt(parsedId.absen, 10),
-                        nama: String(parsedId.nama).trim()
-                    };
+        // Multi-layer device storage helpers (localStorage + cookie + IndexedDB + Cache Storage)
+        function generateDeviceId() {
+            try {
+                if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                    return 'dev_' + window.crypto.randomUUID().replace(/[^a-zA-Z0-9_-]/g, '');
                 }
-            }
-        } catch (_) {}
+            } catch (_) {}
+            return 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+        }
 
-        // URL query overrides (?kelas=XII-2&absen=19&cat=ter_tech)
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const pKelas = (params.get('kelas') || '').trim().toUpperCase();
-            const pAbsen = parseInt(params.get('absen'), 10);
-            const pCat = params.get('cat');
-            if (pKelas && pAbsen) {
-                const roster = getRoster();
-                const found = roster[pKelas] && roster[pKelas].find(item => item.absen === pAbsen);
-                if (found) {
-                    window.activeStudent = { kelas: pKelas, absen: pAbsen, nama: found.nama };
-                    localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
+        function computeFingerprintHash() {
+            try {
+                const parts = [
+                    navigator.userAgent || '',
+                    navigator.platform || '',
+                    (screen && screen.width) || 0,
+                    (screen && screen.height) || 0,
+                    (screen && screen.colorDepth) || 0,
+                    window.devicePixelRatio || 1,
+                    (Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || '',
+                    navigator.language || '',
+                    navigator.hardwareConcurrency || 0,
+                    navigator.deviceMemory || 0,
+                    navigator.maxTouchPoints || 0
+                ];
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = 180;
+                    c.height = 32;
+                    const ctx = c.getContext('2d');
+                    if (ctx) {
+                        ctx.font = '14px sans-serif';
+                        ctx.fillStyle = '#0284c7';
+                        ctx.fillText('NEVASTRA-2026', 4, 20);
+                        parts.push(c.toDataURL().slice(-48));
+                    }
+                } catch (_) {}
+                const raw = parts.join('|');
+                let h1 = 0x811c9dc5;
+                let h2 = 0x9e3779b9;
+                for (let i = 0; i < raw.length; i++) {
+                    const ch = raw.charCodeAt(i);
+                    h1 ^= ch;
+                    h1 = Math.imul(h1, 0x01000193);
+                    h2 ^= (ch + i);
+                    h2 = Math.imul(h2, 0x85ebca6b);
                 }
+                return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+            } catch (_) {
+                return 'unknown';
             }
-            if (pCat) {
-                const idx = CATEGORIES.findIndex(c => c.id === pCat);
-                if (idx >= 0) window.activeCatIndex = idx;
+        }
+
+        function readCookieValue(name) {
+            try {
+                const prefix = `${name}=`;
+                const items = String(document.cookie || '').split(';');
+                for (let i = 0; i < items.length; i++) {
+                    const item = items[i].trim();
+                    if (item.startsWith(prefix)) {
+                        return decodeURIComponent(item.slice(prefix.length));
+                    }
+                }
+            } catch (_) {}
+            return '';
+        }
+
+        function writeCookieValue(name, val) {
+            try {
+                document.cookie = `${name}=${encodeURIComponent(val)}; max-age=31536000; path=/; SameSite=Lax`;
+            } catch (_) {}
+        }
+
+        function readLocalJson(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
             }
-        } catch (_) {}
+        }
+
+        function writeLocalJson(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (_) {}
+        }
+
+        function openLockIdb() {
+            return new Promise((resolve) => {
+                let settled = false;
+                const finish = (val) => {
+                    if (!settled) { settled = true; resolve(val); }
+                };
+                const timer = setTimeout(() => finish(null), 1200);
+                try {
+                    if (!window.indexedDB) { clearTimeout(timer); finish(null); return; }
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => { clearTimeout(timer); finish(req.result); };
+                    req.onerror = () => { clearTimeout(timer); finish(null); };
+                    req.onblocked = () => { clearTimeout(timer); finish(null); };
+                } catch (_) {
+                    clearTimeout(timer);
+                    finish(null);
+                }
+            });
+        }
+
+        async function readIdbRecord(key) {
+            const idb = await openLockIdb();
+            if (!idb) return null;
+            return new Promise((resolve) => {
+                let settled = false;
+                const finish = (val) => { if (!settled) { settled = true; resolve(val); } };
+                const timer = setTimeout(() => finish(null), 1200);
+                try {
+                    const tx = idb.transaction(IDB_STORE, 'readonly');
+                    const store = tx.objectStore(IDB_STORE);
+                    const req = store.get(key);
+                    req.onsuccess = () => { clearTimeout(timer); finish(req.result || null); };
+                    req.onerror = () => { clearTimeout(timer); finish(null); };
+                } catch (_) {
+                    clearTimeout(timer);
+                    finish(null);
+                }
+            });
+        }
+
+        async function writeIdbRecord(key, val) {
+            const idb = await openLockIdb();
+            if (!idb) return;
+            return new Promise((resolve) => {
+                let settled = false;
+                const finish = () => { if (!settled) { settled = true; resolve(); } };
+                const timer = setTimeout(finish, 1200);
+                try {
+                    const tx = idb.transaction(IDB_STORE, 'readwrite');
+                    const store = tx.objectStore(IDB_STORE);
+                    store.put(val, key);
+                    tx.oncomplete = () => { clearTimeout(timer); finish(); };
+                    tx.onerror = () => { clearTimeout(timer); finish(); };
+                } catch (_) {
+                    clearTimeout(timer);
+                    finish();
+                }
+            });
+        }
+
+        async function readCacheLockRecord() {
+            try {
+                if (!('caches' in window)) return null;
+                const cache = await caches.open(CACHE_LOCK_NAME);
+                const resp = await cache.match(CACHE_LOCK_PATH);
+                if (!resp) return null;
+                return await resp.json();
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function writeCacheLockRecord(val) {
+            try {
+                if (!('caches' in window)) return;
+                const cache = await caches.open(CACHE_LOCK_NAME);
+                await cache.put(
+                    CACHE_LOCK_PATH,
+                    new Response(JSON.stringify(val), { headers: { 'Content-Type': 'application/json' } })
+                );
+            } catch (_) {}
+        }
+
+        function isDeviceLocked() {
+            return Boolean(window.deviceLockInfo && window.deviceLockInfo.locked === true);
+        }
+        window.isDeviceLocked = isDeviceLocked;
+
+        function readSyncDeviceLock() {
+            const lsLock = readLocalJson(DEVICE_LOCK_KEY);
+            if (lsLock && lsLock.locked === true) return lsLock;
+            try {
+                const ckRaw = readCookieValue(COOKIE_LOCK_NAME);
+                if (ckRaw) {
+                    const ckLock = JSON.parse(ckRaw);
+                    if (ckLock && ckLock.locked === true) return ckLock;
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function readSyncDeviceId() {
+            try {
+                const lsId = localStorage.getItem(DEVICE_ID_KEY);
+                if (lsId && /^[A-Za-z0-9_-]{6,80}$/.test(lsId)) return lsId;
+            } catch (_) {}
+            const ckId = readCookieValue(COOKIE_ID_NAME);
+            if (ckId && /^[A-Za-z0-9_-]{6,80}$/.test(ckId)) return ckId;
+            return null;
+        }
+
+        async function persistDeviceStateEverywhere(deviceId, lockObj = null) {
+            if (deviceId) {
+                window.deviceId = deviceId;
+                try { localStorage.setItem(DEVICE_ID_KEY, deviceId); } catch (_) {}
+                writeCookieValue(COOKIE_ID_NAME, deviceId);
+                await writeIdbRecord(DEVICE_ID_KEY, deviceId);
+            }
+            if (lockObj && lockObj.locked === true) {
+                window.deviceLockInfo = lockObj;
+                writeLocalJson(DEVICE_LOCK_KEY, lockObj);
+                writeCookieValue(COOKIE_LOCK_NAME, JSON.stringify({
+                    locked: true,
+                    deviceId: lockObj.deviceId || deviceId || '',
+                    voterKey: lockObj.voterKey || '',
+                    studentName: lockObj.studentName || '',
+                    voterKelas: lockObj.voterKelas || '',
+                    voterAbsen: lockObj.voterAbsen || 0,
+                    lockedAt: lockObj.lockedAt || ''
+                }));
+                await writeIdbRecord(DEVICE_LOCK_KEY, lockObj);
+                await writeCacheLockRecord({ deviceId: lockObj.deviceId || deviceId, lock: lockObj });
+            } else if (deviceId) {
+                await writeCacheLockRecord({ deviceId, lock: null });
+            }
+        }
+
+        async function hydrateDeviceState() {
+            let resolvedId = readSyncDeviceId();
+            let resolvedLock = readSyncDeviceLock();
+
+            const [idbId, idbLock, cacheState] = await Promise.all([
+                readIdbRecord(DEVICE_ID_KEY),
+                readIdbRecord(DEVICE_LOCK_KEY),
+                readCacheLockRecord()
+            ]);
+
+            if (!resolvedLock && idbLock && idbLock.locked === true) resolvedLock = idbLock;
+            if (!resolvedLock && cacheState && cacheState.lock && cacheState.lock.locked === true) {
+                resolvedLock = cacheState.lock;
+            }
+            if (!resolvedId && resolvedLock && resolvedLock.deviceId) resolvedId = resolvedLock.deviceId;
+            if (!resolvedId && typeof idbId === 'string' && idbId) resolvedId = idbId;
+            if (!resolvedId && cacheState && cacheState.deviceId) resolvedId = cacheState.deviceId;
+            if (!resolvedId) resolvedId = generateDeviceId();
+
+            await persistDeviceStateEverywhere(resolvedId, resolvedLock);
+            return { deviceId: resolvedId, lock: resolvedLock };
+        }
+
+        // Synchronous boot checks (runs immediately before rendering stage)
+        window.deviceId = readSyncDeviceId();
+        window.deviceLockInfo = readSyncDeviceLock();
+
+        if (!isDeviceLocked()) {
+            try {
+                const savedIdentity = localStorage.getItem(IDENTITY_STORAGE_KEY);
+                if (savedIdentity) {
+                    const parsedId = JSON.parse(savedIdentity);
+                    if (hasCompleteIdentity(parsedId)) {
+                        window.activeStudent = {
+                            kelas: String(parsedId.kelas).trim().toUpperCase(),
+                            absen: parseInt(parsedId.absen, 10),
+                            nama: String(parsedId.nama).trim()
+                        };
+                    }
+                }
+            } catch (_) {}
+
+            // URL query overrides (?kelas=X-1&absen=5&cat=ter_tech) - ignored once device is locked
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const pKelas = (params.get('kelas') || '').trim().toUpperCase();
+                const pAbsen = parseInt(params.get('absen'), 10);
+                const pCat = params.get('cat');
+                if (pKelas && pAbsen) {
+                    const roster = getRoster();
+                    const found = roster[pKelas] && roster[pKelas].find(item => item.absen === pAbsen);
+                    if (found) {
+                        window.activeStudent = { kelas: pKelas, absen: pAbsen, nama: found.nama };
+                        localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
+                    }
+                }
+                if (pCat) {
+                    const idx = CATEGORIES.findIndex(c => c.id === pCat);
+                    if (idx >= 0) window.activeCatIndex = idx;
+                }
+            } catch (_) {}
+        } else {
+            window.activeStudent = {
+                kelas: String(window.deviceLockInfo.voterKelas || '').trim().toUpperCase(),
+                absen: parseInt(window.deviceLockInfo.voterAbsen, 10) || 0,
+                nama: String(window.deviceLockInfo.studentName || '').trim()
+            };
+        }
 
         // Load saved votes for resolved initial voter identity (with legacy v3 migration if matching activeStudent)
         (function initLocalVotes() {
-            const initialKey = window.activeStudent ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : null;
+            const initialKey = hasCompleteIdentity() ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : null;
             let loaded = loadLocalVotesForVoter(initialKey);
             if (initialKey && Object.keys(loaded).length === 0) {
                 try {
@@ -880,6 +1361,206 @@
             }
             window.userVotes = loaded;
         })();
+
+        // Cloud helper with timeout & optional Firebase SDK bridge
+        async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8000) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+            try {
+                const res = await fetch(url, {
+                    ...options,
+                    signal: controller ? controller.signal : undefined
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        async function cloudGetPath(path) {
+            if (typeof window.__firebaseGetPath === 'function') {
+                try {
+                    return await window.__firebaseGetPath(path);
+                } catch (_) {}
+            }
+            const cleanPath = String(path || '').split('/').map(encodeURIComponent).join('/');
+            return await fetchJsonWithTimeout(`${DB_BASE_URL}/${cleanPath}.json?t=${Date.now()}`);
+        }
+
+        async function cloudSetPath(path, data) {
+            if (typeof window.__firebaseSetPath === 'function') {
+                try {
+                    await window.__firebaseSetPath(path, data);
+                    return;
+                } catch (_) {}
+            }
+            const cleanPath = String(path || '').split('/').map(encodeURIComponent).join('/');
+            await fetchJsonWithTimeout(`${DB_BASE_URL}/${cleanPath}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+        }
+
+        function hasExistingCompletedVotesInRecords(recordObj) {
+            if (!recordObj || typeof recordObj !== 'object') return false;
+            return Object.entries(recordObj).some(([catKey, catVal]) => {
+                if (catKey === '_meta' || !catVal || typeof catVal !== 'object') return false;
+                return ['cowok', 'cewek'].some(g => {
+                    const slot = catVal[g];
+                    return Boolean(slot && slot.candidateId && slot.studentName && slot.timestamp);
+                });
+            });
+        }
+
+        function extractVotesFromCloudRecords(cloudVotes) {
+            const parsed = {};
+            if (!cloudVotes || typeof cloudVotes !== 'object') return parsed;
+            Object.keys(cloudVotes).forEach(catId => {
+                if (catId === '_meta') return;
+                const entry = cloudVotes[catId];
+                if (!entry || (!entry.cowok && !entry.cewek)) return;
+                parsed[catId] = {};
+                ['cowok', 'cewek'].forEach(g => {
+                    if (entry[g] && entry[g].candidateId) {
+                        parsed[catId][g] = {
+                            mode: entry[g].mode || 'choice',
+                            decision: entry[g].decision || 'selected',
+                            reason: entry[g].reason || '',
+                            candidateId: entry[g].candidateId,
+                            candidateName: entry[g].candidateName || '',
+                            candidateKelas: entry[g].candidateKelas || '',
+                            candidateAbsen: entry[g].candidateAbsen || 0
+                        };
+                    }
+                });
+            });
+            return parsed;
+        }
+
+        async function checkCloudLocks({ deviceId, voterKey, uid }) {
+            const [deviceLock, voterLock, existingRecords, uidLock] = await Promise.all([
+                deviceId ? cloudGetPath(`voting_ter_device_locks/${deviceId}`).catch(() => null) : Promise.resolve(null),
+                voterKey ? cloudGetPath(`voting_ter_voter_locks/${voterKey}`).catch(() => null) : Promise.resolve(null),
+                voterKey ? cloudGetPath(`voting_ter_records/${voterKey}`).catch(() => null) : Promise.resolve(null),
+                uid ? cloudGetPath(`voting_ter_uid_locks/${uid}`).catch(() => null) : Promise.resolve(null)
+            ]);
+            const voterLocked = Boolean(
+                (voterLock && voterLock.locked === true) ||
+                hasExistingCompletedVotesInRecords(existingRecords)
+            );
+            return {
+                deviceLock: deviceLock && deviceLock.locked === true ? deviceLock : null,
+                voterLocked,
+                voterLock: voterLock || null,
+                existingRecords: existingRecords || null,
+                uidLocked: Boolean(uidLock && uidLock.locked === true)
+            };
+        }
+
+        function renderLockedVotesSummary() {
+            const container = document.getElementById('lockedVotesSummary');
+            const totalBadge = document.getElementById('lockedTotalCats');
+            if (!container) return;
+
+            let chosenCategories = 0;
+            let totalSlots = 0;
+            const rowsHtml = [];
+
+            CATEGORIES.forEach(cat => {
+                const v = window.userVotes[cat.id] || {};
+                const slots = [];
+                if (v.cowok && v.cowok.candidateId) {
+                    totalSlots++;
+                    slots.push(
+                        v.cowok.decision === 'tidak_setuju'
+                            ? `👦 Putra: <strong style="color:#dc2626;">Tidak Setuju — ${escapeHtml(v.cowok.candidateName)}</strong>${v.cowok.reason ? ` <span style="color:#64748b;">("${escapeHtml(v.cowok.reason)}")</span>` : ''}`
+                            : `👦 Putra: <strong style="color:#0f172a;">${escapeHtml(v.cowok.candidateName)}</strong>${v.cowok.decision === 'setuju' ? ' <span style="color:#059669;">(Setuju)</span>' : ''}`
+                    );
+                }
+                if (v.cewek && v.cewek.candidateId) {
+                    totalSlots++;
+                    slots.push(
+                        v.cewek.decision === 'tidak_setuju'
+                            ? `👧 Putri: <strong style="color:#dc2626;">Tidak Setuju — ${escapeHtml(v.cewek.candidateName)}</strong>${v.cewek.reason ? ` <span style="color:#64748b;">("${escapeHtml(v.cewek.reason)}")</span>` : ''}`
+                            : `👧 Putri: <strong style="color:#0f172a;">${escapeHtml(v.cewek.candidateName)}</strong>${v.cewek.decision === 'setuju' ? ' <span style="color:#059669;">(Setuju)</span>' : ''}`
+                    );
+                }
+                if (slots.length > 0) {
+                    chosenCategories++;
+                    rowsHtml.push(`
+                        <div style="padding:10px 12px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;margin-bottom:8px;">
+                            <div style="font-size:0.82rem;font-weight:800;color:#0f172a;margin-bottom:3px;">${cat.num}. ${escapeHtml(cat.title)} ${cat.icon}</div>
+                            <div style="font-size:0.76rem;color:#334155;line-height:1.5;">${slots.join('<br>')}</div>
+                        </div>
+                    `);
+                }
+            });
+
+            if (totalBadge) {
+                totalBadge.textContent = `${chosenCategories} Kategori (${totalSlots} Suara)`;
+            }
+            if (rowsHtml.length === 0) {
+                container.innerHTML = `<div style="padding:14px;border-radius:12px;background:#f8fafc;border:1px dashed #cbd5e1;color:#64748b;font-size:0.82rem;text-align:center;">Suara Anda telah terkunci aman di server panitia.</div>`;
+            } else {
+                container.innerHTML = rowsHtml.join('');
+            }
+        }
+
+        function applyLockedUI(lockInfo = window.deviceLockInfo) {
+            if (!lockInfo || lockInfo.locked !== true) return;
+            window.deviceLockInfo = lockInfo;
+
+            if (lockInfo.voterKelas && lockInfo.voterAbsen && lockInfo.studentName) {
+                window.activeStudent = {
+                    kelas: String(lockInfo.voterKelas).trim().toUpperCase(),
+                    absen: parseInt(lockInfo.voterAbsen, 10) || 0,
+                    nama: String(lockInfo.studentName).trim()
+                };
+            }
+
+            const stageContent = document.getElementById('votingStageContent');
+            const stickyBar = document.getElementById('stickySubmitBar');
+            const lockedView = document.getElementById('deviceLockedView');
+            const modalId = document.getElementById('modalIdentityPicker');
+            const modalRecap = document.getElementById('modalRecap');
+            const modalConfirm = document.getElementById('modalConfirmFinalSubmit');
+            const btnOpenRecap = document.getElementById('btnOpenRecap');
+
+            if (stageContent) stageContent.style.display = 'none';
+            if (stickyBar) stickyBar.style.display = 'none';
+            if (modalId) modalId.style.display = 'none';
+            if (modalRecap) modalRecap.style.display = 'none';
+            if (modalConfirm) modalConfirm.style.display = 'none';
+            if (btnOpenRecap) btnOpenRecap.style.display = 'none';
+            if (lockedView) lockedView.style.display = 'block';
+
+            const nameEl = document.getElementById('lockedVoterName');
+            const metaEl = document.getElementById('lockedVoterMeta');
+            const timeEl = document.getElementById('lockedTimestamp');
+            if (nameEl) nameEl.textContent = lockInfo.studentName || (window.activeStudent && window.activeStudent.nama) || 'Siswa Pemilih';
+            if (metaEl) {
+                const k = lockInfo.voterKelas || (window.activeStudent && window.activeStudent.kelas) || '-';
+                const a = lockInfo.voterAbsen || (window.activeStudent && window.activeStudent.absen) || '-';
+                metaEl.textContent = `${k} • Absen ${a}`;
+            }
+            if (timeEl) {
+                timeEl.textContent = lockInfo.lockedAt
+                    ? new Date(lockInfo.lockedAt).toLocaleString('id-ID')
+                    : 'Terkunci Permanen';
+            }
+
+            const vk = lockInfo.voterKey || (hasCompleteIdentity() ? `${window.activeStudent.kelas}_${window.activeStudent.absen}` : '');
+            if (vk && Object.keys(window.userVotes || {}).length === 0) {
+                const localStored = loadLocalVotesForVoter(vk);
+                if (Object.keys(localStored).length > 0) {
+                    window.userVotes = localStored;
+                }
+            }
+            renderLockedVotesSummary();
+        }
+        window.applyLockedUI = applyLockedUI;
 
         function updateIdentityUI() {
             const voterNameText = document.getElementById('voterNameText');
@@ -894,7 +1575,7 @@
                     voterMetaText.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}${emailPart}`;
                 }
                 if (badgeVerified) badgeVerified.style.display = 'inline-block';
-                if (btnPick) btnPick.textContent = 'Ganti Identitas';
+                if (btnPick) btnPick.textContent = 'Ubah Identitas';
             } else if (window.currentUser) {
                 if (voterNameText) voterNameText.textContent = `Akun Google: ${window.currentUser.displayName || window.currentUser.email}`;
                 if (voterMetaText) voterMetaText.textContent = 'Wajib isi Nama, Nomor Absen, dan Kelas sebelum dapat melakukan voting.';
@@ -906,6 +1587,7 @@
                 if (badgeVerified) badgeVerified.style.display = 'none';
                 if (btnPick) btnPick.textContent = 'Isi Nama, Absen & Kelas';
             }
+            updateCounters();
         }
 
         function showNotification(msg, isSuccess = true) {
@@ -923,7 +1605,7 @@
                 toast.style.border = '1.5px solid #ef4444';
             }
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+            window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3800);
         }
 
         // Parse & ingest kandidat_ter_registrations snapshot into NOMINEE_DATA
@@ -931,7 +1613,6 @@
             CATEGORIES.forEach(cat => { NOMINEE_DATA[cat.id] = { cowok: [], cewek: [] }; });
 
             if (rawObj && typeof rawObj === 'object') {
-                // Deduplicate same student in same category keeping latest registration
                 const dedupedByStudent = new Map();
                 Object.keys(rawObj).forEach(firebaseKey => {
                     const row = rawObj[firebaseKey];
@@ -989,9 +1670,7 @@
         // Initial REST load so candidates appear immediately even before ES module auth settles
         (async function loadInitialNominees() {
             try {
-                const res = await fetch(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
+                const data = await fetchJsonWithTimeout(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`);
                 window.ingestNomineesSnapshot(data || {});
             } catch (err) {
                 console.warn('REST initial load nominees failed:', err);
@@ -1014,7 +1693,6 @@
                 }
                 return false;
             }
-            // Multi-candidate mode (>= 2): must match one of the listed candidates
             return list.some(c => c.id === vote.candidateId);
         }
 
@@ -1032,6 +1710,38 @@
             const complete = cowokDone && cewekDone;
             const partial = !complete && ((cowokActive && isSlotVoteValid(v.cowok, cands.cowok)) || (cewekActive && isSlotVoteValid(v.cewek, cands.cewek)));
             return { active: true, complete, partial };
+        }
+
+        function getVoteStats() {
+            let activeCategories = 0;
+            let completeCount = 0;
+            let filledSlots = 0;
+            let totalActiveSlots = 0;
+
+            CATEGORIES.forEach(c => {
+                const cands = NOMINEE_DATA[c.id] || { cowok: [], cewek: [] };
+                const v = window.userVotes[c.id] || {};
+                const st = getCategoryCompletionState(c.id);
+                if (st.active) {
+                    activeCategories++;
+                    if (st.complete) completeCount++;
+                }
+                if (cands.cowok.length > 0) {
+                    totalActiveSlots++;
+                    if (isSlotVoteValid(v.cowok, cands.cowok)) filledSlots++;
+                }
+                if (cands.cewek.length > 0) {
+                    totalActiveSlots++;
+                    if (isSlotVoteValid(v.cewek, cands.cewek)) filledSlots++;
+                }
+            });
+
+            return {
+                activeCategories: activeCategories > 0 ? activeCategories : CATEGORIES.length,
+                completeCount,
+                filledSlots,
+                totalActiveSlots
+            };
         }
 
         function renderCategoryTabs() {
@@ -1191,6 +1901,11 @@
         }
 
         function ensureVoterIdentityBeforeAction(callback) {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                showNotification('Perangkat ini sudah melakukan voting dan telah dikunci permanen.', false);
+                return;
+            }
             if (getVoterKey()) {
                 callback();
                 return;
@@ -1201,16 +1916,17 @@
         }
 
         function persistVote(catId, gender, votePayload) {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                showNotification('Perangkat ini sudah melakukan voting dan tidak bisa memilih ulang.', false);
+                return;
+            }
             if (!window.userVotes[catId]) window.userVotes[catId] = {};
             window.userVotes[catId][gender] = votePayload;
             try {
                 const key = getVoterKey();
                 localStorage.setItem(getVoterVotesStorageKey(key), JSON.stringify(window.userVotes));
             } catch (_) {}
-
-            if (window.syncToCloud) {
-                window.syncToCloud(catId, gender, votePayload);
-            }
             renderStage();
         }
 
@@ -1219,7 +1935,6 @@
             if (!gridEl) return;
 
             const currentVote = (window.userVotes[catId] && window.userVotes[catId][gender]) || null;
-            const rawGenderCode = gender === 'cowok' ? 'L' : 'P';
             const genderLabel = gender === 'cowok' ? 'Laki-laki (Putra)' : 'Perempuan (Putri)';
 
             if (bannerEl) bannerEl.innerHTML = '';
@@ -1244,7 +1959,7 @@
                 return;
             }
 
-            // CASE 2: SINGLE CANDIDATE (Exactly 1 registered -> Setuju / Tidak Setuju + mandatory clear reason)
+            // CASE 2: SINGLE CANDIDATE (Setuju / Tidak Setuju + mandatory clear reason)
             if (list.length === 1) {
                 const cand = list[0];
                 const isThisCandVoted = currentVote && currentVote.candidateId === cand.id;
@@ -1314,7 +2029,7 @@
                         <textarea class="single-reject-textarea" placeholder="Tuliskan alasan spesifik mengapa Anda tidak setuju kandidat ini terpilih (minimal 3 kata &amp; 15 karakter)...">${draftVal}</textarea>
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
                             <span class="reject-hint" style="font-size:0.72rem; color:#64748b;">
-                                ${isRejected ? 'Alasan Anda sudah tersimpan.' : 'Wajib diisi dengan jelas sebelum disimpan.'}
+                                ${isRejected ? 'Alasan Anda sudah dicatat sementara.' : 'Wajib diisi dengan jelas sebelum disimpan.'}
                             </span>
                             <button type="button" class="btn-submit-reject-reason" style="padding:8px 16px; border-radius:999px; border:none; background:#dc2626; color:#ffffff; font-weight:800; font-size:0.8rem; cursor:pointer;">
                                 Simpan Penolakan &amp; Alasan
@@ -1342,7 +2057,7 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Persetujuan Anda untuk ${cand.name} tersimpan!`);
+                        showNotification(`Pilihan Setuju untuk ${cand.name} tersimpan sementara. Jangan lupa Kirim & Kunci Suara setelah selesai!`);
                     });
                 });
 
@@ -1387,7 +2102,7 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Keputusan Tidak Setuju beserta alasan untuk ${cand.name} tersimpan!`);
+                        showNotification(`Penolakan beserta alasan untuk ${cand.name} tersimpan sementara. Klik Tinjau & Kirim Suara saat selesai!`);
                     });
                 });
 
@@ -1395,7 +2110,7 @@
                 return;
             }
 
-            // CASE 3: >= 2 CANDIDATES (Choose 1 candidate for this gender)
+            // CASE 3: >= 2 CANDIDATES
             gridEl.className = 'candidate-grid-2x2';
             const selectedValid = isSlotVoteValid(currentVote, list);
 
@@ -1436,7 +2151,7 @@
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
                         });
-                        showNotification(`Pilihan Anda untuk ${cand.name} (${gender === 'cowok' ? 'Putra' : 'Putri'}) tersimpan!`);
+                        showNotification(`Pilihan ${cand.name} (${gender === 'cowok' ? 'Putra' : 'Putri'}) disimpan sementara. Klik "Tinjau & Kirim Suara" setelah selesai!`);
                     });
                 });
 
@@ -1445,6 +2160,10 @@
         }
 
         function renderStage() {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
             const cat = CATEGORIES[window.activeCatIndex];
             const pill = document.getElementById('catPillNumber');
             const title = document.getElementById('catTitle');
@@ -1469,7 +2188,7 @@
             if (btnPrev) btnPrev.disabled = window.activeCatIndex === 0;
             if (btnNext) {
                 btnNext.textContent = window.activeCatIndex === CATEGORIES.length - 1
-                    ? '📋 Selesai & Buka Rekap'
+                    ? '📋 Selesai & Kirim Suara →'
                     : 'Kategori Berikutnya →';
             }
 
@@ -1483,25 +2202,25 @@
         window.renderStage = renderStage;
 
         function updateCounters() {
-            let activeCategories = 0;
-            let completeCount = 0;
-            CATEGORIES.forEach(c => {
-                const st = getCategoryCompletionState(c.id);
-                if (st.active) {
-                    activeCategories++;
-                    if (st.complete) completeCount++;
-                }
-            });
-
-            const totalDisp = activeCategories > 0 ? activeCategories : 16;
+            const stats = getVoteStats();
             const progress = document.getElementById('progressCount');
             const progressTotal = document.getElementById('progressTotal');
             const badge = document.getElementById('recapBadgeCount');
             const badgeTotal = document.getElementById('recapTotalCount');
-            if (progress) progress.textContent = completeCount;
-            if (progressTotal) progressTotal.textContent = totalDisp;
-            if (badge) badge.textContent = completeCount;
-            if (badgeTotal) badgeTotal.textContent = totalDisp;
+            const stickyBar = document.getElementById('stickySubmitBar');
+            const stickyText = document.getElementById('stickyProgressText');
+
+            if (progress) progress.textContent = stats.completeCount;
+            if (progressTotal) progressTotal.textContent = stats.activeCategories;
+            if (badge) badge.textContent = stats.completeCount;
+            if (badgeTotal) badgeTotal.textContent = stats.activeCategories;
+
+            if (stickyText) {
+                stickyText.textContent = `${stats.completeCount} / ${stats.activeCategories} Kategori`;
+            }
+            if (stickyBar) {
+                stickyBar.style.display = (!isDeviceLocked() && hasCompleteIdentity()) ? 'block' : 'none';
+            }
         }
 
         function formatRecapSlot(label, icon, vote, list) {
@@ -1521,10 +2240,44 @@
         }
 
         function openRecap() {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
             const listEl = document.getElementById('recapList');
+            const noticeEl = document.getElementById('recapCompletionNotice');
+            const btnConfirm = document.getElementById('btnOpenFinalConfirm');
             const modal = document.getElementById('modalRecap');
             if (!listEl || !modal) return;
             listEl.innerHTML = '';
+
+            const stats = getVoteStats();
+            if (noticeEl) {
+                if (stats.filledSlots === 0) {
+                    noticeEl.innerHTML = `
+                        <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
+                            <strong>Belum ada pilihan suara.</strong> Pilih minimal 1 kandidat di salah satu kategori sebelum mengirim suara.
+                        </div>
+                    `;
+                } else if (stats.completeCount < stats.activeCategories) {
+                    noticeEl.innerHTML = `
+                        <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
+                            <strong>${stats.completeCount} dari ${stats.activeCategories} kategori</strong> sudah terisi lengkap (${stats.filledSlots} pilihan). Disarankan melengkapi semua kategori sebelum mengirim karena setelah dikirim, <strong>perangkat akan dikunci permanen</strong>.
+                        </div>
+                    `;
+                } else {
+                    noticeEl.innerHTML = `
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:10px 14px;font-size:0.8rem;line-height:1.45;">
+                            ✓ <strong>Semua ${stats.activeCategories} kategori aktif sudah lengkap!</strong> Klik tombol <strong>Kirim &amp; Kunci Suara Permanen</strong> di bawah untuk menyelesaikan voting.
+                        </div>
+                    `;
+                }
+            }
+            if (btnConfirm) {
+                btnConfirm.disabled = stats.filledSlots === 0;
+                btnConfirm.style.opacity = stats.filledSlots === 0 ? '0.5' : '1';
+                btnConfirm.style.cursor = stats.filledSlots === 0 ? 'not-allowed' : 'pointer';
+            }
 
             CATEGORIES.forEach((cat, idx) => {
                 const cands = NOMINEE_DATA[cat.id] || { cowok: [], cewek: [] };
@@ -1569,45 +2322,115 @@
             modal.style.display = 'flex';
         }
 
-        // Identity Picker Modal setup (Mandatory Nama, Absen & Kelas before voting)
+        // Identity Picker Modal setup (Kelas X, XI, XII + Nomor Absen + Nama Lengkap)
         const modalIdentity = document.getElementById('modalIdentityPicker');
         const pickerKelas = document.getElementById('pickerKelas');
         const pickerAbsen = document.getElementById('pickerAbsen');
         const pickerNama = document.getElementById('pickerNama');
         const btnCloseIdentityModal = document.getElementById('btnCloseIdentityModal');
+        const gradeFilterRow = document.getElementById('gradeFilterRow');
+
+        function renderClassOptions(gradeFilter = 'ALL', preserveSelection = '') {
+            if (!pickerKelas) return;
+            const roster = getRoster();
+            const allClasses = getAllClassOrder();
+
+            const groups = [
+                { key: 'X', label: 'Kelas X (X-1 s/d X-9)', items: allClasses.filter(c => c.startsWith('X-')) },
+                { key: 'XI', label: 'Kelas XI (XI-1 s/d XI-9)', items: allClasses.filter(c => c.startsWith('XI-')) },
+                { key: 'XII', label: 'Kelas XII (XII-1 s/d XII-9)', items: allClasses.filter(c => c.startsWith('XII-')) }
+            ];
+
+            pickerKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+
+            if (gradeFilter === 'ALL') {
+                groups.forEach(grp => {
+                    if (grp.items.length === 0) return;
+                    const optGroup = document.createElement('optgroup');
+                    optGroup.label = grp.label;
+                    grp.items.forEach(k => {
+                        const opt = document.createElement('option');
+                        opt.value = k;
+                        const cnt = (roster[k] || []).length;
+                        opt.textContent = cnt > 0 ? `${k} (${cnt} siswa)` : k;
+                        optGroup.appendChild(opt);
+                    });
+                    pickerKelas.appendChild(optGroup);
+                });
+            } else {
+                const targetGroup = groups.find(g => g.key === gradeFilter);
+                const list = targetGroup ? targetGroup.items : [];
+                list.forEach(k => {
+                    const opt = document.createElement('option');
+                    opt.value = k;
+                    const cnt = (roster[k] || []).length;
+                    opt.textContent = cnt > 0 ? `${k} (${cnt} siswa)` : k;
+                    pickerKelas.appendChild(opt);
+                });
+            }
+
+            if (preserveSelection && allClasses.includes(preserveSelection)) {
+                const matchesFilter = gradeFilter === 'ALL' || preserveSelection.startsWith(`${gradeFilter}-`);
+                if (matchesFilter) {
+                    pickerKelas.value = preserveSelection;
+                }
+            }
+        }
+
+        function fillAbsenOptions(cls, preserveName = false) {
+            if (!pickerAbsen) return;
+            const roster = getRoster();
+            pickerAbsen.innerHTML = '<option value="">-- Pilih Nomor Absen --</option>';
+            if (!cls) {
+                pickerAbsen.disabled = true;
+                if (pickerNama && !preserveName) pickerNama.value = '';
+                return;
+            }
+            pickerAbsen.disabled = false;
+            const list = roster[cls] || [];
+            const maxAbsen = list.length > 0
+                ? Math.max(list.length, ...list.map(item => Number(item.absen) || 0))
+                : 36;
+            for (let i = 1; i <= maxAbsen; i++) {
+                const s = list.find(item => item.absen === i);
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = s ? `Absen ${i} - ${s.nama}` : `Absen ${i}`;
+                pickerAbsen.appendChild(opt);
+            }
+            if (pickerNama && !preserveName) pickerNama.value = '';
+        }
+
+        function setActiveGradeFilter(gradeKey) {
+            window.selectedGradeFilter = gradeKey || 'ALL';
+            if (gradeFilterRow) {
+                gradeFilterRow.querySelectorAll('.grade-filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.grade === window.selectedGradeFilter);
+                });
+            }
+        }
+
+        if (gradeFilterRow) {
+            gradeFilterRow.querySelectorAll('.grade-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const grade = btn.dataset.grade || 'ALL';
+                    const prevCls = pickerKelas ? pickerKelas.value : '';
+                    setActiveGradeFilter(grade);
+                    renderClassOptions(grade, prevCls);
+                    if (!pickerKelas.value) {
+                        fillAbsenOptions('', false);
+                    }
+                });
+            });
+        }
 
         function populateIdentityPicker() {
             if (!pickerKelas || !pickerAbsen) return;
             const roster = getRoster();
-            const classes = ["XII-1","XII-2","XII-3","XII-4","XII-5","XII-6","XII-7","XII-8","XII-9"];
-            pickerKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
-            classes.forEach(k => {
-                const opt = document.createElement('option');
-                opt.value = k;
-                opt.textContent = k;
-                pickerKelas.appendChild(opt);
-            });
+            setActiveGradeFilter('ALL');
+            renderClassOptions('ALL', window.activeStudent ? window.activeStudent.kelas : '');
 
-            const fillAbsen = (cls, preserveName = false) => {
-                pickerAbsen.innerHTML = '<option value="">-- Pilih Nomor Absen --</option>';
-                if (!cls) {
-                    pickerAbsen.disabled = true;
-                    if (pickerNama && !preserveName) pickerNama.value = '';
-                    return;
-                }
-                pickerAbsen.disabled = false;
-                const list = roster[cls] || [];
-                for (let i = 1; i <= 36; i++) {
-                    const s = list.find(item => item.absen === i);
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = s ? `Absen ${i} - ${s.nama}` : `Absen ${i}`;
-                    pickerAbsen.appendChild(opt);
-                }
-                if (pickerNama && !preserveName) pickerNama.value = '';
-            };
-
-            pickerKelas.onchange = () => fillAbsen(pickerKelas.value, false);
+            pickerKelas.onchange = () => fillAbsenOptions(pickerKelas.value, false);
             pickerAbsen.onchange = () => {
                 const cls = pickerKelas.value;
                 const abs = parseInt(pickerAbsen.value, 10);
@@ -1621,11 +2444,11 @@
 
             if (window.activeStudent && window.activeStudent.kelas) {
                 pickerKelas.value = window.activeStudent.kelas;
-                fillAbsen(window.activeStudent.kelas, true);
+                fillAbsenOptions(window.activeStudent.kelas, true);
                 pickerAbsen.value = String(window.activeStudent.absen || '');
                 if (pickerNama) pickerNama.value = window.activeStudent.nama || '';
             } else {
-                fillAbsen('', false);
+                fillAbsenOptions('', false);
             }
         }
 
@@ -1644,6 +2467,10 @@
         }
 
         function openIdentityPickerModal(forceMandatory = false) {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
             populateIdentityPicker();
             showIdentityError('');
             const isMandatory = forceMandatory || !hasCompleteIdentity();
@@ -1662,7 +2489,13 @@
             if (modalIdentity) modalIdentity.style.display = 'none';
             window.pendingVoteAction = null;
         });
-        document.getElementById('btnSaveStudentIdentity')?.addEventListener('click', () => {
+
+        document.getElementById('btnSaveStudentIdentity')?.addEventListener('click', async () => {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
+            const btnSave = document.getElementById('btnSaveStudentIdentity');
             const cls = (pickerKelas?.value || '').trim().toUpperCase();
             const abs = parseInt(pickerAbsen?.value, 10);
             const namaVal = (pickerNama?.value || '').trim();
@@ -1681,26 +2514,251 @@
                 pickerNama?.focus();
                 return;
             }
+
             showIdentityError('');
-            const prevVoterKey = getVoterKey();
-            window.activeStudent = { kelas: cls, absen: abs, nama: namaVal };
-            try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
-            const nextVoterKey = getVoterKey();
-            if (nextVoterKey !== prevVoterKey) {
-                window.userVotes = loadLocalVotesForVoter(nextVoterKey);
-                window.rejectDrafts = {};
-                renderStage();
+            if (btnSave) {
+                btnSave.disabled = true;
+                btnSave.textContent = 'Memeriksa kelayakan perangkat & siswa...';
             }
-            updateIdentityUI();
-            if (modalIdentity) modalIdentity.style.display = 'none';
-            if (window.loadCloudVotesForCurrentVoter) {
-                window.loadCloudVotesForCurrentVoter();
+
+            try {
+                const { deviceId } = await hydrateDeviceState();
+                const nextVoterKey = `${cls}_${abs}`;
+                const uid = window.currentUser ? (window.currentUser.uid || '') : '';
+                const cloud = await checkCloudLocks({ deviceId, voterKey: nextVoterKey, uid });
+
+                if (cloud.deviceLock) {
+                    await persistDeviceStateEverywhere(deviceId, cloud.deviceLock);
+                    applyLockedUI(cloud.deviceLock);
+                    showNotification('Perangkat ini sudah pernah melakukan voting dan dikunci permanen.', false);
+                    return;
+                }
+                if (cloud.voterLocked) {
+                    showIdentityError(`Siswa ${namaVal} (${cls} • Absen ${abs}) sudah pernah mengirim suara voting sebelumnya. Setiap siswa hanya dapat memilih 1 kali.`);
+                    return;
+                }
+                if (cloud.uidLocked) {
+                    showIdentityError('Akun Google yang sedang masuk sudah pernah digunakan untuk voting sebelumnya.');
+                    return;
+                }
+
+                const prevVoterKey = getVoterKey();
+                window.activeStudent = { kelas: cls, absen: abs, nama: namaVal };
+                try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
+
+                if (nextVoterKey !== prevVoterKey) {
+                    window.userVotes = loadLocalVotesForVoter(nextVoterKey);
+                    window.rejectDrafts = {};
+                    renderStage();
+                }
+                updateIdentityUI();
+                if (modalIdentity) modalIdentity.style.display = 'none';
+                showNotification(`Identitas aktif: ${window.activeStudent.nama} (${cls} • Absen ${abs})`);
+                if (typeof window.pendingVoteAction === 'function') {
+                    const fn = window.pendingVoteAction;
+                    window.pendingVoteAction = null;
+                    fn();
+                }
+            } finally {
+                if (btnSave) {
+                    btnSave.disabled = false;
+                    btnSave.textContent = 'Mulai Voting Sekarang →';
+                }
             }
-            showNotification(`Identitas aktif: ${window.activeStudent.nama} (${cls} • Absen ${abs})`);
-            if (typeof window.pendingVoteAction === 'function') {
-                const fn = window.pendingVoteAction;
-                window.pendingVoteAction = null;
-                fn();
+        });
+
+        // Final Submit Confirmation & Permanent Device Lock Flow
+        const modalConfirmFinal = document.getElementById('modalConfirmFinalSubmit');
+        const btnOpenFinalConfirm = document.getElementById('btnOpenFinalConfirm');
+        const btnExecuteFinalSubmit = document.getElementById('btnExecuteFinalSubmit');
+
+        function openFinalConfirmation() {
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
+            ensureVoterIdentityBeforeAction(() => {
+                const stats = getVoteStats();
+                if (stats.filledSlots === 0) {
+                    showNotification('Pilih minimal 1 kandidat terlebih dahulu sebelum mengirim suara.', false);
+                    return;
+                }
+                const nameEl = document.getElementById('confirmSubmitName');
+                const clsEl = document.getElementById('confirmSubmitClassAbsen');
+                const cntEl = document.getElementById('confirmSubmitCount');
+                const warnEl = document.getElementById('confirmPartialWarning');
+                const errEl = document.getElementById('finalSubmitError');
+
+                if (nameEl) nameEl.textContent = window.activeStudent.nama;
+                if (clsEl) clsEl.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}`;
+                if (cntEl) cntEl.textContent = `${stats.completeCount} / ${stats.activeCategories} Kategori (${stats.filledSlots} pilihan)`;
+                if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+                if (warnEl) {
+                    if (stats.completeCount < stats.activeCategories) {
+                        warnEl.style.display = 'block';
+                        warnEl.innerHTML = `⚠️ Anda baru menyelesaikan <strong>${stats.completeCount} dari ${stats.activeCategories} kategori</strong>. Setelah dikunci, Anda tidak dapat mengisi sisa kategori lagi.`;
+                    } else {
+                        warnEl.style.display = 'none';
+                    }
+                }
+
+                const modalRecap = document.getElementById('modalRecap');
+                if (modalRecap) modalRecap.style.display = 'none';
+                if (modalConfirmFinal) modalConfirmFinal.style.display = 'flex';
+            });
+        }
+
+        btnOpenFinalConfirm?.addEventListener('click', openFinalConfirmation);
+        document.getElementById('btnStickyOpenSubmit')?.addEventListener('click', openRecap);
+        document.getElementById('btnCloseFinalConfirm')?.addEventListener('click', () => {
+            if (modalConfirmFinal) modalConfirmFinal.style.display = 'none';
+        });
+        document.getElementById('btnCancelFinalSubmit')?.addEventListener('click', () => {
+            if (modalConfirmFinal) modalConfirmFinal.style.display = 'none';
+            openRecap();
+        });
+
+        let isSubmittingVotes = false;
+        btnExecuteFinalSubmit?.addEventListener('click', async () => {
+            if (isSubmittingVotes) return;
+            if (isDeviceLocked()) {
+                applyLockedUI();
+                return;
+            }
+            if (!hasCompleteIdentity()) {
+                if (modalConfirmFinal) modalConfirmFinal.style.display = 'none';
+                openIdentityPickerModal(true);
+                return;
+            }
+
+            const errEl = document.getElementById('finalSubmitError');
+            const showErr = (msg) => {
+                if (errEl) {
+                    errEl.textContent = msg;
+                    errEl.style.display = 'block';
+                }
+                showNotification(msg, false);
+            };
+            if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+            isSubmittingVotes = true;
+            btnExecuteFinalSubmit.disabled = true;
+            btnExecuteFinalSubmit.textContent = 'Mengirim & Mengunci...';
+
+            try {
+                const { deviceId } = await hydrateDeviceState();
+                const voterKey = getVoterKey();
+                const uid = window.currentUser ? (window.currentUser.uid || '') : '';
+                const email = window.currentUser ? (window.currentUser.email || '') : '';
+                const fpHash = computeFingerprintHash();
+
+                // 1. Check cloud locks right before committing
+                const cloud = await checkCloudLocks({ deviceId, voterKey, uid });
+                if (cloud.deviceLock) {
+                    await persistDeviceStateEverywhere(deviceId, cloud.deviceLock);
+                    applyLockedUI(cloud.deviceLock);
+                    showNotification('Perangkat ini sudah melakukan voting dan dikunci permanen.', false);
+                    return;
+                }
+                if (cloud.voterLocked) {
+                    showErr(`Identitas ${window.activeStudent.nama} (${window.activeStudent.kelas} Absen ${window.activeStudent.absen}) sudah pernah mengirim suara voting sebelumnya.`);
+                    return;
+                }
+                if (cloud.uidLocked) {
+                    showErr('Akun Google yang Anda gunakan sudah pernah mengirim suara voting sebelumnya.');
+                    return;
+                }
+
+                // 2. Build complete validated payload from userVotes
+                const nowIso = new Date().toISOString();
+                const recordsPayload = {};
+                let validSlotCount = 0;
+
+                CATEGORIES.forEach(cat => {
+                    const cands = NOMINEE_DATA[cat.id] || { cowok: [], cewek: [] };
+                    const v = window.userVotes[cat.id] || {};
+                    const catEntry = {};
+                    ['cowok', 'cewek'].forEach(g => {
+                        const list = cands[g] || [];
+                        const slot = v[g];
+                        if (list.length > 0 && isSlotVoteValid(slot, list)) {
+                            catEntry[g] = {
+                                mode: slot.mode || (list.length === 1 ? 'single' : 'choice'),
+                                decision: slot.decision || 'selected',
+                                reason: slot.reason || '',
+                                candidateId: slot.candidateId,
+                                candidateName: slot.candidateName || '',
+                                candidateKelas: slot.candidateKelas || '',
+                                candidateAbsen: slot.candidateAbsen || 0,
+                                voterKelas: window.activeStudent.kelas,
+                                voterAbsen: window.activeStudent.absen,
+                                studentName: window.activeStudent.nama,
+                                email: email,
+                                uid: uid,
+                                deviceId: deviceId,
+                                timestamp: nowIso
+                            };
+                            validSlotCount++;
+                        }
+                    });
+                    if (catEntry.cowok || catEntry.cewek) {
+                        recordsPayload[cat.id] = catEntry;
+                    }
+                });
+
+                if (validSlotCount === 0) {
+                    showErr('Tidak ada pilihan valid yang ditemukan. Pilih minimal 1 kandidat terlebih dahulu.');
+                    return;
+                }
+
+                const lockObj = {
+                    locked: true,
+                    deviceId: deviceId,
+                    voterKey: voterKey,
+                    voterKelas: window.activeStudent.kelas,
+                    voterAbsen: window.activeStudent.absen,
+                    studentName: window.activeStudent.nama,
+                    uid: uid,
+                    email: email,
+                    fpHash: fpHash,
+                    slotCount: validSlotCount,
+                    lockedAt: nowIso
+                };
+
+                // 3. Persist ballot + device lock + voter lock (+ uid lock if signed in)
+                await cloudSetPath(`voting_ter_records/${voterKey}`, recordsPayload);
+                await Promise.all([
+                    cloudSetPath(`voting_ter_voter_locks/${voterKey}`, lockObj),
+                    cloudSetPath(`voting_ter_device_locks/${deviceId}`, lockObj),
+                    uid ? cloudSetPath(`voting_ter_uid_locks/${uid}`, lockObj) : Promise.resolve()
+                ]);
+
+                // 4. Persist lock across all browser stores & switch to locked UI
+                await persistDeviceStateEverywhere(deviceId, lockObj);
+                applyLockedUI(lockObj);
+                showNotification('🎉 Suara voting Anda resmi terkirim dan perangkat dikunci permanen!');
+            } catch (err) {
+                console.error('Gagal mengirim suara final:', err);
+                showErr('Gagal mengirim suara ke server. Periksa koneksi internet Anda lalu coba lagi: ' + (err.message || err));
+            } finally {
+                isSubmittingVotes = false;
+                if (btnExecuteFinalSubmit) {
+                    btnExecuteFinalSubmit.disabled = false;
+                    btnExecuteFinalSubmit.textContent = '✓ Ya, Kirim & Kunci';
+                }
+            }
+        });
+
+        // Cross-tab lock synchronization
+        window.addEventListener('storage', (e) => {
+            if (e.key === DEVICE_LOCK_KEY && e.newValue) {
+                try {
+                    const lockObj = JSON.parse(e.newValue);
+                    if (lockObj && lockObj.locked === true) {
+                        applyLockedUI(lockObj);
+                    }
+                } catch (_) {}
             }
         });
 
@@ -1732,18 +2790,78 @@
             if (e.target.id === 'modalRecap') e.target.style.display = 'none';
         });
 
+        // Async Multi-Layer Lock Guard on Startup
+        (async function initDeviceLockGuard() {
+            try {
+                const state = await hydrateDeviceState();
+                if (state.lock && state.lock.locked === true) {
+                    applyLockedUI(state.lock);
+                }
+
+                const currentVk = hasCompleteIdentity() ? getVoterKey() : '';
+                const uid = window.currentUser ? (window.currentUser.uid || '') : '';
+                const cloud = await checkCloudLocks({
+                    deviceId: state.deviceId,
+                    voterKey: currentVk,
+                    uid
+                });
+
+                if (cloud.deviceLock) {
+                    await persistDeviceStateEverywhere(state.deviceId, cloud.deviceLock);
+                    let recordsObj = cloud.existingRecords;
+                    if (!recordsObj && cloud.deviceLock.voterKey) {
+                        recordsObj = await cloudGetPath(`voting_ter_records/${cloud.deviceLock.voterKey}`).catch(() => null);
+                    }
+                    const cloudVotes = extractVotesFromCloudRecords(recordsObj);
+                    if (Object.keys(cloudVotes).length > 0 && Object.keys(window.userVotes || {}).length === 0) {
+                        window.userVotes = cloudVotes;
+                    }
+                    applyLockedUI(cloud.deviceLock);
+                    return;
+                }
+
+                if (isDeviceLocked() && cloud.existingRecords) {
+                    const cloudVotes = extractVotesFromCloudRecords(cloud.existingRecords);
+                    if (Object.keys(cloudVotes).length > 0) {
+                        window.userVotes = cloudVotes;
+                        renderLockedVotesSummary();
+                    }
+                    return;
+                }
+
+                if (!isDeviceLocked() && currentVk && cloud.voterLocked) {
+                    const oldName = window.activeStudent.nama;
+                    const oldKelas = window.activeStudent.kelas;
+                    const oldAbsen = window.activeStudent.absen;
+                    window.activeStudent = null;
+                    window.userVotes = {};
+                    try { localStorage.removeItem(IDENTITY_STORAGE_KEY); } catch (_) {}
+                    updateIdentityUI();
+                    renderStage();
+                    openIdentityPickerModal(true);
+                    showIdentityError(`Identitas ${oldName} (${oldKelas} • Absen ${oldAbsen}) sudah pernah mengirim suara voting sebelumnya. Silakan pilih identitas Anda sendiri.`);
+                }
+            } catch (err) {
+                console.warn('Device lock guard check warning:', err);
+            }
+        })();
+
         // Initial Render & Mandatory Identity Gate Check
-        updateIdentityUI();
         resizeThemeCanvas();
         runThemeAnimation();
-        renderCategoryTabs();
-        renderStage();
-        if (!hasCompleteIdentity()) {
-            openIdentityPickerModal(true);
+        if (isDeviceLocked()) {
+            applyLockedUI();
+        } else {
+            updateIdentityUI();
+            renderCategoryTabs();
+            renderStage();
+            if (!hasCompleteIdentity()) {
+                openIdentityPickerModal(true);
+            }
         }
     </script>
 
-    <!-- Firebase Realtime Nominees & Cloud Vote Sync -->
+    <!-- Firebase Realtime Nominees & Optional Google Auth Bridge -->
     <script type="module">
         import {
             auth,
@@ -1757,9 +2875,15 @@
             onValue
         } from './firebase-config.js';
 
-        const btnSignInGoogle = document.getElementById('btnSignInGoogle');
-
         if (db) {
+            window.__firebaseGetPath = async function(path) {
+                const snap = await get(ref(db, path));
+                return snap.exists() ? snap.val() : null;
+            };
+            window.__firebaseSetPath = async function(path, data) {
+                await set(ref(db, path), data);
+            };
+
             onValue(ref(db, 'kandidat_ter_registrations'), (snapshot) => {
                 window.ingestNomineesSnapshot(snapshot.exists() ? snapshot.val() : {});
             }, (err) => {
@@ -1767,96 +2891,10 @@
             });
         }
 
-        window.syncToCloud = async function(catId, gender, votePayload) {
-            if (!hasCompleteIdentity()) return;
-            const voterKey = `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
-
-            const record = {
-                mode: votePayload.mode || 'choice',
-                decision: votePayload.decision || 'selected',
-                reason: votePayload.reason || '',
-                candidateId: votePayload.candidateId,
-                candidateName: votePayload.candidateName,
-                candidateKelas: votePayload.candidateKelas || '',
-                candidateAbsen: votePayload.candidateAbsen || 0,
-                voterKelas: window.activeStudent.kelas,
-                voterAbsen: window.activeStudent.absen,
-                studentName: window.activeStudent.nama,
-                email: window.currentUser ? (window.currentUser.email || '') : '',
-                uid: window.currentUser ? (window.currentUser.uid || '') : '',
-                timestamp: new Date().toISOString()
-            };
-
-            try {
-                if (db) {
-                    await set(ref(db, `voting_ter_records/${voterKey}/${catId}/${gender}`), record);
-                } else {
-                    await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}/${encodeURIComponent(catId)}/${gender}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(record)
-                    });
-                }
-            } catch (e) {
-                console.warn('Sinkronisasi cloud gagal, mencoba REST fallback:', e);
-                try {
-                    await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}/${encodeURIComponent(catId)}/${gender}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(record)
-                    });
-                } catch (_) {}
-            }
-        };
-
-        window.loadCloudVotesForCurrentVoter = async function() {
-            if (!hasCompleteIdentity()) return;
-            const voterKey = `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
-
-            try {
-                let cloudVotes = null;
-                if (db) {
-                    try {
-                        const snapVotes = await get(ref(db, `voting_ter_records/${voterKey}`));
-                        if (snapVotes.exists()) cloudVotes = snapVotes.val();
-                    } catch (_) {}
-                }
-                if (!cloudVotes) {
-                    const res = await fetch(`${DB_BASE_URL}/voting_ter_records/${encodeURIComponent(voterKey)}.json?t=${Date.now()}`);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && typeof data === 'object') cloudVotes = data;
-                    }
-                }
-                if (cloudVotes && typeof cloudVotes === 'object') {
-                    Object.keys(cloudVotes).forEach(catId => {
-                        const entry = cloudVotes[catId];
-                        if (!entry || (!entry.cowok && !entry.cewek)) return;
-                        if (!window.userVotes[catId]) window.userVotes[catId] = {};
-                        ['cowok', 'cewek'].forEach(g => {
-                            if (entry[g] && entry[g].candidateId) {
-                                window.userVotes[catId][g] = {
-                                    mode: entry[g].mode || 'choice',
-                                    decision: entry[g].decision || 'selected',
-                                    reason: entry[g].reason || '',
-                                    candidateId: entry[g].candidateId,
-                                    candidateName: entry[g].candidateName || '',
-                                    candidateKelas: entry[g].candidateKelas || '',
-                                    candidateAbsen: entry[g].candidateAbsen || 0
-                                };
-                            }
-                        });
-                    });
-                    localStorage.setItem(`${VOTES_STORAGE_KEY}__${voterKey}`, JSON.stringify(window.userVotes));
-                    if (window.renderStage) window.renderStage();
-                }
-            } catch (e) {
-                console.warn('Gagal fetch cloud votes:', e);
-            }
-        };
-
+        const btnSignInGoogle = document.getElementById('btnSignInGoogle');
         if (btnSignInGoogle) {
             btnSignInGoogle.addEventListener('click', async () => {
+                if (window.isDeviceLocked && window.isDeviceLocked()) return;
                 try {
                     btnSignInGoogle.disabled = true;
                     btnSignInGoogle.textContent = 'Menghubungkan...';
@@ -1871,9 +2909,24 @@
 
         if (auth) {
             onAuthStateChanged(auth, async (user) => {
+                if (window.isDeviceLocked && window.isDeviceLocked()) {
+                    if (user) window.currentUser = user;
+                    return;
+                }
                 if (user) {
                     window.currentUser = user;
                     if (btnSignInGoogle) btnSignInGoogle.style.display = 'none';
+
+                    // Check if Google UID has already voted
+                    try {
+                        const uidLock = await cloudGetPath(`voting_ter_uid_locks/${user.uid}`);
+                        if (uidLock && uidLock.locked === true) {
+                            const { deviceId } = await hydrateDeviceState();
+                            await persistDeviceStateEverywhere(deviceId, uidLock);
+                            applyLockedUI(uidLock);
+                            return;
+                        }
+                    } catch (_) {}
 
                     if (!hasCompleteIdentity() && db) {
                         try {
@@ -1881,19 +2934,39 @@
                             if (snap.exists()) {
                                 const val = snap.val();
                                 if (hasCompleteIdentity(val)) {
-                                    window.activeStudent = { kelas: String(val.kelas).trim().toUpperCase(), absen: parseInt(val.absen, 10), nama: String(val.nama).trim() };
-                                    localStorage.setItem('nevastra_voter_identity_v1', JSON.stringify(window.activeStudent));
-                                    window.userVotes = loadLocalVotesForVoter(getVoterKey());
+                                    const boundStudent = {
+                                        kelas: String(val.kelas).trim().toUpperCase(),
+                                        absen: parseInt(val.absen, 10),
+                                        nama: String(val.nama).trim()
+                                    };
+                                    const boundKey = `${boundStudent.kelas}_${boundStudent.absen}`;
+                                    const cloud = await checkCloudLocks({
+                                        deviceId: window.deviceId,
+                                        voterKey: boundKey,
+                                        uid: user.uid
+                                    });
+                                    if (cloud.deviceLock) {
+                                        await persistDeviceStateEverywhere(window.deviceId, cloud.deviceLock);
+                                        applyLockedUI(cloud.deviceLock);
+                                        return;
+                                    }
+                                    if (!cloud.voterLocked && !cloud.uidLocked) {
+                                        window.activeStudent = boundStudent;
+                                        localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent));
+                                        window.userVotes = loadLocalVotesForVoter(boundKey);
+                                    }
                                 }
                             }
                         } catch (e) {
                             console.warn('Gagal load student binding:', e);
                         }
                     }
+
                     updateIdentityUI();
-                    await window.loadCloudVotesForCurrentVoter();
+                    renderStage();
                     if (hasCompleteIdentity()) {
-                        if (modalIdentity) modalIdentity.style.display = 'none';
+                        const modalId = document.getElementById('modalIdentityPicker');
+                        if (modalId) modalId.style.display = 'none';
                         if (typeof window.pendingVoteAction === 'function') {
                             const fn = window.pendingVoteAction;
                             window.pendingVoteAction = null;
@@ -1906,9 +2979,6 @@
                     window.currentUser = null;
                     if (btnSignInGoogle) btnSignInGoogle.style.display = 'inline-flex';
                     updateIdentityUI();
-                    if (window.activeStudent) {
-                        await window.loadCloudVotesForCurrentVoter();
-                    }
                 }
             });
         }
