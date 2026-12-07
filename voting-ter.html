@@ -9,26 +9,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-void: #07090e;
-            --surface-card: rgba(15, 23, 42, 0.78);
-            --surface-inner: rgba(30, 41, 59, 0.68);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --theme-accent: #38bdf8;
-            --theme-border: rgba(56, 189, 248, 0.35);
-            --theme-glow: rgba(56, 189, 248, 0.25);
+            --bg-void: #f8fafc;
+            --surface-card: #ffffff;
+            --surface-inner: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --theme-accent: #0284c7;
+            --theme-border: rgba(2, 132, 199, 0.28);
+            --theme-glow: rgba(2, 132, 199, 0.14);
         }
 
         body {
-            background-color: var(--bg-void) !important;
+            background-color: #f8fafc !important;
             color: var(--text-primary) !important;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
             padding: 0;
             min-height: 100vh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background 0.45s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
         }
 
@@ -39,29 +39,21 @@
             height: 100vh;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.75;
+            opacity: 0.32;
         }
 
         .app-navbar {
-            position: relative;
-            z-index: 10;
-            background: rgba(7, 9, 14, 0.86) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-        }
-
-        .brand-text h1 { color: #ffffff !important; }
-        .brand-text p { color: #94a3b8 !important; }
-
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.06) !important;
-            color: #f1f5f9 !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
         }
 
         .main-wrapper-voting {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
             padding: 20px 16px 88px;
             width: 100%;
@@ -71,15 +63,14 @@
         }
 
         .hero-banner {
-            background: rgba(15, 23, 42, 0.65) !important;
-            border: 1px solid var(--theme-border) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
-            backdrop-filter: blur(12px) !important;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+            border: 1.5px solid var(--theme-border) !important;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05), 0 0 24px var(--theme-glow) !important;
             border-radius: 20px;
             position: relative;
             overflow: hidden;
             margin-bottom: 18px;
-            padding: 22px 20px;
+            padding: 22px 22px;
         }
 
         .hero-banner::after {
@@ -93,19 +84,19 @@
             transform: rotate(-10deg);
         }
 
-        .hero-title { color: #ffffff !important; }
-        .hero-subtitle { color: #94a3b8 !important; }
+        .hero-title { color: #0f172a !important; }
+        .hero-subtitle { color: #475569 !important; }
         .hero-badge {
-            background: rgba(255, 255, 255, 0.08) !important;
+            background: #eff6ff !important;
             color: var(--theme-accent) !important;
             border: 1px solid var(--theme-border) !important;
+            font-weight: 800;
         }
 
         .voter-identity-bar {
-            background: rgba(15, 23, 42, 0.68) !important;
-            border: 1px solid var(--theme-border) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
-            backdrop-filter: blur(12px) !important;
+            background: #ffffff !important;
+            border: 1.5px solid var(--theme-border) !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
             border-radius: 18px;
             padding: 14px 18px;
             margin-bottom: 18px;
@@ -126,8 +117,8 @@
             width: 42px;
             height: 42px;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
             color: var(--theme-accent);
             display: flex;
             align-items: center;
@@ -136,8 +127,8 @@
             flex-shrink: 0;
         }
 
-        .voter-name { font-weight: 800; font-size: 0.96rem; color: #ffffff; line-height: 1.3; }
-        .voter-meta { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+        .voter-name { font-weight: 800; font-size: 0.96rem; color: #0f172a; line-height: 1.3; }
+        .voter-meta { font-size: 0.78rem; color: #64748b; margin-top: 2px; }
 
         .cat-tabs-container { margin-bottom: 18px; }
         .cat-tabs-scroll {
@@ -154,37 +145,43 @@
             font-size: 0.8rem;
             font-weight: 700;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.7);
-            color: #94a3b8;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
             cursor: pointer;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             flex-shrink: 0;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
 
         .cat-tab-btn:hover {
-            background: rgba(30, 41, 59, 0.85);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.25);
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: var(--theme-accent);
         }
 
         .cat-tab-btn.active {
-            background: linear-gradient(135deg, var(--theme-accent), rgba(255, 255, 255, 0.16));
+            background: var(--theme-accent);
             color: #ffffff;
             border-color: var(--theme-accent);
-            box-shadow: 0 4px 16px var(--theme-glow);
+            box-shadow: 0 6px 16px var(--theme-glow);
         }
 
         .cat-tab-count {
             font-size: 0.68rem;
             padding: 1px 6px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.08);
+            color: #334155;
+        }
+
+        .cat-tab-btn.active .cat-tab-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
         }
 
         .badge-voted {
@@ -196,36 +193,34 @@
         }
 
         .category-stage-card {
-            background: var(--surface-card);
+            background: #ffffff;
             border: 1.5px solid var(--theme-border);
             border-radius: 24px;
             padding: 24px 20px;
             margin-bottom: 22px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--theme-glow);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            transition: all 0.4s ease;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06), 0 0 28px var(--theme-glow);
+            transition: all 0.35s ease;
         }
 
         @keyframes themePulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.006); }
+            50% { transform: scale(1.005); }
             100% { transform: scale(1); }
         }
-        .category-stage-card.anim-enter { animation: themePulse 0.4s ease-out; }
+        .category-stage-card.anim-enter { animation: themePulse 0.38s ease-out; }
 
         .category-header-wrap {
             text-align: center;
             margin-bottom: 18px;
             padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .cat-pill-number {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.06);
+            background: #f1f5f9;
             color: var(--theme-accent);
             font-size: 0.74rem;
             font-weight: 800;
@@ -236,13 +231,13 @@
             border: 1px solid var(--theme-border);
         }
 
-        .cat-title { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 8px; }
-        .cat-desc { font-size: 0.88rem; color: #94a3b8; line-height: 1.5; max-width: 600px; margin: 0 auto; }
+        .cat-title { font-size: 1.45rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+        .cat-desc { font-size: 0.88rem; color: #475569; line-height: 1.5; max-width: 600px; margin: 0 auto; }
 
         .gender-section {
             margin-top: 22px;
             padding-top: 18px;
-            border-top: 1.5px dashed rgba(148, 163, 184, 0.25);
+            border-top: 1.5px dashed #cbd5e1;
         }
 
         .gender-section-header {
@@ -265,15 +260,15 @@
         }
 
         .gender-badge-cowok {
-            background: rgba(59, 130, 246, 0.14);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.35);
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
         }
 
         .gender-badge-cewek {
-            background: rgba(244, 63, 94, 0.14);
-            color: #fb7185;
-            border: 1px solid rgba(244, 63, 94, 0.35);
+            background: #fdf2f8;
+            color: #be185d;
+            border: 1px solid #fbcfe8;
         }
 
         .gender-status-pill {
@@ -282,10 +277,10 @@
             padding: 4px 11px;
             border-radius: 999px;
         }
-        .status-waiting { background: rgba(255, 255, 255, 0.06); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1); }
-        .status-voted { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.38); }
-        .status-rejected { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.42); }
-        .status-single-alert { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .status-waiting { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .status-voted { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+        .status-rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .status-single-alert { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
 
         .candidate-grid-2x2 {
             display: grid;
@@ -299,8 +294,8 @@
         }
 
         .cand-card {
-            background: var(--surface-inner);
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
             border-radius: 18px;
             padding: 16px 14px;
             text-align: center;
@@ -311,12 +306,13 @@
             transition: all 0.25s ease;
             position: relative;
             box-sizing: border-box;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
 
         .cand-card.clickable-card { cursor: pointer; }
         .cand-card.clickable-card:hover {
             border-color: var(--theme-accent);
-            box-shadow: 0 8px 24px var(--theme-glow);
+            box-shadow: 0 12px 28px var(--theme-glow);
             transform: translateY(-2px);
         }
 
@@ -325,8 +321,8 @@
             max-width: 132px;
             aspect-ratio: 3 / 4;
             border-radius: 12px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
             overflow: hidden;
             margin: 0 auto 10px;
             flex-shrink: 0;
@@ -340,9 +336,9 @@
         }
 
         .cand-name {
-            font-size: 0.96rem;
+            font-size: 0.98rem;
             font-weight: 800;
-            color: #ffffff;
+            color: #0f172a;
             margin: 0 0 4px;
             line-height: 1.3;
             word-break: break-word;
@@ -352,19 +348,20 @@
             display: inline-block;
             font-size: 0.72rem;
             font-weight: 700;
-            padding: 2px 10px;
+            padding: 3px 10px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            color: #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
             margin-bottom: 8px;
         }
 
         .cand-reason-box {
             width: 100%;
-            font-size: 0.77rem;
-            color: #cbd5e1;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 8px 10px;
             margin-bottom: 12px;
@@ -382,9 +379,9 @@
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 700;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.08);
-            color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
             cursor: pointer;
             transition: all 0.2s ease;
             display: inline-flex;
@@ -393,37 +390,43 @@
             gap: 6px;
         }
 
-        .cand-card.is-selected-cowok {
-            border-color: #3b82f6 !important;
-            background: linear-gradient(180deg, rgba(37, 99, 235, 0.25) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
-            box-shadow: 0 0 24px rgba(59, 130, 246, 0.3) !important;
+        .cand-card.clickable-card:hover .cand-btn-vote {
+            border-color: var(--theme-accent);
+            background: #f0f9ff;
+            color: #0369a1;
         }
-        .cand-card.is-selected-cowok .cand-btn-vote { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+        .cand-card.is-selected-cowok {
+            border-color: #2563eb !important;
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important;
+            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.16) !important;
+        }
+        .cand-card.is-selected-cowok .cand-btn-vote { background: #2563eb; border-color: #2563eb; color: #fff; }
 
         .cand-card.is-selected-cewek {
-            border-color: #ec4899 !important;
-            background: linear-gradient(180deg, rgba(236, 72, 153, 0.24) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
-            box-shadow: 0 0 24px rgba(236, 72, 153, 0.3) !important;
+            border-color: #db2777 !important;
+            background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%) !important;
+            box-shadow: 0 10px 26px rgba(219, 39, 119, 0.16) !important;
         }
-        .cand-card.is-selected-cewek .cand-btn-vote { background: #db2777; border-color: #ec4899; color: #fff; }
+        .cand-card.is-selected-cewek .cand-btn-vote { background: #db2777; border-color: #db2777; color: #fff; }
 
         .cand-card.is-approved-single {
             border-color: #10b981 !important;
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
-            box-shadow: 0 0 24px rgba(16, 185, 129, 0.25) !important;
+            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%) !important;
+            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.16) !important;
         }
 
         .cand-card.is-rejected-single {
             border-color: #ef4444 !important;
-            background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
-            box-shadow: 0 0 24px rgba(239, 68, 68, 0.22) !important;
+            background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%) !important;
+            box-shadow: 0 10px 26px rgba(239, 68, 68, 0.14) !important;
         }
 
         /* Single Candidate Notice & Decision Panel */
         .single-candidate-banner {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.38);
-            color: #fde68a;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
             border-radius: 12px;
             padding: 10px 14px;
             font-size: 0.8rem;
@@ -449,16 +452,16 @@
             font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
-            border: 1.5px solid rgba(16, 185, 129, 0.55);
-            background: rgba(16, 185, 129, 0.14);
-            color: #6ee7b7;
+            border: 1.5px solid #6ee7b7;
+            background: #ecfdf5;
+            color: #047857;
             transition: all 0.2s ease;
         }
         .btn-single-approve:hover, .btn-single-approve.active {
             background: #059669;
-            border-color: #10b981;
+            border-color: #059669;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
         }
 
         .btn-single-reject {
@@ -467,16 +470,16 @@
             font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
-            border: 1.5px solid rgba(239, 68, 68, 0.55);
-            background: rgba(239, 68, 68, 0.14);
-            color: #fca5a5;
+            border: 1.5px solid #fca5a5;
+            background: #fef2f2;
+            color: #b91c1c;
             transition: all 0.2s ease;
         }
         .btn-single-reject:hover, .btn-single-reject.active {
             background: #dc2626;
-            border-color: #ef4444;
+            border-color: #dc2626;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
         }
 
         .single-reject-form {
@@ -484,8 +487,8 @@
             margin-top: 12px;
             padding: 12px;
             border-radius: 12px;
-            background: rgba(15, 23, 42, 0.82);
-            border: 1.5px solid rgba(239, 68, 68, 0.45);
+            background: #fff5f5;
+            border: 1.5px solid #fecaca;
             text-align: left;
             box-sizing: border-box;
         }
@@ -495,9 +498,9 @@
             min-height: 78px;
             padding: 10px 12px;
             border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            background: rgba(7, 9, 14, 0.85);
-            color: #f8fafc;
+            border: 1px solid #fca5a5;
+            background: #ffffff;
+            color: #0f172a;
             font-size: 0.84rem;
             font-family: inherit;
             resize: vertical;
@@ -505,17 +508,17 @@
             outline: none;
         }
         .single-reject-textarea:focus {
-            border-color: #ef4444;
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
         }
 
         .empty-gender-box {
             padding: 20px 16px;
             border-radius: 16px;
-            border: 1.5px dashed rgba(148, 163, 184, 0.3);
-            background: rgba(15, 23, 42, 0.45);
+            border: 1.5px dashed #cbd5e1;
+            background: #f8fafc;
             text-align: center;
-            color: #94a3b8;
+            color: #64748b;
             font-size: 0.84rem;
         }
 
@@ -534,23 +537,25 @@
             font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(15, 23, 42, 0.78);
-            color: #ffffff;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
         .btn-nav-step:hover:not(:disabled) {
             border-color: var(--theme-accent);
             color: var(--theme-accent);
         }
-        .btn-nav-step:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-nav-step:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-nav-step.btn-next {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
         }
 
         @media (max-width: 560px) {
@@ -582,9 +587,6 @@
                 <a href="index.html" class="nav-btn" style="text-decoration: none;">
                     <i class="fa-solid fa-house"></i> Beranda
                 </a>
-                <a href="daftar-kandidat.html" class="nav-btn" style="text-decoration: none; background: rgba(57, 183, 187, 0.15) !important; border: 1px solid rgba(57, 183, 187, 0.45) !important; color: #5eead4 !important; font-weight: 700; border-radius: 999px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-user-plus"></i> Daftar Kandidat
-                </a>
                 <button type="button" id="btnOpenRecap" class="btn btn-primary btn-sm" style="border-radius: 999px; padding: 6px 14px; font-weight: 700; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
                     <i class="fa-solid fa-list-check"></i> Rekap (<span id="recapBadgeCount">0</span>/<span id="recapTotalCount">16</span>)
                 </button>
@@ -598,30 +600,30 @@
                 <span class="hero-badge">🗳️ SISTEM VOTING RESMI ANGKATAN 2026</span>
                 <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Buku Tahunan</h2>
                 <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0;">
-                    Semua pendaftar dari halaman Daftar Kandidat tampil langsung secara real-time. Pilih <strong>1 pasangan Putra &amp; Putri</strong> di tiap nominasi. Jika hanya ada <strong>1 kandidat</strong> pada suatu posisi, berikan keputusan <strong>Setuju / Tidak Setuju</strong> beserta alasan jelas bila menolak.
+                    Isi <strong>Nama Lengkap, Nomor Absen, dan Kelas</strong> sebelum memilih. Pilih <strong>1 pasangan Putra &amp; Putri</strong> di tiap nominasi. Jika hanya ada <strong>1 kandidat</strong> pada suatu posisi, berikan keputusan <strong>Setuju / Tidak Setuju</strong> beserta alasan jelas bila menolak.
                 </p>
             </div>
         </div>
 
-        <div id="toastAlert" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"></div>
+        <div id="toastAlert" style="display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.08);"></div>
 
         <div class="voter-identity-bar" id="voterIdentityBar">
             <div class="voter-identity-left">
                 <div class="voter-icon-wrap" id="voterIconBox">🎓</div>
                 <div>
-                    <div class="voter-name" id="voterNameText">Identitas Pemilih Belum Dipilih</div>
-                    <div class="voter-meta" id="voterMetaText">Masuk Akun Google atau pilih Kelas &amp; Absen agar suaramu sah tercatat.</div>
+                    <div class="voter-name" id="voterNameText">Identitas Pemilih Belum Diisi</div>
+                    <div class="voter-meta" id="voterMetaText">Wajib mengisi Nama, Absen, dan Kelas sebelum melakukan voting.</div>
                 </div>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="btnPickStudentIdentity" class="btn btn-sm btn-outline" style="border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);">
-                    Pilih Kelas &amp; Absen
+                <button type="button" id="btnPickStudentIdentity" class="btn btn-sm btn-outline" style="border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1;">
+                    Isi Nama, Absen &amp; Kelas
                 </button>
-                <button type="button" id="btnSignInGoogle" class="btn btn-sm btn-primary" style="border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #4361ee, #3a0ca3);">
+                <button type="button" id="btnSignInGoogle" class="btn btn-sm btn-primary" style="border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #4361ee, #3a0ca3); color: #ffffff;">
                     Masuk Akun Google →
                 </button>
-                <span id="badgeVerified" style="display: none; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
-                    ✓ Terverifikasi
+                <span id="badgeVerified" style="display: none; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;">
+                    ✓ Identitas Terisi
                 </span>
             </div>
         </div>
@@ -635,7 +637,7 @@
                 <div class="cat-pill-number" id="catPillNumber">KATEGORI 01 / 16</div>
                 <h2 class="cat-title" id="catTitle">TER-KOCAK</h2>
                 <p class="cat-desc" id="catDesc">Memuat deskripsi nominasi...</p>
-                <div id="nomineeLoadingBanner" style="margin-top: 10px; font-size: 0.78rem; color: #38bdf8; font-weight: 700;">
+                <div id="nomineeLoadingBanner" style="margin-top: 10px; font-size: 0.78rem; color: #0284c7; font-weight: 700;">
                     <i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan data kandidat terdaftar dari database...
                 </div>
             </div>
@@ -669,8 +671,8 @@
             <button type="button" id="btnPrev" class="btn-nav-step" disabled>
                 ← Kategori Sebelumnya
             </button>
-            <div style="font-size: 0.82rem; font-weight: 700; color: #94a3b8; text-align: center;">
-                Selesai: <strong id="progressCount" style="color: #38bdf8;">0</strong> dari <span id="progressTotal">16</span> Kategori Aktif
+            <div style="font-size: 0.82rem; font-weight: 700; color: #475569; text-align: center;">
+                Selesai: <strong id="progressCount" style="color: #0284c7;">0</strong> dari <span id="progressTotal">16</span> Kategori Aktif
             </div>
             <button type="button" id="btnNext" class="btn-nav-step btn-next">
                 Kategori Berikutnya →
@@ -678,34 +680,42 @@
         </div>
     </main>
 
-    <!-- Modal Pilih Identitas Siswa (Fallback / Tanpa Popup Google) -->
-    <div id="modalIdentityPicker" style="display: none; position: fixed; inset: 0; background: rgba(7, 9, 14, 0.78); backdrop-filter: blur(8px); z-index: 9998; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 20px; max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #ffffff;">Pilih Identitas Pemilih</h3>
-                <button type="button" id="btnCloseIdentityModal" style="background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer;">&times;</button>
+    <!-- Modal Wajib Isi Nama, Absen, dan Kelas Sebelum Voting -->
+    <div id="modalIdentityPicker" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9998; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 22px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div>
+                    <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">Wajib Sebelum Voting</span>
+                    <h3 style="margin: 0; font-size: 1.12rem; font-weight: 800; color: #0f172a;">Isi Identitas Pemilih</h3>
+                </div>
+                <button type="button" id="btnCloseIdentityModal" style="display: none; background: #f1f5f9; border: none; color: #475569; width: 32px; height: 32px; border-radius: 50%; font-size: 1.25rem; cursor: pointer;">&times;</button>
             </div>
-            <p style="margin: 0 0 14px; font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">
-                Pilih kelas dan nomor absen Anda (atau masuk dengan Akun Google) agar pilihan suara tercatat atas nama Anda.
+            <p style="margin: 0 0 16px; font-size: 0.82rem; color: #475569; line-height: 1.5;">
+                Silakan isi <strong>Kelas</strong>, <strong>Nomor Absen</strong>, dan <strong>Nama Lengkap</strong> Anda terlebih dahulu sebelum melakukan voting.
             </p>
             <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px;">Kelas</label>
-                <select id="pickerKelas" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: #1e293b; color: #f8fafc; font-size: 0.88rem;"></select>
+                <label for="pickerKelas" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">1. Kelas <span style="color:#ef4444;">*</span></label>
+                <select id="pickerKelas" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.88rem; outline: none;"></select>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label for="pickerAbsen" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">2. Nomor Absen <span style="color:#ef4444;">*</span></label>
+                <select id="pickerAbsen" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.88rem; outline: none;"></select>
             </div>
             <div style="margin-bottom: 16px;">
-                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px;">Absen &amp; Nama Siswa</label>
-                <select id="pickerAbsen" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: #1e293b; color: #f8fafc; font-size: 0.88rem;"></select>
+                <label for="pickerNama" style="display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px;">3. Nama Lengkap <span style="color:#ef4444;">*</span></label>
+                <input type="text" id="pickerNama" placeholder="Nama lengkap otomatis terisi atau ketik nama Anda..." style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.88rem; box-sizing: border-box; outline: none;">
             </div>
+            <div id="identityErrorAlert" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 10px; padding: 9px 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 8px;">
-                <button type="button" id="btnSaveStudentIdentity" style="flex: 1; padding: 11px 16px; border-radius: 10px; border: none; background: #2563eb; color: #ffffff; font-weight: 800; font-size: 0.86rem; cursor: pointer;">
-                    Simpan Identitas
+                <button type="button" id="btnSaveStudentIdentity" style="flex: 1; padding: 12px 16px; border-radius: 12px; border: none; background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);">
+                    Mulai Voting Sekarang →
                 </button>
             </div>
         </div>
     </div>
 
     <!-- Modal Recap Suara Siswa -->
-    <div id="modalRecap" style="display: none; position: fixed; inset: 0; background: rgba(7, 9, 14, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+    <div id="modalRecap" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
         <div style="background: #ffffff; border-radius: 20px; max-width: 580px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);">
             <div style="padding: 18px 20px; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
                 <div>
@@ -736,22 +746,22 @@
         const IDENTITY_STORAGE_KEY = "nevastra_voter_identity_v1";
 
         const CATEGORIES = [
-            { id: "ter_kocak", num: "01", title: "TER-KOCAK", desc: "Paling lucu, humoris, pencair suasana & moodbooster sejati di kelas maupun angkatan.", icon: "🎭", animKey: "kocak", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(245, 158, 11, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f59e0b", border: "rgba(245, 158, 11, 0.4)", glow: "rgba(245, 158, 11, 0.25)" },
-            { id: "ter_ambis", num: "02", title: "SI AMBIS", desc: "Paling rajin belajar, catatan teratur super rapi, dan langganan ranking juara kelas.", icon: "📚", animKey: "ambis", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(59, 130, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#3b82f6", border: "rgba(59, 130, 246, 0.4)", glow: "rgba(59, 130, 246, 0.25)" },
-            { id: "ter_ramah", num: "03", title: "SI HUMBLE", desc: "Super friendly, murah senyum, tutur kata lembut, dan akrab ke semua orang dari kelas 1 sampai 9.", icon: "😊", animKey: "ramah", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(16, 185, 129, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#10b981", border: "rgba(16, 185, 129, 0.4)", glow: "rgba(16, 185, 129, 0.25)" },
-            { id: "ter_imut", num: "04", title: "TER-IMUT", desc: "Memiliki pesona baby face, ekspresi gemas, dan tingkah laku yang paling menggemaskan.", icon: "✨", animKey: "imut", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f43f5e", border: "rgba(244, 63, 94, 0.4)", glow: "rgba(244, 63, 94, 0.25)" },
-            { id: "ter_alim", num: "05", title: "TER-ALIM", desc: "Tutur kata sopan santun, pembawaan teduh menenangkan, dan selalu jadi pengingat ibadah.", icon: "🤲", animKey: "alim", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(34, 197, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#22c55e", border: "rgba(34, 197, 94, 0.4)", glow: "rgba(34, 197, 94, 0.25)" },
-            { id: "ter_calm", num: "06", title: "PALING SANTUY", desc: "Paling santai, cool, kepala dingin, dan tenang tak tergoyahkan menghadapi ujian & deadline.", icon: "🧘", animKey: "calm", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(20, 184, 166, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#14b8a6", border: "rgba(20, 184, 166, 0.4)", glow: "rgba(20, 184, 166, 0.25)" },
-            { id: "ter_organisasi", num: "07", title: "TER-ORGANISASI", desc: "Paling aktif OSIS, Pramuka, panitia event sekolah, berjiwa pemimpin dan sibuk rapat tiap hari.", icon: "👔", animKey: "organisasi", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(148, 163, 184, 0.22) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#94a3b8", border: "rgba(148, 163, 184, 0.4)", glow: "rgba(148, 163, 184, 0.22)" },
-            { id: "ter_royal", num: "08", title: "TER-ROYAL", desc: "Paling dermawan, berjiwa sultan, loyal tanpa pamrih, dan hobi mentraktir teman sekelas jajan.", icon: "👑", animKey: "royal", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(234, 179, 8, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#eab308", border: "rgba(234, 179, 8, 0.4)", glow: "rgba(234, 179, 8, 0.25)" },
-            { id: "ter_gaming", num: "09", title: "TER-GAMING", desc: "Jago push rank, update info turnamen dan game, refleks tangan lincah, dan selalu siap mabar kapan saja.", icon: "🎮", animKey: "gaming", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(139, 92, 246, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#8b5cf6", border: "rgba(139, 92, 246, 0.4)", glow: "rgba(139, 92, 246, 0.25)" },
-            { id: "ter_lambat", num: "10", title: "PALING LAMBAT", desc: "Spesialis masuk gerbang sekolah detik-detik terakhir pas pintu pagar mau dikunci satpam.", icon: "⏰", animKey: "lambat", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(239, 68, 68, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#ef4444", border: "rgba(239, 68, 68, 0.4)", glow: "rgba(239, 68, 68, 0.25)" },
-            { id: "ter_atlit", num: "11", title: "TER-ATLIT", desc: "Jagoan tangguh di lapangan olahraga, berstamina baja, dan langganan menyumbang piala kejuaraan.", icon: "⚽", animKey: "atlit", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(6, 182, 212, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#06b6d4", border: "rgba(6, 182, 212, 0.4)", glow: "rgba(6, 182, 212, 0.25)" },
-            { id: "ter_kreatif", num: "12", title: "TER-KREATIF", desc: "Paling berseni, jago visual, ilustrasi, estetik, dan otaknya selalu melahirkan ide-ide unik out of the box.", icon: "🎨", animKey: "kreatif", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(168, 85, 247, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#a855f7", border: "rgba(168, 85, 247, 0.4)", glow: "rgba(168, 85, 247, 0.25)" },
-            { id: "ter_tech", num: "13", title: "SI ANAK IT", desc: "Paling melek teknologi, jago komputer & software, dan jadi tempat konsultasi IT sekelas.", icon: "💻", animKey: "tech", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(14, 165, 233, 0.28) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#38bdf8", border: "rgba(56, 189, 248, 0.4)", glow: "rgba(56, 189, 248, 0.3)" },
-            { id: "ter_tidur", num: "14", title: "TER-TIDUR", desc: "Paling sakti tidur di mana saja dan posisi apa saja begitu jam kosong atau waktu istirahat tiba.", icon: "😴", animKey: "tidur", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(99, 102, 241, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#6366f1", border: "rgba(99, 102, 241, 0.4)", glow: "rgba(99, 102, 241, 0.25)" },
-            { id: "ter_heboh", num: "15", title: "TER-HEBOH", desc: "Paling ekspresif, suara melengking penuh semangat, dan paling sukses bikin suasana kelas jadi hidup.", icon: "📢", animKey: "heboh", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(217, 70, 239, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#d946ef", border: "rgba(217, 70, 239, 0.4)", glow: "rgba(217, 70, 239, 0.25)" },
-            { id: "ter_couple", num: "16", title: "PASANGAN FAVORIT", desc: "Dua sejoli atau duet sahabat paling kompak, serasi, dan ikonik yang tak terpisahkan sepanjang masa SMA.", icon: "👥", animKey: "couple", spotlight: "radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 63, 94, 0.25) 0%, rgba(7, 9, 14, 1) 100%)", accent: "#f43f5e", border: "rgba(244, 63, 94, 0.4)", glow: "rgba(244, 63, 94, 0.25)" }
+            { id: "ter_kocak", num: "01", title: "TER-KOCAK", desc: "Paling lucu, humoris, pencair suasana & moodbooster sejati di kelas maupun angkatan.", icon: "🎭", animKey: "kocak", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(245, 158, 11, 0.14) 0%, #f8fafc 75%)", accent: "#d97706", border: "rgba(245, 158, 11, 0.38)", glow: "rgba(245, 158, 11, 0.14)" },
+            { id: "ter_ambis", num: "02", title: "SI AMBIS", desc: "Paling rajin belajar, catatan teratur super rapi, dan langganan ranking juara kelas.", icon: "📚", animKey: "ambis", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(59, 130, 246, 0.14) 0%, #f8fafc 75%)", accent: "#2563eb", border: "rgba(59, 130, 246, 0.35)", glow: "rgba(59, 130, 246, 0.14)" },
+            { id: "ter_ramah", num: "03", title: "SI HUMBLE", desc: "Super friendly, murah senyum, tutur kata lembut, dan akrab ke semua orang dari kelas 1 sampai 9.", icon: "😊", animKey: "ramah", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, #f8fafc 75%)", accent: "#059669", border: "rgba(16, 185, 129, 0.35)", glow: "rgba(16, 185, 129, 0.14)" },
+            { id: "ter_imut", num: "04", title: "TER-IMUT", desc: "Memiliki pesona baby face, ekspresi gemas, dan tingkah laku yang paling menggemaskan.", icon: "✨", animKey: "imut", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(244, 63, 94, 0.13) 0%, #f8fafc 75%)", accent: "#e11d48", border: "rgba(244, 63, 94, 0.35)", glow: "rgba(244, 63, 94, 0.13)" },
+            { id: "ter_alim", num: "05", title: "TER-ALIM", desc: "Tutur kata sopan santun, pembawaan teduh menenangkan, dan selalu jadi pengingat ibadah.", icon: "🤲", animKey: "alim", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(34, 197, 94, 0.14) 0%, #f8fafc 75%)", accent: "#16a34a", border: "rgba(34, 197, 94, 0.35)", glow: "rgba(34, 197, 94, 0.14)" },
+            { id: "ter_calm", num: "06", title: "PALING SANTUY", desc: "Paling santai, cool, kepala dingin, dan tenang tak tergoyahkan menghadapi ujian & deadline.", icon: "🧘", animKey: "calm", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(20, 184, 166, 0.14) 0%, #f8fafc 75%)", accent: "#0d9488", border: "rgba(20, 184, 166, 0.35)", glow: "rgba(20, 184, 166, 0.14)" },
+            { id: "ter_organisasi", num: "07", title: "TER-ORGANISASI", desc: "Paling aktif OSIS, Pramuka, panitia event sekolah, berjiwa pemimpin dan sibuk rapat tiap hari.", icon: "👔", animKey: "organisasi", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(100, 116, 139, 0.13) 0%, #f8fafc 75%)", accent: "#475569", border: "rgba(100, 116, 139, 0.35)", glow: "rgba(100, 116, 139, 0.12)" },
+            { id: "ter_royal", num: "08", title: "TER-ROYAL", desc: "Paling dermawan, berjiwa sultan, loyal tanpa pamrih, dan hobi mentraktir teman sekelas jajan.", icon: "👑", animKey: "royal", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(234, 179, 8, 0.15) 0%, #f8fafc 75%)", accent: "#ca8a04", border: "rgba(234, 179, 8, 0.4)", glow: "rgba(234, 179, 8, 0.15)" },
+            { id: "ter_gaming", num: "09", title: "TER-GAMING", desc: "Jago push rank, update info turnamen dan game, refleks tangan lincah, dan selalu siap mabar kapan saja.", icon: "🎮", animKey: "gaming", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(139, 92, 246, 0.14) 0%, #f8fafc 75%)", accent: "#7c3aed", border: "rgba(139, 92, 246, 0.35)", glow: "rgba(139, 92, 246, 0.14)" },
+            { id: "ter_lambat", num: "10", title: "PALING LAMBAT", desc: "Spesialis masuk gerbang sekolah detik-detik terakhir pas pintu pagar mau dikunci satpam.", icon: "⏰", animKey: "lambat", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(239, 68, 68, 0.13) 0%, #f8fafc 75%)", accent: "#dc2626", border: "rgba(239, 68, 68, 0.35)", glow: "rgba(239, 68, 68, 0.13)" },
+            { id: "ter_atlit", num: "11", title: "TER-ATLIT", desc: "Jagoan tangguh di lapangan olahraga, berstamina baja, dan langganan menyumbang piala kejuaraan.", icon: "⚽", animKey: "atlit", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(6, 182, 212, 0.14) 0%, #f8fafc 75%)", accent: "#0891b2", border: "rgba(6, 182, 212, 0.35)", glow: "rgba(6, 182, 212, 0.14)" },
+            { id: "ter_kreatif", num: "12", title: "TER-KREATIF", desc: "Paling berseni, jago visual, ilustrasi, estetik, dan otaknya selalu melahirkan ide-ide unik out of the box.", icon: "🎨", animKey: "kreatif", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(168, 85, 247, 0.14) 0%, #f8fafc 75%)", accent: "#9333ea", border: "rgba(168, 85, 247, 0.35)", glow: "rgba(168, 85, 247, 0.14)" },
+            { id: "ter_tech", num: "13", title: "SI ANAK IT", desc: "Paling melek teknologi, jago komputer & software, dan jadi tempat konsultasi IT sekelas.", icon: "💻", animKey: "tech", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(14, 165, 233, 0.15) 0%, #f8fafc 75%)", accent: "#0284c7", border: "rgba(14, 165, 233, 0.38)", glow: "rgba(14, 165, 233, 0.15)" },
+            { id: "ter_tidur", num: "14", title: "TER-TIDUR", desc: "Paling sakti tidur di mana saja dan posisi apa saja begitu jam kosong atau waktu istirahat tiba.", icon: "😴", animKey: "tidur", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(99, 102, 241, 0.14) 0%, #f8fafc 75%)", accent: "#4f46e5", border: "rgba(99, 102, 241, 0.35)", glow: "rgba(99, 102, 241, 0.14)" },
+            { id: "ter_heboh", num: "15", title: "TER-HEBOH", desc: "Paling ekspresif, suara melengking penuh semangat, dan paling sukses bikin suasana kelas jadi hidup.", icon: "📢", animKey: "heboh", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(217, 70, 239, 0.13) 0%, #f8fafc 75%)", accent: "#c026d3", border: "rgba(217, 70, 239, 0.35)", glow: "rgba(217, 70, 239, 0.13)" },
+            { id: "ter_couple", num: "16", title: "PASANGAN FAVORIT", desc: "Dua sejoli atau duet sahabat paling kompak, serasi, dan ikonik yang tak terpisahkan sepanjang masa SMA.", icon: "👥", animKey: "couple", spotlight: "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(244, 63, 94, 0.14) 0%, #f8fafc 75%)", accent: "#e11d48", border: "rgba(244, 63, 94, 0.35)", glow: "rgba(244, 63, 94, 0.14)" }
         ];
 
         const NOMINEE_DATA = {};
@@ -815,12 +825,25 @@
         }
 
         // Load saved student identity first so votes stay isolated per voterKey
+        function hasCompleteIdentity(student = window.activeStudent) {
+            return Boolean(
+                student &&
+                String(student.kelas || '').trim() &&
+                Number(student.absen) > 0 &&
+                String(student.nama || '').trim().length >= 2
+            );
+        }
+
         try {
             const savedIdentity = localStorage.getItem(IDENTITY_STORAGE_KEY);
             if (savedIdentity) {
                 const parsedId = JSON.parse(savedIdentity);
-                if (parsedId && parsedId.kelas && parsedId.absen) {
-                    window.activeStudent = parsedId;
+                if (hasCompleteIdentity(parsedId)) {
+                    window.activeStudent = {
+                        kelas: String(parsedId.kelas).trim().toUpperCase(),
+                        absen: parseInt(parsedId.absen, 10),
+                        nama: String(parsedId.nama).trim()
+                    };
                 }
             }
         } catch (_) {}
@@ -864,24 +887,24 @@
             const badgeVerified = document.getElementById('badgeVerified');
             const btnPick = document.getElementById('btnPickStudentIdentity');
 
-            if (window.activeStudent) {
+            if (hasCompleteIdentity()) {
                 if (voterNameText) voterNameText.textContent = `Pemilih: ${window.activeStudent.nama}`;
                 if (voterMetaText) {
-                    const emailPart = window.currentUser && window.currentUser.email ? ` • ${window.currentUser.email}` : ' • Identitas Siswa Aktif';
+                    const emailPart = window.currentUser && window.currentUser.email ? ` • ${window.currentUser.email}` : ' • Identitas Pemilih Aktif';
                     voterMetaText.textContent = `${window.activeStudent.kelas} • Absen ${window.activeStudent.absen}${emailPart}`;
                 }
                 if (badgeVerified) badgeVerified.style.display = 'inline-block';
-                if (btnPick) btnPick.textContent = 'Ganti Siswa';
+                if (btnPick) btnPick.textContent = 'Ganti Identitas';
             } else if (window.currentUser) {
-                if (voterNameText) voterNameText.textContent = `Pemilih: ${window.currentUser.displayName || 'Siswa Angkatan 2026'}`;
-                if (voterMetaText) voterMetaText.textContent = `${window.currentUser.email} (Akun Google Terverifikasi)`;
-                if (badgeVerified) badgeVerified.style.display = 'inline-block';
-                if (btnPick) btnPick.textContent = 'Tautkan Kelas & Absen';
-            } else {
-                if (voterNameText) voterNameText.textContent = 'Identitas Pemilih Belum Dipilih';
-                if (voterMetaText) voterMetaText.textContent = 'Masuk Akun Google atau pilih Kelas & Absen agar suaramu sah tercatat.';
+                if (voterNameText) voterNameText.textContent = `Akun Google: ${window.currentUser.displayName || window.currentUser.email}`;
+                if (voterMetaText) voterMetaText.textContent = 'Wajib isi Nama, Nomor Absen, dan Kelas sebelum dapat melakukan voting.';
                 if (badgeVerified) badgeVerified.style.display = 'none';
-                if (btnPick) btnPick.textContent = 'Pilih Kelas & Absen';
+                if (btnPick) btnPick.textContent = 'Isi Nama, Absen & Kelas';
+            } else {
+                if (voterNameText) voterNameText.textContent = 'Identitas Pemilih Belum Diisi';
+                if (voterMetaText) voterMetaText.textContent = 'Wajib mengisi Nama, Absen, dan Kelas sebelum melakukan voting.';
+                if (badgeVerified) badgeVerified.style.display = 'none';
+                if (btnPick) btnPick.textContent = 'Isi Nama, Absen & Kelas';
             }
         }
 
@@ -957,8 +980,8 @@
             const banner = document.getElementById('nomineeLoadingBanner');
             if (banner) {
                 const totalAll = CATEGORIES.reduce((acc, c) => acc + NOMINEE_DATA[c.id].cowok.length + NOMINEE_DATA[c.id].cewek.length, 0);
-                banner.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#34d399;"></i> Tersinkron live: <strong>${totalAll}</strong> kandidat terdaftar masuk langsung ke halaman voting.`;
-                banner.style.color = '#94a3b8';
+                banner.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#059669;"></i> Tersinkron live: <strong>${totalAll}</strong> kandidat terdaftar.`;
+                banner.style.color = '#475569';
             }
             renderStage();
         };
@@ -1161,11 +1184,8 @@
         }
 
         function getVoterKey() {
-            if (window.activeStudent && window.activeStudent.kelas && window.activeStudent.absen) {
+            if (hasCompleteIdentity()) {
                 return `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
-            }
-            if (window.currentUser && window.currentUser.uid) {
-                return window.currentUser.uid;
             }
             return null;
         }
@@ -1176,8 +1196,8 @@
                 return;
             }
             window.pendingVoteAction = callback;
-            openIdentityPickerModal();
-            showNotification('Pilih Kelas & Absen (atau login Google) terlebih dahulu agar suaramu tercatat sah.', false);
+            openIdentityPickerModal(true);
+            showNotification('Isi Nama, Nomor Absen, dan Kelas terlebih dahulu sebelum voting.', false);
         }
 
         function persistVote(catId, gender, votePayload) {
@@ -1210,19 +1230,15 @@
                 gridEl.className = 'candidate-grid-single';
                 if (pillEl) {
                     pillEl.className = 'gender-status-pill status-waiting';
-                    pillEl.textContent = 'Belum Ada Pendaftar';
+                    pillEl.textContent = 'Tidak Ada Kandidat';
                 }
                 gridEl.innerHTML = `
                     <div class="empty-gender-box">
-                        <div style="margin-bottom: 10px;">
+                        <div>
                             ${window.nomineesLoaded
-                                ? `Belum ada kandidat <strong>${genderLabel}</strong> yang mendaftar di nominasi ini.`
+                                ? `Tidak ada kandidat <strong>${genderLabel}</strong> pada nominasi ini.`
                                 : 'Memuat data kandidat...'}
                         </div>
-                        <a href="daftar-kandidat.html?cat=${encodeURIComponent(catId)}&gender=${rawGenderCode}"
-                           style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: rgba(57, 183, 187, 0.16); border: 1px solid rgba(57, 183, 187, 0.45); color: #5eead4; font-weight: 700; font-size: 0.8rem; text-decoration: none;">
-                            <i class="fa-solid fa-user-plus"></i> Daftarkan Kandidat ${gender === 'cowok' ? 'Putra' : 'Putri'} →
-                        </a>
                     </div>
                 `;
                 return;
@@ -1277,10 +1293,10 @@
                     <div class="cand-name" style="font-size: 1.08rem;">${escapeHtml(cand.name)}</div>
                     <div class="cand-class-pill">${escapeHtml(cand.kelas)}${cand.absen ? ` • Absen ${cand.absen}` : ''}</div>
                     <div class="cand-reason-box">
-                        <strong style="color:#94a3b8;font-size:0.7rem;display:block;margin-bottom:2px;">ALASAN / KETERANGAN PENDAFTAR:</strong>
+                        <strong style="color:#64748b;font-size:0.7rem;display:block;margin-bottom:2px;">ALASAN / KETERANGAN PENDAFTAR:</strong>
                         ${escapeHtml(cand.info)}
                     </div>
-                    <div style="font-size: 0.82rem; font-weight: 700; color: #e2e8f0; margin-bottom: 10px;">
+                    <div style="font-size: 0.82rem; font-weight: 700; color: #1e293b; margin-bottom: 10px;">
                         Apakah Anda setuju jika kandidat ini terpilih?
                     </div>
                     <div class="single-decision-row">
@@ -1292,12 +1308,12 @@
                         </button>
                     </div>
                     <div class="single-reject-form" style="display: ${showReasonBox ? 'block' : 'none'};">
-                        <label style="display:block; font-size:0.78rem; font-weight:800; color:#fca5a5; margin-bottom:6px;">
+                        <label style="display:block; font-size:0.78rem; font-weight:800; color:#991b1b; margin-bottom:6px;">
                             Alasan Tidak Setuju (Wajib Jelas) *
                         </label>
                         <textarea class="single-reject-textarea" placeholder="Tuliskan alasan spesifik mengapa Anda tidak setuju kandidat ini terpilih (minimal 3 kata &amp; 15 karakter)...">${draftVal}</textarea>
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
-                            <span class="reject-hint" style="font-size:0.72rem; color:#94a3b8;">
+                            <span class="reject-hint" style="font-size:0.72rem; color:#64748b;">
                                 ${isRejected ? 'Alasan Anda sudah tersimpan.' : 'Wajib diisi dengan jelas sebelum disimpan.'}
                             </span>
                             <button type="button" class="btn-submit-reject-reason" style="padding:8px 16px; border-radius:999px; border:none; background:#dc2626; color:#ffffff; font-weight:800; font-size:0.8rem; cursor:pointer;">
@@ -1345,7 +1361,7 @@
                     const v = validateClearReason(textarea.value);
                     if (hintEl) {
                         hintEl.textContent = v.ok ? 'Alasan sudah jelas — klik Simpan.' : v.message;
-                        hintEl.style.color = v.ok ? '#34d399' : '#fca5a5';
+                        hintEl.style.color = v.ok ? '#059669' : '#dc2626';
                     }
                 });
 
@@ -1354,7 +1370,7 @@
                     if (!check.ok) {
                         if (hintEl) {
                             hintEl.textContent = check.message;
-                            hintEl.style.color = '#f87171';
+                            hintEl.style.color = '#dc2626';
                         }
                         showNotification(check.message, false);
                         textarea.focus();
@@ -1553,10 +1569,12 @@
             modal.style.display = 'flex';
         }
 
-        // Identity Picker Modal setup
+        // Identity Picker Modal setup (Mandatory Nama, Absen & Kelas before voting)
         const modalIdentity = document.getElementById('modalIdentityPicker');
         const pickerKelas = document.getElementById('pickerKelas');
         const pickerAbsen = document.getElementById('pickerAbsen');
+        const pickerNama = document.getElementById('pickerNama');
+        const btnCloseIdentityModal = document.getElementById('btnCloseIdentityModal');
 
         function populateIdentityPicker() {
             if (!pickerKelas || !pickerAbsen) return;
@@ -1570,48 +1588,102 @@
                 pickerKelas.appendChild(opt);
             });
 
-            const fillAbsen = (cls) => {
-                pickerAbsen.innerHTML = '<option value="">-- Pilih Nomor Absen & Nama --</option>';
+            const fillAbsen = (cls, preserveName = false) => {
+                pickerAbsen.innerHTML = '<option value="">-- Pilih Nomor Absen --</option>';
+                if (!cls) {
+                    pickerAbsen.disabled = true;
+                    if (pickerNama && !preserveName) pickerNama.value = '';
+                    return;
+                }
+                pickerAbsen.disabled = false;
                 const list = roster[cls] || [];
-                list.forEach(s => {
+                for (let i = 1; i <= 36; i++) {
+                    const s = list.find(item => item.absen === i);
                     const opt = document.createElement('option');
-                    opt.value = s.absen;
-                    opt.textContent = `Absen ${s.absen} - ${s.nama}`;
+                    opt.value = i;
+                    opt.textContent = s ? `Absen ${i} - ${s.nama}` : `Absen ${i}`;
                     pickerAbsen.appendChild(opt);
-                });
+                }
+                if (pickerNama && !preserveName) pickerNama.value = '';
             };
 
-            pickerKelas.onchange = () => fillAbsen(pickerKelas.value);
+            pickerKelas.onchange = () => fillAbsen(pickerKelas.value, false);
+            pickerAbsen.onchange = () => {
+                const cls = pickerKelas.value;
+                const abs = parseInt(pickerAbsen.value, 10);
+                if (!cls || isNaN(abs)) return;
+                const list = roster[cls] || [];
+                const found = list.find(item => item.absen === abs);
+                if (pickerNama) {
+                    pickerNama.value = found ? found.nama : '';
+                }
+            };
+
             if (window.activeStudent && window.activeStudent.kelas) {
                 pickerKelas.value = window.activeStudent.kelas;
-                fillAbsen(window.activeStudent.kelas);
+                fillAbsen(window.activeStudent.kelas, true);
                 pickerAbsen.value = String(window.activeStudent.absen || '');
+                if (pickerNama) pickerNama.value = window.activeStudent.nama || '';
             } else {
-                fillAbsen('');
+                fillAbsen('', false);
             }
         }
 
-        function openIdentityPickerModal() {
+        function showIdentityError(msg) {
+            const errEl = document.getElementById('identityErrorAlert');
+            if (errEl) {
+                if (!msg) {
+                    errEl.style.display = 'none';
+                    errEl.textContent = '';
+                } else {
+                    errEl.textContent = msg;
+                    errEl.style.display = 'block';
+                }
+            }
+            if (msg) showNotification(msg, false);
+        }
+
+        function openIdentityPickerModal(forceMandatory = false) {
             populateIdentityPicker();
+            showIdentityError('');
+            const isMandatory = forceMandatory || !hasCompleteIdentity();
+            if (btnCloseIdentityModal) {
+                btnCloseIdentityModal.style.display = isMandatory ? 'none' : 'inline-flex';
+            }
             if (modalIdentity) modalIdentity.style.display = 'flex';
         }
 
-        document.getElementById('btnPickStudentIdentity')?.addEventListener('click', openIdentityPickerModal);
-        document.getElementById('btnCloseIdentityModal')?.addEventListener('click', () => {
+        document.getElementById('btnPickStudentIdentity')?.addEventListener('click', () => openIdentityPickerModal(false));
+        btnCloseIdentityModal?.addEventListener('click', () => {
+            if (!hasCompleteIdentity()) {
+                showIdentityError('Anda wajib mengisi Kelas, Nomor Absen, dan Nama Lengkap sebelum voting.');
+                return;
+            }
             if (modalIdentity) modalIdentity.style.display = 'none';
             window.pendingVoteAction = null;
         });
         document.getElementById('btnSaveStudentIdentity')?.addEventListener('click', () => {
-            const cls = pickerKelas?.value;
+            const cls = (pickerKelas?.value || '').trim().toUpperCase();
             const abs = parseInt(pickerAbsen?.value, 10);
-            if (!cls || isNaN(abs)) {
-                showNotification('Pilih kelas dan nomor absen siswa terlebih dahulu.', false);
+            const namaVal = (pickerNama?.value || '').trim();
+            if (!cls) {
+                showIdentityError('Pilih Kelas Anda terlebih dahulu.');
+                pickerKelas?.focus();
                 return;
             }
+            if (isNaN(abs) || abs < 1) {
+                showIdentityError('Pilih Nomor Absen Anda terlebih dahulu.');
+                pickerAbsen?.focus();
+                return;
+            }
+            if (namaVal.length < 2) {
+                showIdentityError('Isi Nama Lengkap Anda terlebih dahulu (minimal 2 karakter).');
+                pickerNama?.focus();
+                return;
+            }
+            showIdentityError('');
             const prevVoterKey = getVoterKey();
-            const roster = getRoster();
-            const found = (roster[cls] || []).find(s => s.absen === abs);
-            window.activeStudent = { kelas: cls, absen: abs, nama: found ? found.nama : `Siswa ${cls} #${abs}` };
+            window.activeStudent = { kelas: cls, absen: abs, nama: namaVal };
             try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(window.activeStudent)); } catch (_) {}
             const nextVoterKey = getVoterKey();
             if (nextVoterKey !== prevVoterKey) {
@@ -1624,7 +1696,7 @@
             if (window.loadCloudVotesForCurrentVoter) {
                 window.loadCloudVotesForCurrentVoter();
             }
-            showNotification(`Identitas aktif: ${window.activeStudent.nama} (${cls})`);
+            showNotification(`Identitas aktif: ${window.activeStudent.nama} (${cls} • Absen ${abs})`);
             if (typeof window.pendingVoteAction === 'function') {
                 const fn = window.pendingVoteAction;
                 window.pendingVoteAction = null;
@@ -1660,12 +1732,15 @@
             if (e.target.id === 'modalRecap') e.target.style.display = 'none';
         });
 
-        // Initial Render
+        // Initial Render & Mandatory Identity Gate Check
         updateIdentityUI();
         resizeThemeCanvas();
         runThemeAnimation();
         renderCategoryTabs();
         renderStage();
+        if (!hasCompleteIdentity()) {
+            openIdentityPickerModal(true);
+        }
     </script>
 
     <!-- Firebase Realtime Nominees & Cloud Vote Sync -->
@@ -1693,10 +1768,8 @@
         }
 
         window.syncToCloud = async function(catId, gender, votePayload) {
-            const voterKey = window.activeStudent
-                ? `${window.activeStudent.kelas}_${window.activeStudent.absen}`
-                : (window.currentUser ? window.currentUser.uid : null);
-            if (!voterKey) return;
+            if (!hasCompleteIdentity()) return;
+            const voterKey = `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
 
             const record = {
                 mode: votePayload.mode || 'choice',
@@ -1706,9 +1779,9 @@
                 candidateName: votePayload.candidateName,
                 candidateKelas: votePayload.candidateKelas || '',
                 candidateAbsen: votePayload.candidateAbsen || 0,
-                voterKelas: window.activeStudent ? window.activeStudent.kelas : '',
-                voterAbsen: window.activeStudent ? window.activeStudent.absen : 0,
-                studentName: window.activeStudent ? window.activeStudent.nama : (window.currentUser?.displayName || ''),
+                voterKelas: window.activeStudent.kelas,
+                voterAbsen: window.activeStudent.absen,
+                studentName: window.activeStudent.nama,
                 email: window.currentUser ? (window.currentUser.email || '') : '',
                 uid: window.currentUser ? (window.currentUser.uid || '') : '',
                 timestamp: new Date().toISOString()
@@ -1737,10 +1810,8 @@
         };
 
         window.loadCloudVotesForCurrentVoter = async function() {
-            const voterKey = window.activeStudent
-                ? `${window.activeStudent.kelas}_${window.activeStudent.absen}`
-                : (window.currentUser ? window.currentUser.uid : null);
-            if (!voterKey) return;
+            if (!hasCompleteIdentity()) return;
+            const voterKey = `${window.activeStudent.kelas}_${window.activeStudent.absen}`;
 
             try {
                 let cloudVotes = null;
@@ -1804,14 +1875,16 @@
                     window.currentUser = user;
                     if (btnSignInGoogle) btnSignInGoogle.style.display = 'none';
 
-                    if (!window.activeStudent && db) {
+                    if (!hasCompleteIdentity() && db) {
                         try {
                             const snap = await get(ref(db, `user_to_student/${user.uid}`));
                             if (snap.exists()) {
                                 const val = snap.val();
-                                window.activeStudent = { kelas: val.kelas, absen: val.absen, nama: val.nama };
-                                localStorage.setItem('nevastra_voter_identity_v1', JSON.stringify(window.activeStudent));
-                                window.userVotes = loadLocalVotesForVoter(getVoterKey());
+                                if (hasCompleteIdentity(val)) {
+                                    window.activeStudent = { kelas: String(val.kelas).trim().toUpperCase(), absen: parseInt(val.absen, 10), nama: String(val.nama).trim() };
+                                    localStorage.setItem('nevastra_voter_identity_v1', JSON.stringify(window.activeStudent));
+                                    window.userVotes = loadLocalVotesForVoter(getVoterKey());
+                                }
                             }
                         } catch (e) {
                             console.warn('Gagal load student binding:', e);
@@ -1819,11 +1892,15 @@
                     }
                     updateIdentityUI();
                     await window.loadCloudVotesForCurrentVoter();
-                    if (typeof window.pendingVoteAction === 'function' && getVoterKey()) {
+                    if (hasCompleteIdentity()) {
                         if (modalIdentity) modalIdentity.style.display = 'none';
-                        const fn = window.pendingVoteAction;
-                        window.pendingVoteAction = null;
-                        fn();
+                        if (typeof window.pendingVoteAction === 'function') {
+                            const fn = window.pendingVoteAction;
+                            window.pendingVoteAction = null;
+                            fn();
+                        }
+                    } else {
+                        openIdentityPickerModal(true);
                     }
                 } else {
                     window.currentUser = null;

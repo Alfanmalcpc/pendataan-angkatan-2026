@@ -341,6 +341,9 @@
                 <a href="daftar-kandidat.html" target="_blank" class="btn btn-outline btn-sm" style="color: #39b7bb; border-color: #39b7bb; font-weight: 700;">
                     <i class="fa-solid fa-sparkles"></i> Form Pendaftaran Ter-
                 </a>
+                <button type="button" id="btnNavHasilVotingTer" class="btn btn-outline btn-sm" style="color: #2563eb; border-color: #2563eb; font-weight: 700;">
+                    <i class="fa-solid fa-square-poll-vertical"></i> Hasil Voting Ter-
+                </button>
                 <a href="links.html" class="btn btn-outline btn-sm">
                     Link Kelas
                 </a>
@@ -1432,6 +1435,9 @@
                         <a href="voting-ter.html" target="_blank" class="btn btn-outline btn-sm" style="color: #2563eb; border-color: #2563eb; font-weight: 700;">
                             <i class="fa-solid fa-check-to-slot"></i> Buka Halaman Voting Ter-
                         </a>
+                        <button type="button" id="btnOpenHasilVotingTerTop" class="btn btn-primary btn-sm" style="background: #2563eb; border-color: #2563eb; font-weight: 700;">
+                            <i class="fa-solid fa-lock"></i> Halaman Khusus Hasil Voting Ter-
+                        </button>
                         <button type="button" id="btnRefreshKandidatTer" class="btn btn-outline btn-sm" style="color: #39b7bb; border-color: #39b7bb; font-weight: 700;">
                             <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang Data
                         </button>
@@ -1512,7 +1518,7 @@
                 </div>
             </div>
 
-            <!-- REKAP HASIL VOTING TER- LIVE -->
+            <!-- GATEWAY KE HALAMAN KHUSUS HASIL VOTING TER- (KHUSUS ADMIN) -->
             <div class="card" style="margin-bottom: 20px; border-left: 5px solid #2563eb;">
                 <div class="card-header" style="flex-wrap: wrap; gap: 12px; align-items: flex-start;">
                     <div>
@@ -1520,18 +1526,23 @@
                             <span style="display: inline-flex; width: 34px; height: 34px; background: rgba(37,99,235,0.12); color: #2563eb; border-radius: 8px; align-items: center; justify-content: center; font-size: 1.1rem;">
                                 <i class="fa-solid fa-square-poll-vertical"></i>
                             </span>
-                            <span style="font-size: 1.14rem; font-weight: 800; color: var(--text);">Rekap Hasil Voting Ter- (16 Kategori)</span>
+                            <span style="font-size: 1.14rem; font-weight: 800; color: var(--text);">Halaman Khusus Hasil Voting Ter- (Live Realtime)</span>
                         </div>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-                            Perolehan suara pasangan Putra &amp; Putri serta rincian persetujuan / penolakan (beserta alasan) untuk nominasi calon tunggal.
+                            Seluruh suara yang masuk langsung tersimpan ke halaman khusus yang hanya dapat diakses melalui Panel Admin ini.
                         </p>
                     </div>
-                    <button type="button" id="btnRefreshVotingTerResults" class="btn btn-outline btn-sm" style="color: #2563eb; border-color: #2563eb; font-weight: 700;">
-                        <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang Hasil Voting
-                    </button>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" id="btnRefreshVotingTerResults" class="btn btn-outline btn-sm" style="color: #2563eb; border-color: #2563eb; font-weight: 700;">
+                            <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang Ringkasan
+                        </button>
+                        <button type="button" id="btnOpenHasilVotingTer" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; font-weight: 800;">
+                            <i class="fa-solid fa-shield-halved"></i> Buka Halaman Khusus Hasil Voting →
+                        </button>
+                    </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 6px;">
                     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px;">
                         <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">PEMILIH TERCATAT</span>
                         <h4 id="statVotingTerVoters" style="font-size: 1.45rem; font-weight: 800; color: #2563eb; margin: 4px 0 0 0;">0</h4>
@@ -1544,10 +1555,6 @@
                         <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">PENOLAKAN + ALASAN</span>
                         <h4 id="statVotingTerRejects" style="font-size: 1.45rem; font-weight: 800; color: #dc2626; margin: 4px 0 0 0;">0</h4>
                     </div>
-                </div>
-
-                <div id="votingTerResultsContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;">
-                    <div style="padding: 20px; text-align: center; color: var(--text-muted);">Memuat hasil voting Ter-...</div>
                 </div>
             </div>
         </div>
@@ -4472,6 +4479,9 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
         function handleAdminLogout() {
             if (confirm('Apakah Anda yakin ingin keluar dari Panel Admin NEVASTRA 2026?')) {
                 sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+                localStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+                sessionStorage.removeItem('nevastra_admin_hasil_access');
+                localStorage.removeItem('nevastra_admin_hasil_access');
                 window.location.reload();
             }
         }
@@ -4729,8 +4739,28 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
         if (btnRefreshKandidatTer) btnRefreshKandidatTer.addEventListener('click', syncKandidatTerData);
 
         const btnRefreshVotingTerResults = document.getElementById('btnRefreshVotingTerResults');
-        const votingTerResultsContainer = document.getElementById('votingTerResultsContainer');
         if (btnRefreshVotingTerResults) btnRefreshVotingTerResults.addEventListener('click', syncVotingTerResults);
+
+        function openHasilVotingTerPage() {
+            const isAuth =
+                sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated' ||
+                localStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated';
+            if (!isAuth) {
+                alert('Silakan login sebagai Admin terlebih dahulu.');
+                return;
+            }
+            try {
+                localStorage.setItem('nevastra_admin_hasil_access', JSON.stringify({
+                    authorized: true,
+                    issuedAt: Date.now()
+                }));
+                sessionStorage.setItem('nevastra_admin_hasil_access', 'granted');
+            } catch (_) {}
+            window.open('hasil-voting-ter.html?from=admin', '_blank', 'noopener');
+        }
+        document.getElementById('btnNavHasilVotingTer')?.addEventListener('click', openHasilVotingTerPage);
+        document.getElementById('btnOpenHasilVotingTerTop')?.addEventListener('click', openHasilVotingTerPage);
+        document.getElementById('btnOpenHasilVotingTer')?.addEventListener('click', openHasilVotingTerPage);
 
         function escAdminHtml(str) {
             return String(str == null ? '' : str)
@@ -4741,70 +4771,26 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
         }
 
         async function syncVotingTerResults() {
-            if (!votingTerResultsContainer) return;
-            if (!votingTerResultsContainer.dataset.loaded) {
-                votingTerResultsContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Memuat rekap hasil voting...</div>';
-            }
             try {
                 const res = await fetch(`${window.DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`);
                 const votesData = (res.ok ? await res.json() : {}) || {};
-
-                // Deduplicate registrants per (categoryId, kelas, absen) keeping latest, matching voting-ter.html
-                const nomineesByCat = {};
-                ADMIN_CATEGORIES_TER.forEach(c => { nomineesByCat[c.id] = { cowok: [], cewek: [] }; });
-                const dedupMap = new Map();
-                rawKandidatTerData.forEach(row => {
-                    if (!row || !nomineesByCat[row.categoryId]) return;
-                    const gKey = row.gender === 'P' ? 'cewek' : 'cowok';
-                    const dKey = row.kelas && row.absen
-                        ? `${row.categoryId}__${String(row.kelas).toUpperCase()}__${row.absen}`
-                        : `${row.categoryId}__${gKey}__${String(row.nama || '').toLowerCase()}`;
-                    const prev = dedupMap.get(dKey);
-                    if (!prev || Number(row.registeredAt || 0) >= Number(prev.registeredAt || 0)) {
-                        dedupMap.set(dKey, { ...row, _gKey: gKey });
-                    }
-                });
-                dedupMap.forEach(item => {
-                    nomineesByCat[item.categoryId][item._gKey].push(item);
-                });
-
-                // Tally votes
-                const tallies = {};
-                ADMIN_CATEGORIES_TER.forEach(c => {
-                    tallies[c.id] = {
-                        cowok: { byCand: {}, setuju: 0, tidakSetuju: 0, reasons: [] },
-                        cewek: { byCand: {}, setuju: 0, tidakSetuju: 0, reasons: [] }
-                    };
-                });
 
                 let voterCount = 0;
                 let totalSlotVotes = 0;
                 let totalRejects = 0;
 
-                Object.entries(votesData).forEach(([voterKey, catMap]) => {
+                Object.entries(votesData).forEach(([, catMap]) => {
                     if (!catMap || typeof catMap !== 'object') return;
                     let voterHasValidTer = false;
-                    Object.entries(catMap).forEach(([catId, gMap]) => {
-                        if (!tallies[catId] || !gMap || typeof gMap !== 'object') return;
+                    Object.entries(catMap).forEach(([, gMap]) => {
+                        if (!gMap || typeof gMap !== 'object') return;
                         ['cowok', 'cewek'].forEach(g => {
                             const entry = gMap[g];
                             if (!entry || !entry.candidateId) return;
                             voterHasValidTer = true;
                             totalSlotVotes++;
-                            const bucket = tallies[catId][g];
                             if (entry.decision === 'tidak_setuju') {
-                                bucket.tidakSetuju++;
                                 totalRejects++;
-                                bucket.reasons.push({
-                                    voter: entry.studentName || voterKey,
-                                    kelas: entry.voterKelas || '',
-                                    reason: entry.reason || '-'
-                                });
-                            } else if (entry.decision === 'setuju') {
-                                bucket.setuju++;
-                                bucket.byCand[entry.candidateId] = (bucket.byCand[entry.candidateId] || 0) + 1;
-                            } else {
-                                bucket.byCand[entry.candidateId] = (bucket.byCand[entry.candidateId] || 0) + 1;
                             }
                         });
                     });
@@ -4817,61 +4803,8 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
                 if (statVoters) statVoters.textContent = voterCount;
                 if (statBallots) statBallots.textContent = totalSlotVotes;
                 if (statRejects) statRejects.textContent = totalRejects;
-
-                votingTerResultsContainer.innerHTML = '';
-                ADMIN_CATEGORIES_TER.forEach(cat => {
-                    const cands = nomineesByCat[cat.id];
-                    const t = tallies[cat.id];
-
-                    const renderSlotSummary = (label, color, list, slotTally) => {
-                        if (list.length === 0) {
-                            return `<div style="font-size:0.78rem;color:#64748b;margin-top:6px;"><strong>${label}:</strong> Belum ada pendaftar</div>`;
-                        }
-                        if (list.length === 1) {
-                            const cand = list[0];
-                            const reasonsHtml = slotTally.reasons.length > 0
-                                ? `<ul style="margin:6px 0 0 16px;padding:0;font-size:0.74rem;color:#991b1b;">${slotTally.reasons.map(r => `<li><strong>${escAdminHtml(r.voter)}</strong>${r.kelas ? ` (${escAdminHtml(r.kelas)})` : ''}: "${escAdminHtml(r.reason)}"</li>`).join('')}</ul>`
-                                : '';
-                            return `
-                                <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
-                                    <div style="font-size:0.78rem;font-weight:700;color:${color};">${label} (Calon Tunggal)</div>
-                                    <div style="font-size:0.82rem;font-weight:700;color:#0f172a;margin-top:2px;">${escAdminHtml(cand.nama)} (${escAdminHtml(cand.kelas)})</div>
-                                    <div style="font-size:0.76rem;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;">
-                                        <span style="color:#059669;font-weight:700;">✓ Setuju: ${slotTally.setuju}</span>
-                                        <span style="color:#dc2626;font-weight:700;">✕ Tidak Setuju: ${slotTally.tidakSetuju}</span>
-                                    </div>
-                                    ${reasonsHtml}
-                                </div>
-                            `;
-                        }
-                        const sorted = [...list].sort((a, b) => (slotTally.byCand[b._firebaseKey] || 0) - (slotTally.byCand[a._firebaseKey] || 0));
-                        return `
-                            <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
-                                <div style="font-size:0.78rem;font-weight:700;color:${color};margin-bottom:4px;">${label} (${list.length} Kandidat)</div>
-                                ${sorted.map(c => `
-                                    <div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:2px 0;color:#1e293b;">
-                                        <span>${escAdminHtml(c.nama)} <small style="color:#64748b;">(${escAdminHtml(c.kelas)})</small></span>
-                                        <strong>${slotTally.byCand[c._firebaseKey] || 0} suara</strong>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        `;
-                    };
-
-                    const card = document.createElement('div');
-                    card.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;';
-                    card.innerHTML = `
-                        <div style="font-weight:800;font-size:0.92rem;color:#0f172a;border-bottom:1px solid #f1f5f9;padding-bottom:6px;">
-                            ${escAdminHtml(cat.title)}
-                        </div>
-                        ${renderSlotSummary('Putra (L)', '#0284c7', cands.cowok, t.cowok)}
-                        ${renderSlotSummary('Putri (P)', '#db2777', cands.cewek, t.cewek)}
-                    `;
-                    votingTerResultsContainer.appendChild(card);
-                });
-                votingTerResultsContainer.dataset.loaded = '1';
             } catch (err) {
-                votingTerResultsContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: #ef4444;">Gagal memuat hasil voting: ${escAdminHtml(err.message)}</div>`;
+                console.warn('Gagal memuat ringkasan hasil voting:', err);
             }
         }
 </script>

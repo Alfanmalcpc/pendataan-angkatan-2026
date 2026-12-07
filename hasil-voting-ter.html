@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Voting Ter- (Khusus Admin) - NEVASTRA 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        body.auth-locked {
+            overflow: hidden !important;
+            height: 100vh !important;
+            background: #f1f5f9 !important;
+        }
+        body.auth-locked .app-navbar,
+        body.auth-locked .main-wrapper,
+        body.auth-locked footer {
+            display: none !important;
+        }
+
+        .access-denied-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: radial-gradient(circle at 50% 15%, rgba(37, 99, 235, 0.14), #f8fafc 72%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .access-denied-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 22px;
+            max-width: 440px;
+            width: 100%;
+            padding: 32px 26px;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+        }
+
+        .lock-badge-circle {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #047857;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-top: 4px;
+            color: #0f172a;
+        }
+
+        .cat-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .cat-result-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .slot-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .vote-bar-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        .vote-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+        .winner-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            margin-left: 6px;
+        }
+
+        @media print {
+            .app-navbar, .filter-toolbar, .btn-no-print {
+                display: none !important;
+            }
+            .main-wrapper {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="auth-locked">
+
+    <!-- STRICT ADMIN-ONLY ACCESS GATE -->
+    <div id="hasilAccessDeniedOverlay" class="access-denied-overlay">
+        <div class="access-denied-card">
+            <div class="lock-badge-circle">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #dc2626; background: #fef2f2; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">
+                Akses Terbatas • Khusus Admin
+            </span>
+            <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin: 0 0 8px;">
+                Halaman Khusus Hasil Voting Ter-
+            </h2>
+            <p style="font-size: 0.86rem; color: #475569; line-height: 1.55; margin: 0 0 22px;">
+                Halaman rekap hasil voting ini bersifat rahasia dan <strong>hanya dapat diakses dari Panel Admin</strong> resmi NEVASTRA 2026.
+            </p>
+            <a href="admin.html" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                <i class="fa-solid fa-shield-halved"></i> Masuk melalui Panel Admin →
+            </a>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="app-navbar">
+        <div class="nav-container">
+            <a href="admin.html" class="nav-brand">
+                <div class="brand-icon"><img src="logo.svg" alt="NEVASTRA 2026" class="brand-logo-img"></div>
+                <div class="brand-text">
+                    <h1>HASIL VOTING TER- (ADMIN)</h1>
+                    <p>SMAN 1 SUMBERREJO • NEVASTRA 2026</p>
+                </div>
+            </a>
+            <div class="nav-links" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="admin.html?tab=kandidat-ter" class="btn btn-outline btn-sm" style="font-weight: 700;">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Admin
+                </a>
+                <button type="button" id="btnRefreshLive" class="btn btn-outline btn-sm" style="color: #0284c7; border-color: #0284c7; font-weight: 700;">
+                    <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
+                </button>
+                <button type="button" id="btnExportHasilExcel" class="btn btn-primary btn-sm" style="background: #107c41; border-color: #107c41; font-weight: 700;">
+                    <i class="fa-solid fa-file-excel"></i> Export Excel
+                </button>
+                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-print"></i> Cetak
+                </button>
+                <button type="button" id="btnLogoutFromHasil" class="btn btn-outline btn-sm" style="color: #ef4444; border-color: #ef4444; font-weight: 700;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <div class="hero-banner" style="margin-bottom: 20px;">
+            <div class="hero-content" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <span class="hero-badge">PANEL KHUSUS ADMIN • REAL-TIME</span>
+                    <h2 class="hero-title" style="margin-top: 6px;">Rekapitulasi Hasil Voting Kategori Ter-</h2>
+                    <p class="hero-subtitle" style="margin-bottom: 0;">
+                        Seluruh suara yang masuk dari halaman voting tersinkron otomatis secara langsung di halaman ini.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                    <span class="live-pill" id="liveConnectionBadge">
+                        <span class="live-dot"></span> LIVE REALTIME AKTIF
+                    </span>
+                    <span id="lastUpdatedText" style="font-size: 0.74rem; color: #64748b; font-weight: 600;">
+                        Menunggu sinkronisasi...
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI SUMMARY -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Pemilih Tercatat</div>
+                <div class="kpi-value" id="statVoters" style="color: #2563eb;">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Suara Slot Masuk</div>
+                <div class="kpi-value" id="statBallots" style="color: #059669;">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Setuju (Calon Tunggal)</div>
+                <div class="kpi-value" id="statApprovals" style="color: #0d9488;">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tidak Setuju + Alasan</div>
+                <div class="kpi-value" id="statRejects" style="color: #dc2626;">0</div>
+            </div>
+        </div>
+
+        <!-- FILTER TOOLBAR -->
+        <div class="card filter-toolbar" style="margin-bottom: 20px; padding: 14px 18px;">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <div style="flex: 1; min-width: 220px;">
+                    <input type="text" id="searchHasilInput" class="form-control" placeholder="Cari nama kandidat, nama pemilih, kelas, atau alasan penolakan..." style="font-size: 0.86rem;">
+                </div>
+                <div style="min-width: 210px;">
+                    <select id="filterKategoriSelect" class="form-control" style="font-size: 0.86rem;">
+                        <option value="ALL">Semua Kategori (16 Kategori)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- PER-CATEGORY RESULTS GRID -->
+        <div id="catResultsContainer" class="cat-results-grid">
+            <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 32px; color: #64748b;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Memuat data hasil voting...
+            </div>
+        </div>
+
+        <!-- LIVE VOTER BALLOT LOG TABLE -->
+        <div class="card" style="border-left: 5px solid #2563eb;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: #2563eb;"></i> Log Suara Pemilih Masuk (Live)</h3>
+                    <p style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">
+                        Menampilkan identitas pemilih (Nama, Kelas, Absen), kandidat yang dipilih, serta alasan penolakan calon tunggal.
+                    </p>
+                </div>
+                <span id="logCountBadge" class="yb-badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">0 Suara</span>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 45px; text-align: center;">No</th>
+                            <th style="min-width: 170px;">Nama Pemilih</th>
+                            <th style="width: 85px; text-align: center;">Kelas</th>
+                            <th style="width: 65px; text-align: center;">Absen</th>
+                            <th style="min-width: 145px;">Kategori</th>
+                            <th style="width: 80px; text-align: center;">Posisi</th>
+                            <th style="min-width: 175px;">Kandidat</th>
+                            <th style="width: 130px; text-align: center;">Keputusan</th>
+                            <th style="min-width: 220px;">Alasan (Bila Menolak)</th>
+                            <th style="min-width: 140px;">Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="voterLogTableBody">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 24px; color: #64748b;">Memuat log suara masuk...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>NEVASTRA 2026</strong> • Halaman Khusus Hasil Voting Admin SMAN 1 Sumberrejo</p>
+    </footer>
+
+    <script>
+        const ADMIN_AUTH_SESSION_KEY = 'nevastra_admin_session_auth';
+        const ADMIN_HASIL_ACCESS_KEY = 'nevastra_admin_hasil_access';
+        const DB_BASE_URL = 'https://nevastra-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+        function verifyAdminOriginAccess() {
+            const isAuth =
+                sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated' ||
+                localStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated';
+            if (!isAuth) return false;
+
+            const params = new URLSearchParams(window.location.search);
+            const fromParam = params.get('from');
+            const ref = String(document.referrer || '');
+            let hasLocalGrant = false;
+            try {
+                const raw = localStorage.getItem(ADMIN_HASIL_ACCESS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.authorized === true) {
+                        hasLocalGrant = true;
+                    }
+                }
+            } catch (_) {}
+
+            const hasSessionGrant = sessionStorage.getItem(ADMIN_HASIL_ACCESS_KEY) === 'granted';
+            const fromAdminReferrer = ref.includes(window.location.origin) && /\/admin(\.html)?(\?|#|$)/i.test(ref);
+
+            if (fromParam === 'admin' || fromAdminReferrer || hasLocalGrant || hasSessionGrant) {
+                sessionStorage.setItem(ADMIN_HASIL_ACCESS_KEY, 'granted');
+                if (fromParam) {
+                    try {
+                        params.delete('from');
+                        const cleanQs = params.toString();
+                        const cleanUrl = window.location.pathname + (cleanQs ? '?' + cleanQs : '');
+                        window.history.replaceState({}, '', cleanUrl);
+                    } catch (_) {}
+                }
+                return true;
+            }
+            return false;
+        }
+
+        const isAuthorizedAdmin = verifyAdminOriginAccess();
+        window.__HASIL_ADMIN_AUTHORIZED__ = isAuthorizedAdmin;
+
+        if (isAuthorizedAdmin) {
+            sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, 'authenticated');
+            document.body.classList.remove('auth-locked');
+            const gate = document.getElementById('hasilAccessDeniedOverlay');
+            if (gate) gate.style.display = 'none';
+        } else {
+            document.body.classList.add('auth-locked');
+            const gate = document.getElementById('hasilAccessDeniedOverlay');
+            if (gate) gate.style.display = 'flex';
+        }
+
+        document.getElementById('btnLogoutFromHasil')?.addEventListener('click', () => {
+            if (confirm('Keluar dari sesi Admin NEVASTRA 2026?')) {
+                sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+                localStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+                sessionStorage.removeItem(ADMIN_HASIL_ACCESS_KEY);
+                localStorage.removeItem(ADMIN_HASIL_ACCESS_KEY);
+                window.location.href = 'admin.html';
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { db, ref, onValue } from './firebase-config.js';
+
+        if (!window.__HASIL_ADMIN_AUTHORIZED__) {
+            // Stop before fetching or subscribing to any vote data
+            throw new Error('Unauthorized direct access to admin-only results page blocked.');
+        }
+
+        const DB_BASE_URL = 'https://nevastra-default-rtdb.asia-southeast1.firebasedatabase.app';
+        const CATEGORIES = [
+            { id: "ter_kocak", title: "Ter-Kocak" },
+            { id: "ter_ambis", title: "Si Ambis" },
+            { id: "ter_ramah", title: "Si Humble" },
+            { id: "ter_imut", title: "Ter-Imut" },
+            { id: "ter_alim", title: "Ter-Alim" },
+            { id: "ter_calm", title: "Paling Santuy" },
+            { id: "ter_organisasi", title: "Ter-Organisasi" },
+            { id: "ter_royal", title: "Ter-Royal" },
+            { id: "ter_gaming", title: "Ter-Gaming" },
+            { id: "ter_lambat", title: "Paling Lambat" },
+            { id: "ter_atlit", title: "Ter-Atlit" },
+            { id: "ter_kreatif", title: "Ter-Kreatif" },
+            { id: "ter_tech", title: "Si Anak IT" },
+            { id: "ter_tidur", title: "Ter-Tidur" },
+            { id: "ter_heboh", title: "Ter-Heboh" },
+            { id: "ter_couple", title: "Pasangan Favorit" }
+        ];
+
+        const filterSelect = document.getElementById('filterKategoriSelect');
+        const searchInput = document.getElementById('searchHasilInput');
+        if (filterSelect) {
+            CATEGORIES.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = c.title;
+                filterSelect.appendChild(opt);
+            });
+        }
+
+        let liveRegistrations = {};
+        let liveVotes = {};
+        let lastExportPayload = { categories: [], logs: [] };
+
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function computeAndRender() {
+            const nomineesByCat = {};
+            const catTitleMap = {};
+            CATEGORIES.forEach(c => {
+                nomineesByCat[c.id] = { cowok: [], cewek: [] };
+                catTitleMap[c.id] = c.title;
+            });
+
+            // Deduplicate registrants per (categoryId, kelas, absen) keeping latest
+            const dedupMap = new Map();
+            Object.entries(liveRegistrations || {}).forEach(([firebaseKey, row]) => {
+                if (!row || !nomineesByCat[row.categoryId]) return;
+                const gKey = row.gender === 'P' ? 'cewek' : 'cowok';
+                const dKey = row.kelas && row.absen
+                    ? `${row.categoryId}__${String(row.kelas).toUpperCase()}__${row.absen}`
+                    : `${row.categoryId}__${gKey}__${String(row.nama || '').toLowerCase()}`;
+                const prev = dedupMap.get(dKey);
+                if (!prev || Number(row.registeredAt || 0) >= Number(prev.registeredAt || 0)) {
+                    dedupMap.set(dKey, { ...row, _firebaseKey: firebaseKey, _gKey: gKey });
+                }
+            });
+            dedupMap.forEach(item => {
+                nomineesByCat[item.categoryId][item._gKey].push(item);
+            });
+
+            const tallies = {};
+            CATEGORIES.forEach(c => {
+                tallies[c.id] = {
+                    cowok: { byCand: {}, setuju: 0, tidakSetuju: 0, reasons: [] },
+                    cewek: { byCand: {}, setuju: 0, tidakSetuju: 0, reasons: [] }
+                };
+            });
+
+            let voterCount = 0;
+            let totalSlotVotes = 0;
+            let totalApprovals = 0;
+            let totalRejects = 0;
+            const logRows = [];
+
+            Object.entries(liveVotes || {}).forEach(([voterKey, catMap]) => {
+                if (!catMap || typeof catMap !== 'object') return;
+                let voterHasValid = false;
+                Object.entries(catMap).forEach(([catId, gMap]) => {
+                    if (!tallies[catId] || !gMap || typeof gMap !== 'object') return;
+                    ['cowok', 'cewek'].forEach(g => {
+                        const entry = gMap[g];
+                        if (!entry || !entry.candidateId) return;
+                        voterHasValid = true;
+                        totalSlotVotes++;
+                        const bucket = tallies[catId][g];
+
+                        if (entry.decision === 'tidak_setuju') {
+                            bucket.tidakSetuju++;
+                            totalRejects++;
+                            bucket.reasons.push({
+                                voter: entry.studentName || voterKey,
+                                kelas: entry.voterKelas || '',
+                                absen: entry.voterAbsen || '',
+                                reason: entry.reason || '-'
+                            });
+                        } else if (entry.decision === 'setuju') {
+                            bucket.setuju++;
+                            totalApprovals++;
+                            bucket.byCand[entry.candidateId] = (bucket.byCand[entry.candidateId] || 0) + 1;
+                        } else {
+                            bucket.byCand[entry.candidateId] = (bucket.byCand[entry.candidateId] || 0) + 1;
+                        }
+
+                        logRows.push({
+                            voterKey,
+                            voterName: entry.studentName || voterKey,
+                            voterKelas: entry.voterKelas || '-',
+                            voterAbsen: entry.voterAbsen || '-',
+                            catId,
+                            catTitle: catTitleMap[catId] || catId,
+                            posisi: g === 'cowok' ? 'Putra (L)' : 'Putri (P)',
+                            candidateName: entry.candidateName || entry.candidateId,
+                            decision: entry.decision || 'selected',
+                            reason: entry.reason || '',
+                            timestamp: entry.timestamp || ''
+                        });
+                    });
+                });
+                if (voterHasValid) voterCount++;
+            });
+
+            document.getElementById('statVoters').textContent = voterCount;
+            document.getElementById('statBallots').textContent = totalSlotVotes;
+            document.getElementById('statApprovals').textContent = totalApprovals;
+            document.getElementById('statRejects').textContent = totalRejects;
+            document.getElementById('lastUpdatedText').textContent = `Diperbarui: ${new Date().toLocaleTimeString('id-ID')}`;
+
+            const filterCat = filterSelect?.value || 'ALL';
+            const q = (searchInput?.value || '').toLowerCase().trim();
+
+            const container = document.getElementById('catResultsContainer');
+            container.innerHTML = '';
+
+            const exportCatRows = [];
+
+            CATEGORIES.forEach(cat => {
+                if (filterCat !== 'ALL' && cat.id !== filterCat) return;
+
+                const cands = nomineesByCat[cat.id];
+                const t = tallies[cat.id];
+
+                if (q) {
+                    const matchCat = cat.title.toLowerCase().includes(q);
+                    const matchCands = [...cands.cowok, ...cands.cewek].some(c =>
+                        (c.nama || '').toLowerCase().includes(q) || (c.kelas || '').toLowerCase().includes(q)
+                    );
+                    const matchReasons = [...t.cowok.reasons, ...t.cewek.reasons].some(r =>
+                        (r.voter || '').toLowerCase().includes(q) || (r.reason || '').toLowerCase().includes(q)
+                    );
+                    if (!matchCat && !matchCands && !matchReasons) return;
+                }
+
+                const renderSlot = (label, color, bgBadge, list, slotTally) => {
+                    if (list.length === 0) {
+                        return `<div class="slot-box"><span style="font-size:0.78rem;color:#64748b;"><strong>${label}:</strong> Tidak ada kandidat terdaftar</span></div>`;
+                    }
+                    if (list.length === 1) {
+                        const cand = list[0];
+                        const totalSingle = slotTally.setuju + slotTally.tidakSetuju;
+                        const pctApprove = totalSingle > 0 ? Math.round((slotTally.setuju / totalSingle) * 100) : 0;
+                        exportCatRows.push({
+                            Kategori: cat.title,
+                            Posisi: label,
+                            Mode: 'Calon Tunggal',
+                            Kandidat: cand.nama,
+                            Kelas: cand.kelas,
+                            SuaraSetuju: slotTally.setuju,
+                            SuaraTidakSetuju: slotTally.tidakSetuju
+                        });
+                        const reasonsHtml = slotTally.reasons.length > 0
+                            ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #fca5a5;">
+                                <div style="font-size:0.73rem;font-weight:800;color:#991b1b;margin-bottom:4px;">Daftar Alasan Penolakan (${slotTally.reasons.length}):</div>
+                                <ul style="margin:0 0 0 16px;padding:0;font-size:0.76rem;color:#7f1d1d;">
+                                    ${slotTally.reasons.map(r => `<li style="margin-bottom:3px;"><strong>${esc(r.voter)}</strong>${r.kelas ? ` (${esc(r.kelas)}${r.absen ? ` • Absen ${esc(r.absen)}` : ''})` : ''}: "${esc(r.reason)}"</li>`).join('')}
+                                </ul>
+                               </div>`
+                            : '';
+                        return `
+                            <div class="slot-box">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                    <span style="font-size:0.76rem;font-weight:800;color:${color};background:${bgBadge};padding:2px 8px;border-radius:999px;">${label} • Calon Tunggal</span>
+                                    <span style="font-size:0.74rem;color:#64748b;font-weight:700;">${totalSingle} respons</span>
+                                </div>
+                                <div style="font-size:0.88rem;font-weight:800;color:#0f172a;margin-top:4px;">${esc(cand.nama)} <span style="font-weight:600;color:#64748b;">(${esc(cand.kelas)})</span></div>
+                                <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pctApprove}%;background:#10b981;"></div></div>
+                                <div style="display:flex;gap:12px;font-size:0.78rem;font-weight:700;">
+                                    <span style="color:#059669;">✓ Setuju: ${slotTally.setuju} (${pctApprove}%)</span>
+                                    <span style="color:#dc2626;">✕ Tidak Setuju: ${slotTally.tidakSetuju}</span>
+                                </div>
+                                ${reasonsHtml}
+                            </div>
+                        `;
+                    }
+
+                    const totalVotes = list.reduce((acc, c) => acc + (slotTally.byCand[c._firebaseKey] || 0), 0);
+                    const sorted = [...list].sort((a, b) => (slotTally.byCand[b._firebaseKey] || 0) - (slotTally.byCand[a._firebaseKey] || 0));
+                    const topCount = slotTally.byCand[sorted[0]._firebaseKey] || 0;
+
+                    sorted.forEach(c => {
+                        exportCatRows.push({
+                            Kategori: cat.title,
+                            Posisi: label,
+                            Mode: 'Pemilihan Kandidat',
+                            Kandidat: c.nama,
+                            Kelas: c.kelas,
+                            SuaraSetuju: slotTally.byCand[c._firebaseKey] || 0,
+                            SuaraTidakSetuju: 0
+                        });
+                    });
+
+                    return `
+                        <div class="slot-box">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span style="font-size:0.76rem;font-weight:800;color:${color};background:${bgBadge};padding:2px 8px;border-radius:999px;">${label} • ${list.length} Kandidat</span>
+                                <span style="font-size:0.74rem;color:#64748b;font-weight:700;">${totalVotes} suara</span>
+                            </div>
+                            ${sorted.map(c => {
+                                const count = slotTally.byCand[c._firebaseKey] || 0;
+                                const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                                const isWinner = topCount > 0 && count === topCount;
+                                return `
+                                    <div>
+                                        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#0f172a;">
+                                            <span><strong>${esc(c.nama)}</strong> <small style="color:#64748b;">(${esc(c.kelas)})</small>${isWinner ? '<span class="winner-tag">🏆 Unggul</span>' : ''}</span>
+                                            <strong>${count} (${pct}%)</strong>
+                                        </div>
+                                        <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                };
+
+                const card = document.createElement('div');
+                card.className = 'cat-result-card';
+                card.innerHTML = `
+                    <div style="font-size:1rem;font-weight:800;color:#0f172a;padding-bottom:8px;border-bottom:1.5px solid #f1f5f9;">
+                        ${esc(cat.title)}
+                    </div>
+                    ${renderSlot('Putra (L)', '#2563eb', '#eff6ff', cands.cowok, t.cowok)}
+                    ${renderSlot('Putri (P)', '#db2777', '#fdf2f8', cands.cewek, t.cewek)}
+                `;
+                container.appendChild(card);
+            });
+
+            if (container.children.length === 0) {
+                container.innerHTML = '<div class="card" style="grid-column: 1 / -1; text-align: center; padding: 28px; color: #64748b;">Tidak ada hasil yang cocok dengan filter/pencarian.</div>';
+            }
+
+            // Render Live Voter Log Table sorted newest first
+            logRows.sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+            const filteredLogs = logRows.filter(row => {
+                if (filterCat !== 'ALL' && row.catId !== filterCat) return false;
+                if (q) {
+                    const hay = `${row.voterName} ${row.voterKelas} ${row.catTitle} ${row.candidateName} ${row.reason}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            lastExportPayload = { categories: exportCatRows, logs: filteredLogs };
+
+            const logCountBadge = document.getElementById('logCountBadge');
+            if (logCountBadge) logCountBadge.textContent = `${filteredLogs.length} Suara`;
+
+            const tbody = document.getElementById('voterLogTableBody');
+            if (!tbody) return;
+            if (filteredLogs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">Belum ada suara masuk yang tercatat.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filteredLogs.map((r, idx) => {
+                let badge = '<span class="yb-badge" style="background:#eff6ff;color:#1d4ed8;">Terpilih</span>';
+                if (r.decision === 'setuju') {
+                    badge = '<span class="yb-badge" style="background:#ecfdf5;color:#047857;">✓ Setuju</span>';
+                } else if (r.decision === 'tidak_setuju') {
+                    badge = '<span class="yb-badge" style="background:#fef2f2;color:#dc2626;">✕ Tidak Setuju</span>';
+                }
+                const waktu = r.timestamp ? new Date(r.timestamp).toLocaleString('id-ID') : '-';
+                return `
+                    <tr>
+                        <td style="text-align:center;font-weight:700;color:#64748b;">${idx + 1}</td>
+                        <td><strong style="color:#0f172a;">${esc(r.voterName)}</strong></td>
+                        <td style="text-align:center;"><span class="yb-badge" style="background:#f1f5f9;color:#0f172a;">${esc(r.voterKelas)}</span></td>
+                        <td style="text-align:center;font-weight:700;">${esc(r.voterAbsen)}</td>
+                        <td><span style="font-weight:700;color:#0f766e;">${esc(r.catTitle)}</span></td>
+                        <td style="text-align:center;">${esc(r.posisi)}</td>
+                        <td>${esc(r.candidateName)}</td>
+                        <td style="text-align:center;">${badge}</td>
+                        <td style="font-size:0.8rem;color:#7f1d1d;">${r.reason ? esc(r.reason) : '<span style="color:#94a3b8;">-</span>'}</td>
+                        <td style="font-size:0.76rem;color:#64748b;white-space:nowrap;">${esc(waktu)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function fetchViaRest() {
+            try {
+                const [r1, r2] = await Promise.all([
+                    fetch(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`),
+                    fetch(`${DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`)
+                ]);
+                if (r1.ok) liveRegistrations = (await r1.json()) || {};
+                if (r2.ok) liveVotes = (await r2.json()) || {};
+                computeAndRender();
+            } catch (err) {
+                console.warn('REST sync error:', err);
+            }
+        }
+
+        // Initial REST load + Live Firebase RTDB listeners
+        fetchViaRest();
+
+        if (db) {
+            onValue(ref(db, 'kandidat_ter_registrations'), snap => {
+                liveRegistrations = snap.exists() ? snap.val() : {};
+                computeAndRender();
+            });
+            onValue(ref(db, 'voting_ter_records'), snap => {
+                liveVotes = snap.exists() ? snap.val() : {};
+                computeAndRender();
+            });
+        }
+
+        document.getElementById('btnRefreshLive')?.addEventListener('click', fetchViaRest);
+        filterSelect?.addEventListener('change', computeAndRender);
+        searchInput?.addEventListener('input', computeAndRender);
+
+        document.getElementById('btnExportHasilExcel')?.addEventListener('click', () => {
+            if (typeof XLSX === 'undefined') {
+                alert('Library Excel belum termuat.');
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const ws1 = XLSX.utils.json_to_sheet(lastExportPayload.categories);
+            const ws2 = XLSX.utils.json_to_sheet(lastExportPayload.logs.map(r => ({
+                NamaPemilih: r.voterName,
+                Kelas: r.voterKelas,
+                Absen: r.voterAbsen,
+                Kategori: r.catTitle,
+                Posisi: r.posisi,
+                Kandidat: r.candidateName,
+                Keputusan: r.decision,
+                Alasan: r.reason,
+                Waktu: r.timestamp
+            })));
+            XLSX.utils.book_append_sheet(wb, ws1, 'Rekap Kategori');
+            XLSX.utils.book_append_sheet(wb, ws2, 'Log Pemilih');
+            XLSX.writeFile(wb, 'Hasil_Voting_Ter_NEVASTRA_2026.xlsx');
+        });
+    </script>
+</body>
+</html>
