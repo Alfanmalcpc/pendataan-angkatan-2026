@@ -4770,9 +4770,12 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
                 .replace(/"/g, '&quot;');
         }
 
+        let isSyncingVotingTerResults = false;
         async function syncVotingTerResults() {
+            if (isSyncingVotingTerResults) return;
+            isSyncingVotingTerResults = true;
             try {
-                const res = await fetch(`${window.DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`);
+                const res = await fetch(`${window.DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`, { cache: 'no-store' });
                 const votesData = (res.ok ? await res.json() : {}) || {};
 
                 let voterCount = 0;
@@ -4805,8 +4808,24 @@ Silakan klik link kelas masing-masing untuk mengisi formulir yaa! Terima kasih! 
                 if (statRejects) statRejects.textContent = totalRejects;
             } catch (err) {
                 console.warn('Gagal memuat ringkasan hasil voting:', err);
+            } finally {
+                isSyncingVotingTerResults = false;
             }
         }
+
+        // Auto-refresh live voting summary every 5s while Voting Ter admin panel is open
+        setInterval(() => {
+            const sec = document.getElementById('kandidatTerSectionAdmin');
+            if (!document.hidden && sec && sec.style.display !== 'none') {
+                syncVotingTerResults();
+            }
+        }, 5000);
+        document.addEventListener('visibilitychange', () => {
+            const sec = document.getElementById('kandidatTerSectionAdmin');
+            if (!document.hidden && sec && sec.style.display !== 'none') {
+                syncVotingTerResults();
+            }
+        });
 </script>
     <!-- Floating Live Chat Button (Pojok Kanan Bawah - Icon Only) -->
     <a href="chat.html" id="btnFloatingLiveChat" style="position: fixed; bottom: 26px; right: 26px; z-index: 99998; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #090d16 0%, #1e293b 100%); color: #38bdf8; text-decoration: none; border: 1.5px solid rgba(56, 189, 248, 0.4); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.25); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;" title="Live Chat Angkatan">

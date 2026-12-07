@@ -698,22 +698,33 @@
             }).join('');
         }
 
+        let isRestFetching = false;
         async function fetchViaRest() {
+            if (isRestFetching) return;
+            isRestFetching = true;
             try {
                 const [r1, r2] = await Promise.all([
-                    fetch(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`),
-                    fetch(`${DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`)
+                    fetch(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`, { cache: 'no-store' }),
+                    fetch(`${DB_BASE_URL}/voting_ter_records.json?t=${Date.now()}`, { cache: 'no-store' })
                 ]);
                 if (r1.ok) liveRegistrations = (await r1.json()) || {};
                 if (r2.ok) liveVotes = (await r2.json()) || {};
                 computeAndRender();
             } catch (err) {
                 console.warn('REST sync error:', err);
+            } finally {
+                isRestFetching = false;
             }
         }
 
-        // Initial REST load + Live Firebase RTDB listeners
+        // Initial REST load + Live Firebase RTDB listeners + 5s REST fallback polling
         fetchViaRest();
+        setInterval(() => {
+            if (!document.hidden) fetchViaRest();
+        }, 5000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) fetchViaRest();
+        });
 
         if (db) {
             onValue(ref(db, 'kandidat_ter_registrations'), snap => {

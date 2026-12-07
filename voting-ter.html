@@ -805,9 +805,11 @@
     <!-- Sticky Bottom Action Bar (Info Live Auto-Record & Kunci Pilihan Opsional) -->
     <div id="stickySubmitBar" class="sticky-submit-bar" style="display: none;">
         <div class="sticky-submit-inner">
-            <div style="font-size: 0.8rem; color: #334155;">
-                <strong id="stickyProgressText" style="color: #059669;">0 / 16 Kategori</strong> tercatat otomatis •
-                <span style="color: #64748b;">Masih bisa diubah sebelum dikunci</span>
+            <div style="font-size: 0.8rem; color: #334155; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span><strong id="stickyProgressText" style="color: #059669;">0 / 16 Kategori</strong> dipilih</span>
+                <span id="liveSyncStatusBadge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">
+                    Siap mencatat otomatis
+                </span>
             </div>
             <button type="button" id="btnStickyOpenSubmit" class="btn-submit-final-bar">
                 <i class="fa-solid fa-lock"></i> Rekap &amp; Kunci Pilihan
@@ -1394,12 +1396,23 @@
             window.userVotes = loaded;
         })();
 
-        // Cloud helper with timeout & optional Firebase SDK bridge
-        async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8000) {
+        // Cloud helper: direct REST first (instant, no WebSocket hang) with retry & SDK fallback
+        function withTimeout(promise, ms, label = 'TIMEOUT') {
+            return new Promise((resolve, reject) => {
+                const t = setTimeout(() => reject(new Error(label)), ms);
+                Promise.resolve(promise).then(
+                    (v) => { clearTimeout(t); resolve(v); },
+                    (e) => { clearTimeout(t); reject(e); }
+                );
+            });
+        }
+
+        async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 15000) {
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
             const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
             try {
                 const res = await fetch(url, {
+                    cache: 'no-store',
                     ...options,
                     signal: controller ? controller.signal : undefined
                 });
@@ -1410,29 +1423,43 @@
             }
         }
 
-        async function cloudGetPath(path) {
-            if (typeof window.__firebaseGetPath === 'function') {
-                try {
-                    return await window.__firebaseGetPath(path);
-                } catch (_) {}
-            }
+        async function cloudGetPath(path, timeoutMs = 15000) {
             const cleanPath = String(path || '').split('/').map(encodeURIComponent).join('/');
-            return await fetchJsonWithTimeout(`${DB_BASE_URL}/${cleanPath}.json?t=${Date.now()}`);
+            try {
+                return await fetchJsonWithTimeout(`${DB_BASE_URL}/${cleanPath}.json?t=${Date.now()}`, {}, timeoutMs);
+            } catch (restErr) {
+                if (typeof window.__firebaseGetPath === 'function') {
+                    try {
+                        return await withTimeout(window.__firebaseGetPath(path), 6000, 'FB_GET_TIMEOUT');
+                    } catch (_) {}
+                }
+                throw restErr;
+            }
         }
 
         async function cloudSetPath(path, data) {
-            if (typeof window.__firebaseSetPath === 'function') {
-                try {
-                    await window.__firebaseSetPath(path, data);
-                    return;
-                } catch (_) {}
-            }
             const cleanPath = String(path || '').split('/').map(encodeURIComponent).join('/');
-            await fetchJsonWithTimeout(`${DB_BASE_URL}/${cleanPath}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
+            const bodyStr = JSON.stringify(data);
+            const url = `${DB_BASE_URL}/${cleanPath}.json`;
+
+            let lastErr = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    await fetchJsonWithTimeout(url, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: bodyStr
+                    }, 15000);
+                    return;
+                } catch (err) {
+                    lastErr = err;
+                }
+            }
+            if (typeof window.__firebaseSetPath === 'function') {
+                await withTimeout(window.__firebaseSetPath(path, data), 6000, 'FB_SET_TIMEOUT');
+                return;
+            }
+            throw lastErr || new Error('Gagal menyimpan ke server');
         }
 
         function hasExistingCompletedVotesInRecords(recordObj) {
@@ -1738,16 +1765,21 @@
             renderStage();
         };
 
-        // Initial REST load so candidates appear immediately even before ES module auth settles
+        // Initial REST load so candidates appear immediately (20s timeout + 1 retry)
         (async function loadInitialNominees() {
-            try {
-                const data = await fetchJsonWithTimeout(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`);
-                window.ingestNomineesSnapshot(data || {});
-            } catch (err) {
-                console.warn('REST initial load nominees failed:', err);
-                const banner = document.getElementById('nomineeLoadingBanner');
-                if (banner) {
-                    banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:#f87171;"></i> Gagal memuat daftar kandidat. Periksa koneksi internet Anda.`;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const data = await fetchJsonWithTimeout(`${DB_BASE_URL}/kandidat_ter_registrations.json?t=${Date.now()}`, {}, 20000);
+                    window.ingestNomineesSnapshot(data || {});
+                    return;
+                } catch (err) {
+                    if (attempt === 1) {
+                        console.warn('REST initial load nominees failed:', err);
+                        const banner = document.getElementById('nomineeLoadingBanner');
+                        if (banner && !window.nomineesLoaded) {
+                            banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:#f87171;"></i> Gagal memuat daftar kandidat. Periksa koneksi internet Anda.`;
+                        }
+                    }
                 }
             }
         })();
@@ -1988,14 +2020,83 @@
 
         window.__slotSyncQueues = {};
         window.__deviceBindPromise = null;
+        window.__pendingSyncCount = 0;
+        window.__lastSyncError = false;
 
-        function ensureDeviceBoundOnFirstVote() {
+        function setLiveSyncBadge(state, text) {
+            const el = document.getElementById('liveSyncStatusBadge');
+            if (!el) return;
+            el.textContent = text;
+            el.dataset.syncState = state || 'idle';
+            if (state === 'saving') {
+                el.style.background = '#eff6ff';
+                el.style.color = '#1d4ed8';
+                el.style.borderColor = '#93c5fd';
+                el.style.cursor = 'default';
+            } else if (state === 'saved') {
+                el.style.background = '#ecfdf5';
+                el.style.color = '#047857';
+                el.style.borderColor = '#6ee7b7';
+                el.style.cursor = 'default';
+            } else if (state === 'error') {
+                el.style.background = '#fef2f2';
+                el.style.color = '#b91c1c';
+                el.style.borderColor = '#fca5a5';
+                el.style.cursor = 'pointer';
+            } else {
+                el.style.background = '#f1f5f9';
+                el.style.color = '#475569';
+                el.style.borderColor = '#cbd5e1';
+                el.style.cursor = 'default';
+            }
+        }
+
+        function syncUnsyncedLocalVotes(localVotes, cloudVotes = {}) {
+            if (!localVotes || typeof localVotes !== 'object' || isDeviceLocked() || !hasCompleteIdentity()) return 0;
+            let queued = 0;
+            Object.keys(localVotes).forEach(catId => {
+                const lv = localVotes[catId] || {};
+                const cv = (cloudVotes && cloudVotes[catId]) || {};
+                ['cowok', 'cewek'].forEach(g => {
+                    if (
+                        lv[g] && lv[g].candidateId && (
+                            !cv[g] ||
+                            cv[g].candidateId !== lv[g].candidateId ||
+                            cv[g].decision !== lv[g].decision ||
+                            (lv[g].reason || '') !== (cv[g].reason || '')
+                        )
+                    ) {
+                        syncSingleSlotLive(catId, g, lv[g]);
+                        queued++;
+                    }
+                });
+            });
+            return queued;
+        }
+
+        function retrySyncAllVotes() {
+            if (isDeviceLocked() || !hasCompleteIdentity()) return;
+            const queued = syncUnsyncedLocalVotes(window.userVotes || {}, {});
+            if (queued > 0) {
+                showNotification(`⏳ Mengirim ulang ${queued} pilihan ke server Admin...`, true);
+            }
+        }
+
+        document.getElementById('liveSyncStatusBadge')?.addEventListener('click', () => {
+            const el = document.getElementById('liveSyncStatusBadge');
+            if (el && el.dataset.syncState === 'error') {
+                retrySyncAllVotes();
+            }
+        });
+
+        function bindDeviceInBackgroundOnFirstVote() {
             const voterKey = getVoterKey();
             if (!voterKey) return Promise.resolve({ deviceId: window.deviceId, voterKey: null });
 
+            const syncDeviceId = window.deviceId || readSyncDeviceId() || generateDeviceId();
+            window.deviceId = syncDeviceId;
+
             if (!isDeviceBound()) {
-                const syncDeviceId = window.deviceId || readSyncDeviceId() || generateDeviceId();
-                window.deviceId = syncDeviceId;
                 const uid = window.currentUser ? (window.currentUser.uid || '') : '';
                 const email = window.currentUser ? (window.currentUser.email || '') : '';
                 const nowIso = new Date().toISOString();
@@ -2012,40 +2113,65 @@
                     fpHash: computeFingerprintHash(),
                     boundAt: nowIso
                 };
-                // Immediately mark bound synchronously so identity switcher locks instantly
+                // Immediately mark bound synchronously in memory + localStorage + cookie so identity switcher locks instantly
                 window.deviceLockInfo = boundObj;
                 writeLocalJson(DEVICE_LOCK_KEY, boundObj);
+                writeCookieValue(COOKIE_ID_NAME, syncDeviceId);
+                writeCookieValue(COOKIE_LOCK_NAME, JSON.stringify({
+                    bound: true,
+                    locked: false,
+                    deviceId: syncDeviceId,
+                    voterKey: voterKey,
+                    studentName: window.activeStudent.nama,
+                    voterKelas: window.activeStudent.kelas,
+                    voterAbsen: window.activeStudent.absen,
+                    boundAt: nowIso,
+                    lockedAt: ''
+                }));
                 updateIdentityUI();
 
                 window.__deviceBindPromise = (async () => {
-                    const { deviceId } = await hydrateDeviceState();
-                    const finalBound = { ...boundObj, deviceId };
-                    await persistDeviceStateEverywhere(deviceId, finalBound);
-                    if (!isDeviceLocked()) {
-                        await Promise.all([
-                            cloudSetPath(`voting_ter_device_locks/${deviceId}`, finalBound),
-                            cloudSetPath(`voting_ter_voter_locks/${voterKey}`, finalBound),
-                            uid ? cloudSetPath(`voting_ter_uid_locks/${uid}`, finalBound) : Promise.resolve()
-                        ]);
+                    try {
+                        const { deviceId } = await hydrateDeviceState();
+                        const finalBound = { ...boundObj, deviceId };
+                        await persistDeviceStateEverywhere(deviceId, finalBound);
+                        if (!isDeviceLocked()) {
+                            await Promise.all([
+                                cloudSetPath(`voting_ter_device_locks/${deviceId}`, finalBound),
+                                cloudSetPath(`voting_ter_voter_locks/${voterKey}`, finalBound),
+                                uid ? cloudSetPath(`voting_ter_uid_locks/${uid}`, finalBound) : Promise.resolve()
+                            ]);
+                        }
+                        return { deviceId, voterKey };
+                    } catch (err) {
+                        console.warn('Background device bind retryable warning:', err);
+                        window.__deviceBindPromise = null;
+                        return { deviceId: syncDeviceId, voterKey };
                     }
-                    return { deviceId, voterKey };
                 })();
                 return window.__deviceBindPromise;
             }
-
-            if (window.__deviceBindPromise) {
-                return window.__deviceBindPromise.then(() => ({ deviceId: window.deviceId, voterKey }));
-            }
-            return Promise.resolve({ deviceId: window.deviceId, voterKey });
+            return Promise.resolve({ deviceId: syncDeviceId, voterKey });
         }
 
-        function syncSingleSlotLive(catId, gender, fallbackPayload) {
+        function syncSingleSlotLive(catId, gender, fallbackPayload, onResult = null) {
             const slotKey = `${catId}__${gender}`;
             const prevChain = window.__slotSyncQueues[slotKey] || Promise.resolve();
+            const voterKeySnapshot = getVoterKey();
+            const deviceIdSnapshot = window.deviceId || readSyncDeviceId() || generateDeviceId();
+            window.deviceId = deviceIdSnapshot;
+
+            // Start device binding in parallel — NEVER block voting_ter_records write on lock writes!
+            bindDeviceInBackgroundOnFirstVote();
+
+            window.__pendingSyncCount++;
+            window.__lastSyncError = false;
+            setLiveSyncBadge('saving', '⏳ Mencatat ke Admin...');
+
             const nextChain = prevChain.catch(() => {}).then(async () => {
                 if (isDeviceLocked() || !hasCompleteIdentity()) return;
-                const { deviceId, voterKey } = await ensureDeviceBoundOnFirstVote();
-                if (!voterKey || isDeviceLocked()) return;
+                const voterKey = getVoterKey() || voterKeySnapshot;
+                if (!voterKey) return;
 
                 const latestVote = (window.userVotes[catId] && window.userVotes[catId][gender]) || fallbackPayload;
                 if (!latestVote || !latestVote.candidateId) return;
@@ -2063,21 +2189,30 @@
                     studentName: window.activeStudent.nama,
                     email: window.currentUser ? (window.currentUser.email || '') : '',
                     uid: window.currentUser ? (window.currentUser.uid || '') : '',
-                    deviceId: deviceId || window.deviceId || '',
+                    deviceId: window.deviceId || deviceIdSnapshot,
                     timestamp: new Date().toISOString()
                 };
 
-                // Directly overwrites voting_ter_records/{voterKey}/{catId}/{gender} so admin history replaces old choice automatically
+                // Directly overwrites voting_ter_records/{voterKey}/{catId}/{gender} via REST PUT so Admin updates live immediately
                 await cloudSetPath(`voting_ter_records/${voterKey}/${catId}/${gender}`, record);
+                if (typeof onResult === 'function') onResult(true);
             }).catch((err) => {
                 console.warn('Sinkronisasi langsung slot voting gagal:', err);
-                showNotification('Pilihan tersimpan di perangkat, sedang mencoba menyinkronkan ke server...', false);
+                window.__lastSyncError = true;
+                setLiveSyncBadge('error', '⚠️ Gagal simpan — Ketuk coba lagi');
+                if (typeof onResult === 'function') onResult(false, err);
+                showNotification('Gagal mencatat pilihan ke server. Periksa internet lalu klik pilihan lagi.', false);
+            }).finally(() => {
+                window.__pendingSyncCount = Math.max(0, window.__pendingSyncCount - 1);
+                if (window.__pendingSyncCount === 0 && !window.__lastSyncError) {
+                    setLiveSyncBadge('saved', '✓ Tercatat live di Admin');
+                }
             });
             window.__slotSyncQueues[slotKey] = nextChain;
             return nextChain;
         }
 
-        function persistVote(catId, gender, votePayload) {
+        function persistVote(catId, gender, votePayload, notifyInfo = null) {
             if (isDeviceLocked()) {
                 applyLockedUI();
                 showNotification('Perangkat ini sudah terkunci permanen dan tidak bisa mengubah pilihan lagi.', false);
@@ -2098,8 +2233,14 @@
                 localStorage.setItem(getVoterVotesStorageKey(key), JSON.stringify(window.userVotes));
             } catch (_) {}
 
-            // Immediately bind device (1 device = 1 voter) and sync live to Firebase RTDB
-            syncSingleSlotLive(catId, gender, votePayload);
+            if (notifyInfo && notifyInfo.savingMsg) {
+                showNotification(notifyInfo.savingMsg, true);
+            }
+            syncSingleSlotLive(catId, gender, votePayload, (ok) => {
+                if (ok && notifyInfo) {
+                    showNotification(isReplacingOld ? notifyInfo.replacedMsg : notifyInfo.savedMsg, true);
+                }
+            });
             renderStage();
             return { changed: isReplacingOld };
         }
@@ -2222,7 +2363,7 @@
                 btnApprove.addEventListener('click', () => {
                     ensureVoterIdentityBeforeAction(() => {
                         window.rejectDrafts[draftKey] = { open: false, text: '' };
-                        const res = persistVote(catId, gender, {
+                        persistVote(catId, gender, {
                             mode: 'single',
                             decision: 'setuju',
                             reason: '',
@@ -2230,10 +2371,11 @@
                             candidateName: cand.name,
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
+                        }, {
+                            savingMsg: `⏳ Mencatat persetujuan untuk ${cand.name}...`,
+                            savedMsg: `✓ Persetujuan Anda untuk ${cand.name} sudah tercatat live di Admin!`,
+                            replacedMsg: `✓ Pilihan diubah menjadi Setuju untuk ${cand.name} — histori lama di Admin otomatis diganti!`
                         });
-                        showNotification(res.changed
-                            ? `✓ Pilihan diubah menjadi Setuju untuk ${cand.name} — histori lama di admin otomatis diganti!`
-                            : `✓ Persetujuan Anda untuk ${cand.name} langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2269,7 +2411,7 @@
                     }
                     ensureVoterIdentityBeforeAction(() => {
                         window.rejectDrafts[draftKey] = { open: false, text: check.clean };
-                        const res = persistVote(catId, gender, {
+                        persistVote(catId, gender, {
                             mode: 'single',
                             decision: 'tidak_setuju',
                             reason: check.clean,
@@ -2277,10 +2419,11 @@
                             candidateName: cand.name,
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
+                        }, {
+                            savingMsg: `⏳ Mencatat penolakan & alasan untuk ${cand.name}...`,
+                            savedMsg: `✓ Penolakan beserta alasan untuk ${cand.name} sudah tercatat live di Admin!`,
+                            replacedMsg: `✓ Pilihan diubah menjadi Tidak Setuju untuk ${cand.name} — histori lama di Admin otomatis diganti!`
                         });
-                        showNotification(res.changed
-                            ? `✓ Pilihan diubah menjadi Tidak Setuju untuk ${cand.name} — histori lama di admin otomatis diganti!`
-                            : `✓ Penolakan beserta alasan untuk ${cand.name} langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2320,7 +2463,8 @@
 
                 card.addEventListener('click', () => {
                     ensureVoterIdentityBeforeAction(() => {
-                        const res = persistVote(catId, gender, {
+                        const labelPos = gender === 'cowok' ? 'Putra' : 'Putri';
+                        persistVote(catId, gender, {
                             mode: 'choice',
                             decision: 'selected',
                             reason: '',
@@ -2328,11 +2472,11 @@
                             candidateName: cand.name,
                             candidateKelas: cand.kelas,
                             candidateAbsen: cand.absen
+                        }, {
+                            savingMsg: `⏳ Mencatat pilihan ${cand.name} (${labelPos})...`,
+                            savedMsg: `✓ Pilihan ${cand.name} (${labelPos}) sudah tercatat live di Admin!`,
+                            replacedMsg: `✓ Pilihan ${labelPos} diganti ke ${cand.name} — histori lama di Admin otomatis diganti!`
                         });
-                        const labelPos = gender === 'cowok' ? 'Putra' : 'Putri';
-                        showNotification(res.changed
-                            ? `✓ Pilihan ${labelPos} diganti ke ${cand.name} — histori lama di admin otomatis diganti!`
-                            : `✓ Pilihan ${cand.name} (${labelPos}) langsung tercatat! Masih bisa diubah sebelum dikunci.`);
                     });
                 });
 
@@ -2754,8 +2898,12 @@
 
                 if (nextVoterKey !== prevVoterKey) {
                     const cloudVotes = extractVotesFromCloudRecords(cloud.existingRecords);
-                    window.userVotes = Object.keys(cloudVotes).length > 0 ? cloudVotes : loadLocalVotesForVoter(nextVoterKey);
+                    const localVotes = loadLocalVotesForVoter(nextVoterKey);
+                    window.userVotes = Object.keys(cloudVotes).length > 0 ? cloudVotes : localVotes;
                     window.rejectDrafts = {};
+                    if (Object.keys(cloudVotes).length === 0 && Object.keys(localVotes).length > 0) {
+                        syncUnsyncedLocalVotes(localVotes, cloudVotes);
+                    }
                     renderStage();
                 }
                 updateIdentityUI();
@@ -3075,10 +3223,21 @@
                         ? cloud.existingRecords
                         : await cloudGetPath(`voting_ter_records/${cloud.deviceBound.voterKey}`).catch(() => null);
                     const cloudVotes = extractVotesFromCloudRecords(recordsObj);
-                    if (Object.keys(cloudVotes).length > 0) {
-                        window.userVotes = cloudVotes;
+                    const localVotes = loadLocalVotesForVoter(cloud.deviceBound.voterKey);
+                    const mergedBoundVotes = { ...localVotes };
+                    Object.keys(cloudVotes).forEach(catId => {
+                        if (!mergedBoundVotes[catId]) mergedBoundVotes[catId] = {};
+                        ['cowok', 'cewek'].forEach(g => {
+                            if (cloudVotes[catId][g]) {
+                                mergedBoundVotes[catId][g] = cloudVotes[catId][g];
+                            }
+                        });
+                    });
+                    if (Object.keys(mergedBoundVotes).length > 0) {
+                        window.userVotes = mergedBoundVotes;
                         try { localStorage.setItem(getVoterVotesStorageKey(cloud.deviceBound.voterKey), JSON.stringify(window.userVotes)); } catch (_) {}
                     }
+                    syncUnsyncedLocalVotes(localVotes, cloudVotes);
                     if (modalIdentity) modalIdentity.style.display = 'none';
                     updateIdentityUI();
                     renderStage();
@@ -3099,13 +3258,24 @@
                     return;
                 }
 
-                if (!isDeviceLocked() && currentVk && cloud.existingRecords) {
+                if (!isDeviceLocked() && currentVk) {
                     const cloudVotes = extractVotesFromCloudRecords(cloud.existingRecords);
-                    if (Object.keys(cloudVotes).length > 0) {
-                        window.userVotes = cloudVotes;
-                        try { localStorage.setItem(getVoterVotesStorageKey(currentVk), JSON.stringify(window.userVotes)); } catch (_) {}
-                        renderStage();
-                    }
+                    const localVotes = window.userVotes || {};
+                    const mergedVotes = { ...localVotes };
+                    Object.keys(cloudVotes).forEach(catId => {
+                        if (!mergedVotes[catId]) mergedVotes[catId] = {};
+                        ['cowok', 'cewek'].forEach(g => {
+                            if (cloudVotes[catId][g] && !mergedVotes[catId][g]) {
+                                mergedVotes[catId][g] = cloudVotes[catId][g];
+                            }
+                        });
+                    });
+                    window.userVotes = mergedVotes;
+                    try { localStorage.setItem(getVoterVotesStorageKey(currentVk), JSON.stringify(window.userVotes)); } catch (_) {}
+
+                    // Auto-sync any previously selected local votes that were not yet recorded in Firebase
+                    syncUnsyncedLocalVotes(localVotes, cloudVotes);
+                    renderStage();
                 }
             } catch (err) {
                 console.warn('Device lock guard check warning:', err);
