@@ -654,6 +654,24 @@
     </style>
 </head>
 <body>
+    <!-- POPUP VOTING TELAH DITUTUP (Otomatis aktif >= 10 Desember 2026 pukul 19.30 WIB) -->
+    <div id="modalVotingClosed" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 22px; max-width: 420px; width: 100%; padding: 32px 26px; text-align: center; box-shadow: 0 25px 50px rgba(15, 23, 42, 0.28);">
+            <div style="width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 18px; background: #fef2f2; border: 1.5px solid #fecaca; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.85rem;">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 style="margin: 0 0 10px; font-size: 1.35rem; font-weight: 800; color: #0f172a;">
+                Voting Telah Ditutup
+            </h2>
+            <p style="margin: 0 0 24px; font-size: 0.88rem; color: #475569; line-height: 1.55;">
+                Voting Kategori Ter- Angkatan NEVASTRA 2026 telah resmi ditutup pada <strong>10 Desember 2026 pukul 19.30 WIB</strong> dan tidak lagi menerima suara baru.
+            </p>
+            <button type="button" id="btnVotingClosedBack" style="width: 100%; padding: 12px 18px; border-radius: 12px; border: none; background: #39b7bb; color: #ffffff; font-weight: 800; font-size: 0.94rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(57, 183, 187, 0.3);">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+        </div>
+    </div>
+
     <canvas id="themeAnimCanvas"></canvas>
 
     <nav class="app-navbar">
@@ -681,9 +699,14 @@
             <div class="hero-content">
                 <span class="hero-badge">🗳️ SISTEM VOTING RESMI • KELAS X, XI &amp; XII</span>
                 <h2 class="hero-title" style="font-size: 1.4rem; margin-bottom: 6px;">Voting Kategori Ter- Angkatan</h2>
-                <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0;">
+                <p class="hero-subtitle" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px;">
                     Terbuka untuk seluruh siswa <strong>Kelas X, XI, dan XII</strong>. Setiap pilihan yang diklik <strong>langsung tercatat otomatis</strong> tanpa harus menekan kirim. Anda masih bisa mengubah pilihan sebelum menekan <strong>Kunci Pilihan</strong> (histori lama di admin otomatis diganti yang baru), dan <strong>1 perangkat hanya bisa digunakan oleh 1 pemilih</strong>.
                 </p>
+                <div id="votingDeadlineBanner" style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Batas Akhir Voting: 10 Desember 2026 pukul 19.30 WIB</span>
+                    <span id="votingCountdownText" style="background: #ea580c; color: #ffffff; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;">Memuat...</span>
+                </div>
             </div>
         </div>
 
@@ -2172,7 +2195,7 @@
             setLiveSyncBadge('saving', '⏳ Mencatat ke Admin...');
 
             const nextChain = prevChain.catch(() => {}).then(async () => {
-                if (isDeviceLocked() || !hasCompleteIdentity()) return;
+                if (isVotingClosed() || isDeviceLocked() || !hasCompleteIdentity()) return;
                 const voterKey = getVoterKey() || voterKeySnapshot;
                 if (!voterKey) return;
 
@@ -2220,6 +2243,11 @@
         }
 
         function persistVote(catId, gender, votePayload, notifyInfo = null) {
+            if (isVotingClosed()) {
+                applyVotingClosedUI();
+                showNotification('Voting telah ditutup pada pukul 19.30 WIB.', false);
+                return { changed: false };
+            }
             if (isDeviceLocked()) {
                 applyLockedUI();
                 showNotification('Perangkat ini sudah terkunci permanen dan tidak bisa mengubah pilihan lagi.', false);
@@ -2798,7 +2826,83 @@
             if (msg) showNotification(msg, false);
         }
 
+        // Jadwal Penutupan Voting Otomatis: 10 Desember 2026 pukul 19.30 WIB
+        const VOTING_CLOSE_ISO = '2026-12-10T19:30:00+07:00';
+        const VOTING_CLOSE_TIMESTAMP = new Date(VOTING_CLOSE_ISO).getTime();
+
+        function isVotingClosed() {
+            return Date.now() >= VOTING_CLOSE_TIMESTAMP;
+        }
+
+        function applyVotingClosedUI() {
+            const modalClosed = document.getElementById('modalVotingClosed');
+            if (modalClosed) modalClosed.style.display = 'flex';
+            if (modalIdentity) modalIdentity.style.display = 'none';
+            const stickyBar = document.getElementById('stickySubmitBar');
+            if (stickyBar) stickyBar.style.display = 'none';
+            const modalConfirm = document.getElementById('modalConfirmFinalSubmit');
+            if (modalConfirm) modalConfirm.style.display = 'none';
+            const modalRecapEl = document.getElementById('modalRecap');
+            if (modalRecapEl) modalRecapEl.style.display = 'none';
+            try {
+                document.body.style.overflow = 'hidden';
+                document.querySelectorAll('main button, main input, main select, main textarea').forEach(el => {
+                    el.disabled = true;
+                });
+            } catch (_) {}
+        }
+
+        function updateVotingDeadlineCountdown() {
+            const cdEl = document.getElementById('votingCountdownText');
+            const bannerEl = document.getElementById('votingDeadlineBanner');
+            const diffMs = VOTING_CLOSE_TIMESTAMP - Date.now();
+            if (diffMs <= 0) {
+                if (cdEl) {
+                    cdEl.textContent = 'Ditutup';
+                    cdEl.style.background = '#dc2626';
+                }
+                if (bannerEl) {
+                    bannerEl.style.background = '#fef2f2';
+                    bannerEl.style.borderColor = '#fecaca';
+                    bannerEl.style.color = '#991b1b';
+                }
+                applyVotingClosedUI();
+                return false;
+            }
+            const totalSec = Math.floor(diffMs / 1000);
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            if (cdEl) {
+                cdEl.textContent = hrs > 0
+                    ? `Sisa ${hrs}j ${pad(mins)}m ${pad(secs)}d`
+                    : `Sisa ${pad(mins)}m ${pad(secs)}d`;
+            }
+            return true;
+        }
+
+        document.getElementById('btnVotingClosedBack')?.addEventListener('click', () => {
+            if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        if (updateVotingDeadlineCountdown()) {
+            const votingCloseTimer = setInterval(() => {
+                if (!updateVotingDeadlineCountdown()) {
+                    clearInterval(votingCloseTimer);
+                }
+            }, 1000);
+        }
+
         function openIdentityPickerModal(forceMandatory = false) {
+            if (isVotingClosed()) {
+                applyVotingClosedUI();
+                return;
+            }
             if (isDeviceLocked()) {
                 applyLockedUI();
                 return;
@@ -3173,6 +3277,10 @@
         // Async Multi-Layer Lock & Device-Binding Guard on Startup
         (async function initDeviceLockGuard() {
             try {
+                if (isVotingClosed()) {
+                    applyVotingClosedUI();
+                    return;
+                }
                 const state = await hydrateDeviceState();
                 if (state.lock && state.lock.locked === true) {
                     applyLockedUI(state.lock);
@@ -3432,7 +3540,7 @@
                             window.pendingVoteAction = null;
                             fn();
                         }
-                    } else {
+                    } else if (!isVotingClosed()) {
                         openIdentityPickerModal(true);
                     }
                 } else {
